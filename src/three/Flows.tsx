@@ -1,7 +1,8 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { Block, Lines } from './parts'
+import { Lines } from './parts'
+import { withOverlay } from './pbr'
 import { C } from './Westmere'
 import { G } from './materials'
 import { useStore } from '../store'
@@ -24,7 +25,7 @@ export const PATHS: Path[] = [
   { id: 'vp2', color: C.teal, leakAt: 1, count: 3, speed: 0.12, pts: [[22, -10.5, 15], [22, -6, 15], [22, -2.4, 14.2]] },
 ]
 
-const sphere = new THREE.SphereGeometry(0.42, 10, 8)
+const sphere = new THREE.SphereGeometry(0.24, 12, 10)
 
 function Packets() {
   const mesh = useRef<THREE.InstancedMesh>(null)
@@ -34,7 +35,7 @@ function Packets() {
   const tmp = useMemo(() => new THREE.Object3D(), [])
   const hot = useMemo(() => new THREE.Color('#ff3b1f'), [])
   const col = useMemo(() => new THREE.Color(), [])
-  const mat = useMemo(() => new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, depthWrite: false }), [])
+  const mat = useMemo(() => withOverlay(new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, depthWrite: false })), [])
   useFrame(({ clock }) => {
     const m = mesh.current
     if (!m) return
@@ -79,9 +80,6 @@ export function Riser() {
   const xray = useStore((s) => s.xray)
   return (
     <group>
-      {/* the riser shaft on the tower's corner: Salesforce platform + MuleSoft + Data 360 */}
-      <Block min={[13, -2.4, -8]} max={[15.4, 36, -5.4]} accent={C.lime} zone="riser" opacity={0.18} boost={1.8} />
-      <Lines points={[[14.2, -2.4, -6.6], [14.2, 36, -6.6]]} accent={C.lime} zone="riser" boost={2.4} />
       {/* underground connectors (visible in x-ray) */}
       <group visible={xray}>
         <Lines points={[[14.2, -2.4, -6.6], [14.2, -2.4, 14.2]]} accent={C.lime} zone="riser" boost={2.2} overlay />

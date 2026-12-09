@@ -13,10 +13,10 @@ import type { FloorId } from '../content'
 
 export const VIEWS: Record<Focus, { pos: [number, number, number]; target: [number, number, number] }> = {
   home: { pos: [118, 66, 152], target: [-4, 2, -3] },
-  marketing: { pos: [-42, 17, 60], target: [-14, 3, 10] },
-  sales: { pos: [38, 55, 28], target: [0, 33, -13] },
-  service: { pos: [-2, -1, 54], target: [-9, -4.5, 11] },
-  integration: { pos: [-22, 15, 36], target: [-46, 2.5, 2] },
+  marketing: { pos: [-4, 9, 40], target: [-14, 4.2, 13] },
+  sales: { pos: [16, 42, 40], target: [0, 29.5, -7] },
+  service: { pos: [-5, -3.0, 50], target: [-9, -4.4, 6] },
+  integration: { pos: [-33, 11, 30], target: [-47, 5.2, 4] },
   plant: { pos: [72, 32, 40], target: [34, 6, -4] },
   riser: { pos: [44, 22, 34], target: [14, 12, -6] },
   foundation: { pos: [24, -3, 64], target: [0, -11, 12] },
@@ -29,16 +29,24 @@ export function Rig() {
   const intro = useStore((s) => s.intro)
   const reduced = useStore((s) => s.reducedMotion)
   const controls = useRef<any>(null)
-  const { camera } = useThree()
+  const { camera, size } = useThree()
+  const aspect = size.width / Math.max(1, size.height)
   useEffect(() => { controls.current?.target.set(-2, 6, -4); (window as any).__rig = { camera, controls: controls.current } }, [camera])
   useEffect(() => {
     if (intro !== 'done' || !controls.current) return
     const v = VIEWS[focus]
     const c = controls.current
     const d = reduced ? 0.01 : 1.6
-    gsap.to(camera.position, { x: v.pos[0], y: v.pos[1], z: v.pos[2], duration: d, ease: 'power3.inOut', overwrite: true })
-    gsap.to(c.target, { x: v.target[0], y: v.target[1], z: v.target[2], duration: d, ease: 'power3.inOut', overwrite: true, onUpdate: () => c.update() })
-  }, [focus, intro, camera, reduced])
+    // portrait screens: step back so the whole subject fits, and sit it below the headline
+    const m = aspect < 1 ? Math.min(1.75, 1 + (1 - aspect) * 1.4) : 1
+    const dist = Math.hypot(v.pos[0] - v.target[0], v.pos[1] - v.target[1], v.pos[2] - v.target[2]) * m
+    // home: subject sits below the headline; zones: subject rides above the bottom sheet
+    const dy = aspect < 1 ? (focus === 'home' ? 14 : -dist * 0.2) : 0
+    const t = [v.target[0], v.target[1] + dy, v.target[2]]
+    const pos = v.pos.map((p, i) => v.target[i] + (p - v.target[i]) * m + (i === 1 ? dy : 0))
+    gsap.to(camera.position, { x: pos[0], y: pos[1], z: pos[2], duration: d, ease: 'power3.inOut', overwrite: true })
+    gsap.to(c.target, { x: t[0], y: t[1], z: t[2], duration: d, ease: 'power3.inOut', overwrite: true, onUpdate: () => c.update() })
+  }, [focus, intro, camera, reduced, aspect < 1])
   return (
     <OrbitControls
       ref={controls}
@@ -59,6 +67,7 @@ export function ViewOffset() {
   const panel = useStore((s) => (s.focus !== 'home' ? 1 : 0))
   const intro = useStore((s) => s.intro)
   const cur = useRef(0)
+  if (CAPTURE) (window as any).__cam = camera
   useFrame((_, dt) => {
     const want = CAPTURE ? 0 : size.width <= 900 ? 0 : panel ? Math.min(380, size.width * 0.26) : intro === 'done' ? -Math.min(60, size.width * 0.035) : 0
     cur.current += (want - cur.current) * Math.min(1, dt * 3)

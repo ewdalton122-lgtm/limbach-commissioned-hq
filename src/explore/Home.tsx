@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { leaksFor } from '../three/Hotspots'
 import { company, site, ZONES } from '../content'
 import { useProgress, useStore, zoneCount, zoneDone, type Mode } from '../store'
 import { Badge } from '../ui/Badge'
@@ -124,73 +125,117 @@ export function useSiteHotkeys() {
   }, [nav])
 }
 
-export default function Home() {
-  const intro = useStore((s) => s.intro)
+function Tooltip() {
+  const hovered = useStore((s) => s.hovered)
+  const mode = useStore((s) => s.mode)
+  const checks = useStore((s) => s.checks)
+  const [pos, setPos] = useState({ x: -999, y: -999 })
+  useEffect(() => {
+    const m = (e: PointerEvent) => setPos({ x: e.clientX, y: e.clientY })
+    window.addEventListener('pointermove', m)
+    return () => window.removeEventListener('pointermove', m)
+  }, [])
+  if (!hovered) return null
+  const z = ZONES.find((x) => x.id === hovered)
+  if (!z && hovered !== 'plant') return null
+  const leaks = z && mode === 'leaks' ? leaksFor(z.id) : []
+  return (
+    <div className="tip glass" style={{ left: pos.x + 18, top: pos.y + 14, ['--acc' as any]: z?.accent || 'var(--lime)' }}>
+      {z ? (
+        <>
+          <div className="tip-h"><span className="zk sm">{z.key}</span><b>{z.place}</b><em>{zoneCount(checks, z.id)}/{z.checks.length}</em></div>
+          <div className="tip-t">{z.team} · {z.where}</div>
+          {leaks.length > 0 ? <div className="tip-leak"><span className="leak-dot small" /> {leaks[0].title}{leaks[0].figure?.value ? ` · ${leaks[0].figure.value}` : ''}</div> : <div className="tip-b">{z.blurb}</div>}
+          <div className="tip-go">Click to go inside →</div>
+        </>
+      ) : (
+        <>
+          <div className="tip-h"><b>New central plant</b></div>
+          <div className="tip-b">Every check you pass in a demo adds a piece. At 27 of 27 it starts up.</div>
+          <div className="tip-go">Click to follow the thread →</div>
+        </>
+      )}
+    </div>
+  )
+}
+
+function Elevator() {
   const checks = useStore((s) => s.checks)
   const hovered = useStore((s) => s.hovered)
   const setHovered = useStore((s) => s.setHovered)
-  const [showStart, setShowStart] = useState(true)
-  const nav = useNavigate()
+  const order = ['integration', 'sales', 'marketing', 'service']
+  return (
+    <nav className="elev glass" aria-label="Job site">
+      {order.map((id) => {
+        const z = ZONES.find((x) => x.id === id)!
+        const pass = zoneDone(checks, z.id)
+        return (
+          <Link key={z.id} to={`/${z.id}`} className={`elev-k ${hovered === z.id ? 'on' : ''} ${pass ? 'pass' : ''}`} style={{ ['--acc' as any]: z.accent }} onMouseEnter={() => setHovered(z.id)} onMouseLeave={() => setHovered(null)}>
+            <span className="zk sm">{z.key}</span>
+            <span className="elev-l"><b>{z.place}</b><i>{z.team}</i></span>
+          </Link>
+        )
+      })}
+      <span className="elev-div" />
+      <Link to="/thread" className="elev-x">The Thread</Link>
+      <Link to="/leadership" className="elev-x">Leadership brief</Link>
+    </nav>
+  )
+}
+
+function Dock() {
+  const mode = useStore((s) => s.mode)
+  const setMode = useStore((s) => s.setMode)
+  const lensOn = useStore((s) => s.lensOn)
+  const setLensOn = useStore((s) => s.setLensOn)
+  const xray = useStore((s) => s.xray)
+  const setXray = useStore((s) => s.setXray)
+  const hour = useStore((s) => s.hour)
+  const setHour = useStore((s) => s.setHour)
+  const { done, total } = useProgress()
+  const story = (site as any).ui.home.story
+  return (
+    <div className="dock glass" role="toolbar" aria-label="View controls">
+      <div className="seg" role="group" aria-label={story.aria}>
+        {STEPS.map((m) => (
+          <button key={m} className={`seg-b ${m} ${mode === m ? 'on' : ''}`} aria-pressed={mode === m} onClick={() => { setMode(m); sfx.click() }} title={story.steps[m].line}>
+            <span className="dot" />{story.steps[m].label}
+          </button>
+        ))}
+      </div>
+      <span className="dock-div" />
+      <button className="dock-b" aria-pressed={lensOn} onClick={() => setLensOn(!lensOn)} title="Thermal lens (T)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg> Lens
+      </button>
+      <button className="dock-b" aria-pressed={xray} onClick={() => setXray(!xray)} title="X-ray: see the systems under the site (X)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></svg> X-ray
+      </button>
+      <label className="dock-time" title="One day at Westmere">
+        <input type="range" min={6.5} max={12} step={0.05} value={hour} onChange={(e) => setHour(parseFloat(e.target.value))} aria-label="Time of day" />
+        <b>{fmtHour(hour)}</b>
+      </label>
+      <span className="dock-div" />
+      <span className="dock-prog" title="Commissioning progress"><b>{done}</b>/{total}<i style={{ ['--p' as any]: `${(done / total) * 100}%` }} /></span>
+    </div>
+  )
+}
+
+export default function Home() {
+  const intro = useStore((s) => s.intro)
+  const mode = useStore((s) => s.mode)
   useSiteHotkeys()
   if (intro !== 'done') return null
-  const facts = (company as any).facts as any[]
+  const story = (site as any).ui.home.story
   return (
     <div className="home">
-      <section className="hero fade-up">
+      <section className="hero2 fade-up">
         <div className="eyebrow">Limbach, Commissioned · Westmere</div>
         <h1>All of Limbach,<br />on one job site.</h1>
-        <p>Every team touches one hospital job. One platform runs under the whole site, and everything stands on Viewpoint Vista.</p>
-        <div className="titleblock">
-          <div className="tb-row">
-            <div><span className="mono">Project</span><b>Limbach, Commissioned</b></div>
-            <div className="tb-sheet"><span className="mono">Sheet</span><b>01</b></div>
-          </div>
-          <div className="tb-row"><div><span className="mono">Job site</span><b>Westmere Regional Medical Center</b><i>Central plant chiller replacement · fictional</i></div></div>
-          <div className="tb-row"><div><span className="mono">Client</span><b>{(company as any).legal}</b><i>{(company as any).tagline.text}</i></div></div>
-          <div className="tb-facts">
-            <Badge type="public" source={facts.map((f) => f.source).join(' · ')} />
-            {facts.map((f) => (
-              <div key={f.id} title={f.source}><b>{f.value}</b><span>{f.label}</span></div>
-            ))}
-          </div>
-          <div className="tb-row last"><div><span className="mono">Drawn by</span><b>Salesforce account team</b></div></div>
-        </div>
+        <p className="hero2-line"><span className={`dot ${mode}`} />{story.steps[mode].line}</p>
       </section>
-
-      <nav className="zone-list fade-up" aria-label="Job site">
-        {ZONES.map((z) => {
-          const pass = zoneDone(checks, z.id)
-          const n = zoneCount(checks, z.id)
-          return (
-            <Link key={z.id} to={`/${z.id}`} className={`zone-card ${hovered === z.id ? 'hover' : ''}`} style={{ ['--acc' as any]: z.accent }} onMouseEnter={() => setHovered(z.id)} onMouseLeave={() => setHovered(null)}>
-              <span className="zk">{z.key}</span>
-              <span className="zt"><b>{z.place}</b><i>{z.team}</i></span>
-              <span className="zs">{pass ? <em className="pass">PASS</em> : <em>{n}/{z.checks.length}</em>}</span>
-            </Link>
-          )
-        })}
-        <div className="zone-more">
-          <Link to="/thread" className="btn small">The Thread</Link>
-          <Link to="/leadership" className="btn small">Leadership brief</Link>
-          <Link to="/roadmap" className="btn small">Roadmap</Link>
-        </div>
-      </nav>
-
-      {showStart && (
-        <div className="start glass fade-up">
-          <span>New here?</span>
-          <button className="btn small solid" onClick={() => { import('./tour').then((m) => m.startTour()); setShowStart(false) }}>▶ Take the 3-minute tour</button>
-          <button className="btn small" onClick={() => nav('/marketing')}><span className="kbd">L</span> Start at the Lobby</button>
-          <button className="btn small" onClick={() => nav('/present')}>Present</button>
-          <button className="btn icon small" aria-label="Dismiss" onClick={() => setShowStart(false)}>✕</button>
-        </div>
-      )}
-
-      <div className="home-bottom">
-        <Tools />
-        <ModeStepper />
-        <ProgressMeter />
-      </div>
+      <Elevator />
+      <Dock />
+      <Tooltip />
     </div>
   )
 }

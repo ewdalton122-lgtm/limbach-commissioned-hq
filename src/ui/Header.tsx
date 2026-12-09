@@ -30,7 +30,7 @@ export default function Header() {
       <div className="spacer" />
       <div className="actions">
         <button className="btn hide-sm" onClick={() => setRoles(true)}>Where do you sit?</button>
-        <button className="btn hide-sm" onClick={() => { nav('/'); setTimeout(startTour, 50) }}>Take the 3-minute tour</button>
+        <button className="btn hide-sm" onClick={() => { nav('/'); setTimeout(startTour, 50) }}>Tour</button>
         <button className="btn icon hide-sm" aria-pressed={sound} aria-label={sound ? 'Sound on' : 'Sound off'} title="Sound" onClick={() => { setSound(!sound); if (!sound) sfx.unlock() }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5 6 9H2v6h4l5 4V5z" />{sound ? <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /> : <path d="m23 9-6 6M17 9l6 6" />}</svg>
         </button>
