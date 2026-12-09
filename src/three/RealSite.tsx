@@ -83,7 +83,12 @@ void main(){
   vec2 q = abs(p) - uInner * 0.5;
   if (max(q.x, q.y) < 0.0) discard;
   float a = atan(p.y, p.x) / 6.2831853;
-  float dash = smoothstep(0.35, 0.5, fract(a * 46.0 - uTime * 0.55)) * smoothstep(0.85, 0.7, fract(a * 46.0 - uTime * 0.55));
+  // antialiased dashes; when they get too small on screen they settle into a steady glow instead of crawling
+  float k = a * 30.0 - uTime * 0.5;
+  float w = clamp(fwidth(k), 0.0001, 1.0);
+  float f = fract(k);
+  float dash = smoothstep(0.25 - w, 0.25 + w, f) * smoothstep(0.75 + w, 0.75 - w, f);
+  dash = mix(dash, 0.5, smoothstep(0.15, 0.45, w));
   vec3 c = uCol * (0.25 + 1.9 * dash) * (1.0 + uHover * 1.4);
   gl_FragColor = vec4(c, 1.0);
   #include <colorspace_fragment>

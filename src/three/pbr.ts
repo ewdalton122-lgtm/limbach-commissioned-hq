@@ -171,6 +171,8 @@ export function videoTex(src: string) {
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '')
     v.play().catch(() => { const go = () => { v.play(); window.removeEventListener('pointerdown', go) }; window.addEventListener('pointerdown', go) })
     const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace
+    // mipmapped + anisotropic: a 1280-wide reel shrunk onto a facade would otherwise alias into 'static' as the camera moves
+    t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8
     videoCache.set(src, { video: v, tex: t })
   }
   return videoCache.get(src)!
