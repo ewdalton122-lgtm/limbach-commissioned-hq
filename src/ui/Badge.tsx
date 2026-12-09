@@ -1,7 +1,8 @@
 import { BADGE_LABEL } from '../content'
 
 export function Badge({ type, source }: { type?: string | null; source?: string }) {
-  if (!type) return null
+  // illustration status lives in the footer once, not on every figure
+  if (!type || type === 'illustrative') return null
   const label = BADGE_LABEL[type] || type
   return (
     <span className="badge" data-type={type} title={source ? `${label}: ${source}` : label}>

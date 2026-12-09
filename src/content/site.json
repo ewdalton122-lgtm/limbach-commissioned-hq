@@ -2,7 +2,7 @@
  "title": "Limbach, Commissioned",
  "description": "How one connected platform runs every floor of Limbach — prepared for Limbach by Salesforce.",
  "preparedBy": "Prepared for Limbach by Salesforce.",
- "disclaimer": "Illustrative walkthroughs with invented customers and records. Figures are labeled by source: public filings, figures Limbach stated in discovery, or Limbach estimates. Future-state designs are proposals for discussion.",
+ "disclaimer": "Figures are labeled by source: public filings, figures Limbach stated in discovery, or Limbach estimates. Future-state designs are proposals for discussion.",
  "contact": {
   "teamRef": "team.json"
  },

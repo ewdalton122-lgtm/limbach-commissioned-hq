@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { floors, systems, team, value, ZONES, zoneById, type FloorId } from '../content'
+import { floors, systems, team, value, ZONES, zoneById, FICTION_LINE, type FloorId } from '../content'
 import { useStore, zoneCount, zoneDone } from '../store'
 import { Badge } from '../ui/Badge'
 import ReelPlayer from './ReelPlayer'
@@ -152,6 +152,7 @@ export default function ZonePanel() {
             <div className="room-hero-text">
               <div className="eyebrow" style={{ color: z.accent }}>Zone {z.key} · {z.where}</div>
               <h1>{z.place}</h1>
+              <div className="tri" aria-hidden="true"><i /><i /><i /></div>
               <p className="zone-tag">{f.tagline} <span className="muted">{(f.openingLines || [])[0]}</span></p>
               <div className="zone-status">
                 <span className="pill" style={{ background: 'color-mix(in srgb, var(--acc) 18%, transparent)', color: z.accent }}>{z.team}</span>
@@ -309,7 +310,7 @@ export default function ZonePanel() {
               <h2>{f.ask.text}</h2>
               <a className="btn solid" href={`mailto:${t.contact.to.join(',')}?cc=${t.contact.cc.join(',')}&subject=${encodeURIComponent(f.ask.subject)}`}>{f.ask.cta}</a>
             </div>
-            <p className="muted small">Illustrative walkthroughs with invented customers and records. Figures are labeled by source. Future-state designs are proposals for discussion.</p>
+            <p className="muted small">{FICTION_LINE} Figures are labeled by source. Future-state designs are proposals for discussion.</p>
           </section>
          </div>
         </div>

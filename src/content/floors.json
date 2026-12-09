@@ -431,7 +431,7 @@
        "value": "Westmere Regional Medical Center"
       },
       {
-       "label": "Amount (illustrative)",
+       "label": "Amount",
        "value": "$1,250,000"
       },
       {
@@ -482,7 +482,7 @@
      "tab": "Marketing Analytics",
      "meta": "Marketing Analytics · Dashboard",
      "title": "B2B Attribution",
-     "period": "Time Period: This Fiscal Year · illustrative data",
+     "period": "Time Period: This Fiscal Year",
      "kpis": [
       {
        "label": "Closed Won",
@@ -509,7 +509,7 @@
      ],
      "revenueLabel": "Attributed revenue",
      "revenue": "$1,250,000",
-     "note": "Opportunity Influence uses email and SMS click engagement to attribute Closed Won revenue. Amounts illustrative."
+     "note": "Opportunity Influence uses email and SMS click engagement to attribute Closed Won revenue."
     },
     "report": {
      "title": "Monthly leadership report",
@@ -517,7 +517,7 @@
      "label": "Attributed revenue",
      "before": "$0",
      "value": "$1,250,000",
-     "credit": "Credited: Q1 Chiller Replacement — Healthcare · email click · illustrative"
+     "credit": "Credited: Q1 Chiller Replacement — Healthcare · email click"
     }
    }
   },
@@ -1761,7 +1761,7 @@
     ],
     "brandTag": "Kestrel Ridge Mechanical, a Limbach company",
     "tooltip": "Every record keeps its brand",
-    "illustrativeNote": "Imported accounts and record count illustrative.",
+    "illustrativeNote": "",
     "statusLine": "Kestrel Ridge Mechanical, a Limbach company ✓"
    },
    "controls": {
@@ -1858,7 +1858,7 @@
      "before": "72%",
      "after": "91%",
      "update": "Update Data",
-     "note": "Scores illustrative.",
+     "note": "",
      "totalsTitle": "Totals by Date",
      "totals": [
       {
@@ -1887,7 +1887,7 @@
      "tab": "Reports",
      "meta": "Report: Accounts",
      "title": "All Accounts",
-     "total": "Total Records: 18,400 · illustrative",
+     "total": "Total Records: 18,400",
      "edit": "Edit",
      "export": "Export",
      "blockedTitle": "Report export blocked",

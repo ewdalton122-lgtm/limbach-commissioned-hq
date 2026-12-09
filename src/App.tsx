@@ -82,7 +82,7 @@ export default function App() {
       {!presenting && <StartupOverlay />}
       <ThermalLens />
       {lite && GL && !presenting && <button className="lite-note btn small" onClick={() => setLite(false)}>Drawing view (faster) · Turn 3D on</button>}
-      {!presenting && !page && <div className="fineprint">{FICTION_LINE}</div>}
+      {!presenting && !page && !ZONE_ROUTES.includes(loc.pathname.split('/')[1] || '') && <div className="fineprint">{FICTION_LINE}</div>}
     </div>
   )
 }

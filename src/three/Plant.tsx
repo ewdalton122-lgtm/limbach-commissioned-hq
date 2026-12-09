@@ -88,7 +88,7 @@ function Hoarding() {
     stripe(H - 30, '#00B0BC'); stripe(H - 20, '#00A854'); stripe(H - 10, '#D0DC14')
     if (logo.current) x.drawImage(logo.current, 40, 54, 380, 380 * (logo.current.height / logo.current.width || 0.2))
     x.fillStyle = '#ffffff'; x.font = '800 72px Inter, Arial'; x.textBaseline = 'alphabetic'; x.fillText('NEW CENTRAL PLANT', 470, 118)
-    x.fillStyle = '#bfe9ec'; x.font = '500 34px "IBM Plex Mono", monospace'; x.fillText('BUILDS AS CHECKS PASS · CHILLER REPLACEMENT · ILLUSTRATIVE', 474, 172)
+    x.fillStyle = '#bfe9ec'; x.font = '500 34px "IBM Plex Mono", monospace'; x.fillText('BUILDS AS CHECKS PASS · CHILLER REPLACEMENT', 474, 172)
     // live progress
     const bx = 1460, bw = 520
     x.fillStyle = '#D0DC14'; x.font = '800 86px Inter, Arial'; x.fillText(`${done}`, bx, 124)

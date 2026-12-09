@@ -97,4 +97,4 @@ export const BADGE_LABEL: Record<string, string> = { ...(site as any).badges }
 /** Fill "{n}"-style tokens. */
 export const fmt = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''))
 
-export const FICTION_LINE = 'Illustrative job site. Westmere Regional Medical Center, its people and records are fictional.'
+export const FICTION_LINE = 'This site is an illustration. Westmere Regional Medical Center, its people and records are fictional.'

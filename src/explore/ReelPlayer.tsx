@@ -34,7 +34,6 @@ export default function ReelPlayer({ reelId, title, compact, autoPlay, onEnded }
     el.play().catch(() => { el.muted = true; el.play().catch(() => {}) })
   }, [autoPlay])
   if (!r) return null
-  const seek = (s: number) => { if (v.current) { v.current.currentTime = s; v.current.play() } }
   return (
     <div className={`reel ${compact ? 'compact' : ''}`}>
       <div className="reel-video">
@@ -64,24 +63,14 @@ export default function ReelPlayer({ reelId, title, compact, autoPlay, onEnded }
           <ul>
             {r.checklist.map((c: any, i: number) => (
               <li key={i} className={t >= c.t ? 'on' : ''}>
-                <button onClick={() => seek(c.t - 3)}>
+                <div className="reel-check-row">
                   <span className="box">{t >= c.t ? '✓' : ''}</span>
                   <span className="lbl">{c.label}</span>
-                  <span className="ts">{t2s(c.t)}</span>
-                </button>
+                </div>
               </li>
             ))}
           </ul>
           {title && <div className="reel-cap muted">{title}</div>}
-        </div>
-      )}
-      {!compact && r.chapters?.length > 0 && (
-        <div className="reel-chapters">
-          {r.chapters.map((c: any, i: number) => (
-            <button key={i} className={t >= c.t && (!r.chapters[i + 1] || t < r.chapters[i + 1].t) ? 'on' : ''} onClick={() => seek(c.t)}>
-              <span className="ts">{t2s(c.t)}</span> {c.title}
-            </button>
-          ))}
         </div>
       )}
     </div>

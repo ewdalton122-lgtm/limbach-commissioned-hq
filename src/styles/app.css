@@ -645,3 +645,17 @@ input[type='range'] { accent-color: var(--teal); width: 100%; }
 }
 
 .room-toc > :first-child { margin-left: auto; } .room-toc > :last-child { margin-right: auto; }
+
+.reel-check-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 0; font-size: 13.5px; }
+.reel-check li.on .lbl { color: #fff; }
+.reel-check li:not(.on) .lbl { color: var(--muted); }
+
+/* ---------- Limbach ribbon in the chrome ---------- */
+.header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #00B0BC 0 33.3%, #00A854 33.3% 66.6%, #D0DC14 66.6% 100%); opacity: .9; }
+.tri { display: flex; gap: 6px; margin: 2px 0 14px; }
+.tri i { display: block; width: 64px; height: 6px; border-radius: 3px; }
+.tri i:nth-child(1) { background: #00B0BC; } .tri i:nth-child(2) { background: #00A854; } .tri i:nth-child(3) { background: #D0DC14; }
+.hero2 h1 { font-size: 40px; }
+.zroom { border-top: 0; }
+.zroom::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2; background: linear-gradient(90deg, #00B0BC 0 33.3%, #00A854 33.3% 66.6%, #D0DC14 66.6% 100%); }
+.room-hero h1 + .zone-tag { margin-top: 0; }

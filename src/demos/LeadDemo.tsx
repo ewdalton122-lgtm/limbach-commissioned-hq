@@ -92,8 +92,7 @@ function Campaigns({ i, act }: { i: number; act: (id: string) => void }) {
                 <div><span>Channels</span><b>Email: 3 variants · SMS: 2 variants</b></div>
                 <div><span>Compliance</span><b><Util name="success" size={12} color="#2e844a" /> Passed review</b></div>
               </div>
-              <p className="s-fine">Illustrative draft and audience.</p>
-            </div>
+              </div>
           )}
         </Card>
       </div>
@@ -124,7 +123,7 @@ function Brands({ act }: { act: (id: string) => void }) {
               ))}
             </tbody>
           </table>
-          <p className="s-fine">Each brand sends as itself, with analytics. Verified domain, not a guaranteed inbox. Illustrative scores.</p>
+          <p className="s-fine">Each brand sends as itself, with analytics. Verified domain, not a guaranteed inbox.</p>
         </Card>
       </div>
       <Toast>“{CAMPAIGN}” is now active.</Toast>
@@ -150,7 +149,7 @@ function Opportunity({ i, act }: { i: number; act: (id: string) => void }) {
             <li>Plant assessment completed on site</li>
             <li className="new">Clicked email · “Is your central plant ready for summer?” <span>{CAMPAIGN}</span></li>
           </ul>
-          <p className="s-fine">Engagement window: 30 days before creation through Closed Won. Amounts illustrative.</p>
+          <p className="s-fine">Engagement window: 30 days before creation through Closed Won.</p>
         </Card>
       </div>
     </div>
@@ -162,11 +161,11 @@ function Dashboard() {
     <div className="s-page">
       <GlobalHeader app="Marketing" tabs={['Home', 'Agentic Campaigns', 'Segments', 'Content', 'Analytics']} active="Analytics" />
       <div className="s-body">
-        <div className="s-list-h"><Std name="dashboard" size={28} /><div><span className="s-eyebrow">Marketing Analytics · Dashboard</span><h3>Campaign attribution</h3></div><span className="s-fine" style={{ marginLeft: 'auto' }}>Time Period: This Fiscal Year · illustrative data</span></div>
+        <div className="s-list-h"><Std name="dashboard" size={28} /><div><span className="s-eyebrow">Marketing Analytics · Dashboard</span><h3>Campaign attribution</h3></div><span className="s-fine" style={{ marginLeft: 'auto' }}>Time Period: This Fiscal Year</span></div>
         <div className="dash">
-          <div className="dash-k"><span>Closed Won revenue influenced</span><b>$2.48M</b><em>Credited: {CAMPAIGN} · email click · illustrative</em></div>
-          <div className="dash-k"><span>Avg. Time to Closed Won (Days)</span><b>64</b><em>illustrative</em></div>
-          <div className="dash-k"><span>Assessment requests</span><b>43</b><em>Target 40 · illustrative</em></div>
+          <div className="dash-k"><span>Closed Won revenue influenced</span><b>$2.48M</b><em>Credited: {CAMPAIGN} · email click</em></div>
+          <div className="dash-k"><span>Avg. Time to Closed Won (Days)</span><b>64</b></div>
+          <div className="dash-k"><span>Assessment requests</span><b>43</b><em>Target 40</em></div>
           <div className="dash-chart">
             <span className="s-eyebrow">Influenced revenue by campaign</span>
             {[[CAMPAIGN, 100], ['Data center readiness', 46], ['Higher-ed summer shutdown', 31]].map(([n, w]) => (
@@ -174,7 +173,7 @@ function Dashboard() {
             ))}
           </div>
         </div>
-        <p className="s-fine">Opportunity Influence uses email and SMS click engagement to attribute Closed Won revenue. Amounts illustrative.</p>
+        <p className="s-fine">Opportunity Influence uses email and SMS click engagement to attribute Closed Won revenue.</p>
       </div>
       <Toast>The leadership report stops saying zero.</Toast>
     </div>
@@ -200,8 +199,7 @@ export default function LeadDemo({ autopilot, onNext }: { autopilot?: boolean; o
                 <Btn brand t="web-submit" onClick={() => act('web-submit')}>Submit</Btn>
               </div>
             </div>
-            <p className="s-fine" style={{ padding: '0 24px' }}>Illustrative page. Westmere and Jordan Pell are fictional.</p>
-          </div>
+            </div>
         )
         if (i <= 3) return <LeadRecord i={i} act={act} />
         if (i <= 5) return <Campaigns i={i} act={act} />

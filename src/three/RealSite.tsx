@@ -8,6 +8,8 @@ import { G } from './materials'
 import { useStore } from '../store'
 import { asset, media, reelById } from '../content'
 import { SCREENS, type ScreenDef } from './screens'
+import { Letters } from './Letters'
+import { Ribbon } from './Ribbon'
 
 const FONT = () => asset('fonts/inter-latin-800-normal.woff')
 const FONT_MED = () => asset('fonts/inter-latin-600-normal.woff')
@@ -165,7 +167,7 @@ function Plinth() {
   return (
     <group>
       {/* Viewpoint Vista: the foundation every system stands on */}
-      <Slab min={[-70, -14, -48]} max={[70, -10, 18]} mat={m.bedrock} unit={8} />
+      <Slab min={[-70, -15.5, -48]} max={[70, -10, 18]} mat={m.bedrock} unit={8} />
       {/* soil, cut in section, with the basement and the utility tunnel left open */}
       <Slab min={[-70, -10, -48]} max={[-60, 0, 18]} mat={m.soil} unit={6} />
       <Slab min={[-60, -10, 12]} max={[-22, -6, 18]} mat={m.soil} unit={6} />
@@ -210,20 +212,28 @@ function Plinth() {
 /** "VIEWPOINT VISTA" inlaid into the foundation slab: it IS the foundation. */
 function ViewpointLettering() {
   const seam = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(COL.teal).multiplyScalar(2.2), toneMapped: false }), [])
+  const vp = useMemo(() => ({
+    face: solid({ color: COL.teal, roughness: 0.3, metalness: 0.1, emissive: COL.teal, emissiveIntensity: 0.9, zone: 'foundation' }),
+    side: solid({ color: '#0d5559', roughness: 0.35, metalness: 0.5, zone: 'foundation' }),
+    sub: solid({ color: '#ffffff', roughness: 0.3, emissive: '#e6fbfc', emissiveIntensity: 0.55, zone: 'foundation' }),
+    subSide: solid({ color: '#8fa3a6', roughness: 0.4, metalness: 0.4, zone: 'foundation' }),
+  }), [])
   const flow = useRef<THREE.Mesh>(null)
   useFrame(({ clock }) => {
     if (flow.current) { const t = clock.elapsedTime; flow.current.position.x = -70 + ((t * 14) % 140) }
     seam.color.set(COL.teal).multiplyScalar(0.6 + 1.8 * G.uCommission.value)
+    ;(vp.face as THREE.MeshStandardMaterial).emissiveIntensity = 0.35 + 0.75 * G.uCommission.value
   })
   return (
     <group>
-      <Sign p={[-66, -11.95, 18.02]} size={2.9} color={COL.teal} glow={1.7} anchorX="left" spacing={0.14}>VIEWPOINT VISTA</Sign>
-      <Sign p={[-27, -11.95, 18.02]} size={1.55} color="#d8f6f8" glow={1.25} anchorX="left" spacing={0.1}>SYSTEM OF RECORD · VIEWPOINT STAYS · EVERY SYSTEM STANDS ON IT</Sign>
-      <Sign p={[70.02, -11.35, -15]} rot={[0, Math.PI / 2, 0]} size={2.3} color={COL.teal} glow={1.5} spacing={0.14}>VIEWPOINT VISTA</Sign>
-      <Sign p={[70.02, -13.05, -15]} rot={[0, Math.PI / 2, 0]} size={0.95} color="#d8f6f8" glow={1.2} spacing={0.1}>SYSTEM OF RECORD · VIEWPOINT STAYS</Sign>
+      {/* the name stands proud of the slab in solid letters: Viewpoint is the foundation */}
+      <Letters text="VIEWPOINT VISTA" size={4.3} depth={0.9} p={[-66.5, -12.75, 18]} anchorX="left" spacing={0.03} face={vp.face} side={vp.side} />
+      <Letters text="SYSTEM OF RECORD · VIEWPOINT STAYS · EVERY SYSTEM STANDS ON IT" size={1.7} depth={0.35} p={[-14.5, -12.75, 18]} anchorX="left" spacing={0.03} face={vp.sub} side={vp.subSide} />
+      <Letters text="VIEWPOINT VISTA" size={3.5} depth={0.8} p={[70, -12.0, -15]} rot={[0, Math.PI / 2, 0]} spacing={0.03} face={vp.face} side={vp.side} />
+      <Sign p={[70.05, -14.45, -15]} rot={[0, Math.PI / 2, 0]} size={0.95} color="#e6fbfc" glow={1.2} spacing={0.1}>SYSTEM OF RECORD · VIEWPOINT STAYS</Sign>
       {/* inlaid seams: data running through the foundation */}
       <mesh material={seam} position={[0, -10.02, 18.03]}><boxGeometry args={[140, 0.07, 0.02]} /></mesh>
-      <mesh material={seam} position={[0, -13.98, 18.03]}><boxGeometry args={[140, 0.07, 0.02]} /></mesh>
+      <mesh material={seam} position={[0, -15.45, 18.03]}><boxGeometry args={[140, 0.07, 0.02]} /></mesh>
       <mesh ref={flow} material={seam} position={[0, -10.02, 18.05]}><boxGeometry args={[6, 0.16, 0.03]} /></mesh>
     </group>
   )
@@ -378,6 +388,11 @@ function Basement() {
 }
 
 /* ---------------- the riser + utility tunnel ---------------- */
+const BLADES = [
+  { word: 'SALESFORCE', color: COL.teal, dark: true },
+  { word: 'MULESOFT', color: COL.green, dark: true },
+  { word: 'DATA 360', color: COL.lime, dark: true },
+]
 function RiserAndTunnel() {
   const m = useMemo(() => ({
     glass: solid({ color: '#7fa59d', metalness: 0.3, roughness: 0.06, transparent: true, opacity: 0.5, physical: true, envMapIntensity: 1.4, zone: 'riser' }),
@@ -386,21 +401,34 @@ function RiserAndTunnel() {
     ins: solid({ color: '#eceae4', roughness: 0.7, zone: 'riser' }),
     chw: solid({ color: '#2f7fb0', roughness: 0.45, metalness: 0.2, zone: 'riser' }),
   }), [])
-  useFrame(() => { m.conduit.color.set(COL.lime).multiplyScalar(0.45 + 1.4 * G.uCommission.value) })
+  const bladeMats = useMemo(() => BLADES.map((b) => solid({ color: b.color, metalness: 0.25, roughness: 0.32, emissive: b.color, emissiveIntensity: 0.2, zone: 'riser' })), [])
+  const letterMats = useMemo(() => ({
+    white: solid({ color: '#ffffff', roughness: 0.3, metalness: 0.05, emissive: '#ffffff', emissiveIntensity: 0.55, zone: 'riser' }),
+    whiteSide: solid({ color: '#cfd6d8', roughness: 0.4, metalness: 0.3, zone: 'riser' }),
+    charcoal: solid({ color: COL.charcoal, roughness: 0.35, metalness: 0.2, zone: 'riser' }),
+    charcoalSide: solid({ color: '#3a3536', roughness: 0.45, metalness: 0.3, zone: 'riser' }),
+    crown: solid({ color: COL.charcoal, roughness: 0.4, metalness: 0.35, zone: 'riser' }),
+  }), [])
+  useFrame(() => {
+    const c = G.uCommission.value
+    m.conduit.color.set(COL.lime).multiplyScalar(0.45 + 1.4 * c)
+    bladeMats.forEach((mm) => { (mm as THREE.MeshStandardMaterial).emissiveIntensity = 0.08 + 0.32 * c })
+    ;(letterMats.white as THREE.MeshStandardMaterial).emissiveIntensity = 0.25 + 0.5 * c
+  })
   return (
     <group>
-      {/* the riser: a glass spine on the tower corner, turned to face the street, carrying the platform through every level */}
+      {/* the riser IS the platform: three structural blades in the Limbach ribbon colours, each one a product in solid letters */}
       <group position={[17.1, 0, -7.6]} rotation={[0, 0.66, 0]}>
-        <mesh material={m.glass} position={[0, 18.3, 0]}><boxGeometry args={[10, 41.4, 3.2]} /></mesh>
-        {[-5, 5].map((x) => [-1.6, 1.6].map((z) => <mesh key={x + ':' + z} material={m.frame} position={[x, 18.4, z]} castShadow><boxGeometry args={[0.26, 41.6, 0.26]} /></mesh>))}
-        {Array.from({ length: 10 }, (_, i) => 3.9 + i * 4).map((y) => <mesh key={'rb' + y} material={m.frame} position={[0, y, 0]}><boxGeometry args={[10.2, 0.2, 3.4]} /></mesh>)}
-        <mesh material={m.frame} position={[0, 39.3, 0]} castShadow><boxGeometry args={[10.4, 0.5, 3.6]} /></mesh>
-        {[-4.3, 4.3].map((x) => <mesh key={x} material={m.conduit} position={[x, 18.3, 0]}><boxGeometry args={[0.3, 41.4, 0.3]} /></mesh>)}
-        <Sign p={[-3.15, 28.4, 1.74]} rot={[0, 0, Math.PI / 2]} size={2.0} color={COL.sf} glow={1.6} spacing={0.05}>SALESFORCE</Sign>
-        <Sign p={[-1.05, 28.4, 1.74]} rot={[0, 0, Math.PI / 2]} size={2.0} color="#ffffff" glow={1.3} spacing={0.05}>PLATFORM</Sign>
-        <Sign p={[1.05, 28.4, 1.74]} rot={[0, 0, Math.PI / 2]} size={2.0} color={COL.teal} glow={1.6} spacing={0.05}>MULESOFT</Sign>
-        <Sign p={[3.15, 28.4, 1.74]} rot={[0, 0, Math.PI / 2]} size={2.0} color={COL.lime} glow={1.6} spacing={0.05}>DATA 360</Sign>
-        <Sign p={[0, 40.3, 1.82]} size={0.85} color="#ffffff" glow={1.2} spacing={0.12}>THE RISER</Sign>
+        <mesh material={m.glass} position={[0, 19.3, -1.45]}><boxGeometry args={[10.2, 43.4, 2.3]} /></mesh>
+        {BLADES.map((b, i) => (
+          <group key={b.word} position={[(i - 1) * 3.3, 0, 0]}>
+            <mesh material={bladeMats[i]} position={[0, 19.3, 0]} castShadow receiveShadow><boxGeometry args={[2.95, 43.4, 1.4]} /></mesh>
+            <Letters text={b.word} size={3.0} depth={0.55} p={[0, 17.2, 0.7]} rot={[0, 0, Math.PI / 2]} anchorX="left" spacing={0.02} face={b.dark ? letterMats.charcoal : letterMats.white} side={b.dark ? letterMats.charcoalSide : letterMats.whiteSide} />
+          </group>
+        ))}
+        {/* crown */}
+        <mesh material={letterMats.crown} position={[0, 42.4, -0.3]} castShadow><boxGeometry args={[12.2, 2.6, 3.4]} /></mesh>
+        <Letters text="ONE PLATFORM" size={1.45} depth={0.4} p={[0, 42.4, 1.4]} spacing={0.03} face={letterMats.white} side={letterMats.whiteSide} />
       </group>
       {/* tunnel: chilled water + the data trunk in one gallery */}
       {/* the tunnel stops at the basement walls; the basement stays open in section */}
@@ -542,13 +570,14 @@ function Dressing() {
 /** A dark studio table the model stands on: catches the soft shadow, fades into fog. */
 function StudioFloor() {
   const m = useMemo(() => new THREE.MeshStandardMaterial({ color: '#1a1e21', roughness: 0.82, metalness: 0.05 }), [])
-  return <mesh material={m} rotation={[-Math.PI / 2, 0, 0]} position={[0, -14.02, -15]} receiveShadow><planeGeometry args={[2400, 2400]} /></mesh>
+  return <mesh material={m} rotation={[-Math.PI / 2, 0, 0]} position={[0, -15.52, -15]} receiveShadow><planeGeometry args={[2400, 2400]} /></mesh>
 }
 
 export function RealSite() {
   return (
     <group>
       <StudioFloor />
+      <Ribbon />
       <Plinth />
       <Hospital />
       <Lobby />

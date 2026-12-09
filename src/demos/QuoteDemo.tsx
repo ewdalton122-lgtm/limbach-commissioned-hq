@@ -113,7 +113,7 @@ function QuoteGrid({ i, act }: { i: number; act: (id: string) => void }) {
                           <div><span>List price</span><span>{usd(118)}</span></div>
                           <div className="hl"><span>Regional labor adjustment (Tampa)</span><span>+10% · {usd(11.8)}</span></div>
                           <div className="tot"><span>Net unit price</span><span>{usd(129.8)}</span></div>
-                          <em>Pricing rule, configured. Illustrative.</em>
+                          <em>Pricing rule, configured.</em>
                         </div>
                       )}
                     </td>
@@ -132,8 +132,7 @@ function QuoteGrid({ i, act }: { i: number; act: (id: string) => void }) {
             </div>
           )}
         </Card>
-        <p className="s-fine">Illustrative prices and records.</p>
-      </div>
+        </div>
       {i >= 10 && i < 11 && <Toast kind="info">Quote submitted for approval to Renee Whitfield.</Toast>}
       {i === 11 && <Toast>Quote approved by the sales manager.</Toast>}
     </div>
@@ -239,7 +238,7 @@ export default function QuoteDemo({ autopilot, onNext }: { autopilot?: boolean; 
                   <div className="pdf-to"><b>Prepared for</b> Jordan Pell, Director of Facilities · Westmere Regional Medical Center</div>
                   <table className="s-table"><tbody>{LINES.map((l) => <tr key={l.name}><td>{l.name}</td><td>{l.qty}</td><td>{usd(l.net * l.qty)}</td></tr>)}</tbody></table>
                   <div className="pdf-tot">Total (12% discount applied) <b>{usd(LINES.reduce((a, l) => a + l.net * l.qty, 0) * 0.88)}</b></div>
-                  <div className="pdf-f">Illustrative proposal · invented prices</div>
+                  <div className="pdf-f">Limbach · Proposal</div>
                 </div>
               )}
             </Modal>

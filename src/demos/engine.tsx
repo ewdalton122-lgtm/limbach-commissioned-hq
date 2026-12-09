@@ -122,7 +122,7 @@ export function DemoShell({ zone, title, steps, startChip, autopilot: autoInit =
 
       <div className="demo-stage">
         <div className="demo-window">
-          <div className="demo-chrome"><span /><span /><span /><em>Salesforce · illustrative records</em></div>
+          <div className="demo-chrome"><span /><span /><span /><em>Salesforce</em></div>
           <div className="demo-screen" ref={win}>
             {children({ i, act, step, done })}
             {ring && !done && (

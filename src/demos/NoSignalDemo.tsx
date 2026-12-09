@@ -68,7 +68,7 @@ function Console({ i, act }: { i: number; act: (id: string) => void }) {
           </Card>
         </div>
       )}
-      {i === 1 && <Toast>Wes Darrow assigned · ETA 14 min (illustrative)</Toast>}
+      {i === 1 && <Toast>Wes Darrow assigned · ETA 14 min</Toast>}
     </div>
   )
 }
@@ -134,7 +134,7 @@ function Mobile({ i, act }: { i: number; act: (id: string) => void }) {
           {i === 8 && (
             <div className="m-card">
               <b>Quote Q-01177 · Compressor 2 bearing replacement</b>
-              <span>Parts, labor and start-up · <b>$8,400</b> (illustrative)</span>
+              <span>Parts, labor and start-up · <b>$8,400</b></span>
               <span className="m-warn">Over the approval limit: a supervisor must approve.</span>
               <Btn small brand t="approve" onClick={() => act('approve')}>Submit for Approval</Btn>
             </div>
@@ -156,7 +156,7 @@ function Mobile({ i, act }: { i: number; act: (id: string) => void }) {
           {i >= 11 && (
             <div className="m-card">
               <b>Timesheet · today</b>
-              <span>WO-58214 · Westmere · <b>3.0 h</b> (illustrative)</span>
+              <span>WO-58214 · Westmere · <b>3.0 h</b></span>
               <span className="muted">From status timestamps: travel, on site, complete</span>
               {i === 11 ? <Btn small brand t="submit" onClick={() => act('submit')}>Submit</Btn> : <span className="s-mini-ok"><Util name="success" size={12} color="#2e844a" /> Labor posted to Viewpoint ✓</span>}
             </div>
@@ -166,7 +166,7 @@ function Mobile({ i, act }: { i: number; act: (id: string) => void }) {
       {i === 9 && (
         <div className="s-side-phone">
           <SlackCard channel="Approvals">
-            <div className="sl-msg"><b>Approved · Q-01177</b><span>Compressor 2 bearing replacement · $8,400 (illustrative)</span><span className="muted">Priya Shah, Service Supervisor, Tampa · approved before the truck leaves</span></div>
+            <div className="sl-msg"><b>Approved · Q-01177</b><span>Compressor 2 bearing replacement · $8,400</span><span className="muted">Priya Shah, Service Supervisor, Tampa · approved before the truck leaves</span></div>
           </SlackCard>
         </div>
       )}

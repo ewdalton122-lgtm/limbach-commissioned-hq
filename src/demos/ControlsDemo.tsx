@@ -16,7 +16,7 @@ export const CONTROLS_STEPS: Step[] = [
   { id: 'brand', title: g.brand.title, body: g.brand.body, do: 'Click Account: Brand to place it in the empty slot.' },
   { id: 'start', title: g.start.title, body: g.start.body, do: g.start.do, check: 4 },
   { id: 'won', title: g.won.title, body: `${g.opportunity.body} ${g.won.body}`, do: g.won.do },
-  { id: 'health', title: g.health.title, body: g.health.body, do: g.health.do, chip: 'Health 72 → 91 (illustrative)' },
+  { id: 'health', title: g.health.title, body: g.health.body, do: g.health.do, chip: 'Health 72 → 91' },
   { id: 'export', title: g.export.title, body: g.export.body, do: g.export.do, check: 5 },
   { id: 'gmail', title: 'Works where you work.', body: 'Limbach works in Google Workspace. Salesforce sits in the Gmail side panel, so Jordan’s email lands on the right record.', do: 'Click Log email.', check: 6, chip: 'All systems: online' },
 ]
@@ -35,7 +35,7 @@ function Board({ i, act }: { i: number; act: (id: string) => void }) {
     <div className="s-page">
       <GlobalHeader app="Integrations" tabs={['Home', 'Integrations', 'Alerts', 'Setup']} active="Integrations" />
       <div className="s-body">
-        <div className="s-list-h"><Std name="flow" size={28} /><div><span className="s-eyebrow">MuleSoft · Anypoint monitoring</span><h3>Limbach integrations</h3></div><span className="s-fine" style={{ marginLeft: 'auto' }}>Shown as status · illustrative</span></div>
+        <div className="s-list-h"><Std name="flow" size={28} /><div><span className="s-eyebrow">MuleSoft · Anypoint monitoring</span><h3>Limbach integrations</h3></div><span className="s-fine" style={{ marginLeft: 'auto' }}>Shown as status</span></div>
         <div className="integ">
           {INTEG.map((x, k) => {
             const bad = alert && k === 1
@@ -79,7 +79,7 @@ function Account({ act }: { i: number; act: (id: string) => void }) {
                 <tr><td>24-0954</td><td>Central plant chiller replacement</td><td>In progress</td><td>Viewpoint</td></tr>
               </tbody>
             </table>
-            <p className="s-fine">Viewpoint data on the account, read through the connector. Viewpoint stays the system of record. Illustrative records.</p>
+            <p className="s-fine">Viewpoint data on the account, read through the connector. Viewpoint stays the system of record.</p>
           </Card>
         ) : (
           <div className="s-grid2">
@@ -134,13 +134,13 @@ function Kestrel({ act }: { i: number; act: (id: string) => void }) {
     <div className="s-page">
       <GlobalHeader app="Sales" tabs={['Home', 'Accounts', 'Opportunities', 'Reports']} active="Opportunities" />
       <div className="s-body">
-        <div className="s-banner"><Util name="success" size={14} color="#2e844a" /> Import complete: 214 accounts with their brand. Kestrel Ridge Mechanical, a Limbach company. (illustrative)</div>
+        <div className="s-banner"><Util name="success" size={14} color="#2e844a" /> Import complete: 214 accounts with their brand. Kestrel Ridge Mechanical, a Limbach company.</div>
         <RecordHeader icon="opportunity" object="Opportunity" title="Cypress Point Labs · Rooftop unit replacement" fields={[['Account', 'Cypress Point Labs'], ['Brand', 'Kestrel Ridge Mechanical'], ['Owner', 'Avery Castellano'], ['Stage', i >= 10 ? 'Closed Won' : 'Negotiation']]} />
         <div className="s-card s-path-card">
           <Path stages={['Qualification', 'Proposal', 'Negotiation', 'Closed']} current={i >= 10 ? 4 : 2} won={i >= 10} />
           {i === 9 ? <Btn brand t="won" onClick={close}>Closed Won</Btn> : <span className="s-won"><Util name="success" size={16} color="#2e844a" /> Closed Won</span>}
         </div>
-        {i >= 10 && <Card title="Integration status" icon="flow"><div className="s-int"><Util name="success" size={16} color="#2e844a" /> <b>Project created in Viewpoint ✓</b><span>Status change via the Viewpoint connector · illustrative</span></div></Card>}
+        {i >= 10 && <Card title="Integration status" icon="flow"><div className="s-int"><Util name="success" size={16} color="#2e844a" /> <b>Project created in Viewpoint ✓</b><span>Status change via the Viewpoint connector</span></div></Card>}
       </div>
     </div>
   )
@@ -158,7 +158,7 @@ function Security({ i: step, act }: { i: number; act: (id: string) => void }) {
         <div className="s-grid2">
           <Card title="Security health score" icon="insights" actions={i === 10 ? <Btn t="health" onClick={() => act('health')} icon="refresh">Update Data</Btn> : undefined}>
             <div className="gauge" style={{ ['--v' as any]: score }}><b>{score}</b><span>/ 100</span></div>
-            <p className="s-fine">Scored against the Salesforce baseline standard, for every team at once. Illustrative score.</p>
+            <p className="s-fine">Scored against the Salesforce baseline standard, for every team at once.</p>
           </Card>
           <Card title="Report · All work orders, all brands" icon="report" actions={i === 11 ? <Btn t="export" onClick={exp} icon="download">Export</Btn> : undefined}>
             <p>12,400 rows</p>

@@ -231,6 +231,7 @@ export default function Home() {
       <section className="hero2 fade-up">
         <div className="eyebrow">Limbach, Commissioned · Westmere</div>
         <h1>All of Limbach,<br />on one job site.</h1>
+        <div className="tri" aria-hidden="true"><i /><i /><i /></div>
         <p className="hero2-line"><span className={`dot ${mode}`} />{story.steps[mode].line}</p>
       </section>
       <Elevator />
