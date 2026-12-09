@@ -1,7 +1,7 @@
 import { Suspense, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
-import { EffectComposer, Bloom, Vignette, N8AO, HueSaturation, ToneMapping, BrightnessContrast } from '@react-three/postprocessing'
+import { EffectComposer, Bloom, Vignette, HueSaturation, ToneMapping, BrightnessContrast } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
 import { RealSite } from './RealSite'
@@ -49,7 +49,6 @@ function Post() {
   if (quality !== 'high') return null
   return (
     <EffectComposer multisampling={4}>
-      <N8AO aoRadius={2.4} intensity={2.2} distanceFalloff={1.2} quality="medium" halfRes />
       <Bloom mipmapBlur intensity={0.75} luminanceThreshold={1.05} luminanceSmoothing={0.15} radius={0.6} />
       <HueSaturation saturation={mode === 'today' ? -0.62 : mode === 'leaks' ? 0 : 0.06} />
       <BrightnessContrast brightness={mode === 'today' ? -0.04 : 0} contrast={mode === 'today' ? -0.06 : 0.04} />
