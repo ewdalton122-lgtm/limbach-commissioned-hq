@@ -8,6 +8,8 @@ import ReelPlayer from '../explore/ReelPlayer'
 import { ProgressMeter } from '../explore/Home'
 import { sfx } from '../ui/sound'
 import SceneBody from './SceneBody'
+import LivePanel from '../ui/LivePanel'
+import { isPresenter } from '../content/live'
 
 export const CHANNEL = 'westmere-present'
 
@@ -26,13 +28,15 @@ export default function Present() {
   const [spot, setSpot] = useState(false)
   const [help, setHelp] = useState(false)
   const [auto, setAuto] = useState(false)
+  const [live, setLive] = useState(false)
+  const presenter = useMemo(() => isPresenter(), [])
   const [mouse, setMouse] = useState({ x: 0, y: 0 })
   const chan = useRef<BroadcastChannel | null>(null)
   const scene: Scene = list[i]
 
   const go = useCallback((n: number) => {
     const k = Math.max(0, Math.min(list.length - 1, n))
-    setI(k); setTable(false); setReel(false); sfx.whoosh()
+    setI(k); setTable(false); setReel(false); setLive(false); sfx.whoosh()
   }, [list.length])
 
   // Enter a scene: drive the 3D world.
@@ -85,12 +89,13 @@ export default function Present() {
       else if (k.toLowerCase() === 't') { const s = useStore.getState(); s.setLensOn(!s.lensOn) }
       else if (k.toLowerCase() === 'x') { const s = useStore.getState(); s.setXray(!s.xray) }
       else if (k.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.() }
+      else if (k.toLowerCase() === 'g' && presenter && scene.zone) setLive((v) => !v)
       else if (k === '?') setHelp((v) => !v)
-      else if (k === 'Escape') { if (table || reel || help) { setTable(false); setReel(false); setHelp(false) } else nav('/') }
+      else if (k === 'Escape') { if (table || reel || help || live) { setTable(false); setReel(false); setHelp(false); setLive(false) } else nav('/') }
     }
     window.addEventListener('keydown', on)
     return () => window.removeEventListener('keydown', on)
-  }, [i, go, nav, table, reel, help, scene.kind])
+  }, [i, go, nav, table, reel, help, live, presenter, scene.kind, scene.zone])
 
   useEffect(() => {
     if (!spot) return
@@ -118,6 +123,7 @@ export default function Present() {
         <button className="btn small" onClick={() => setTable(true)}>Overview <span className="kbd">O</span></button>
         <button className="btn small" onClick={openConsole}>Presenter console <span className="kbd">S</span></button>
         {reelId && <button className="btn small" onClick={() => setReel(true)}>Play the reel <span className="kbd">V</span></button>}
+        {presenter && scene.zone && <button className="btn small lime" onClick={() => setLive(true)}>Live in Salesforce <span className="kbd">G</span></button>}
         <button className="btn small" onClick={() => setHelp(true)}>?</button>
         <button className="btn small" onClick={() => nav('/')}>Exit</button>
       </div>
@@ -181,12 +187,13 @@ export default function Present() {
         <div className="p-table" onClick={() => setHelp(false)}>
           <div className="p-help glass" onClick={(e) => e.stopPropagation()}>
             <h3>Presenter keys</h3>
-            {[['→ / Space', 'Next scene'], ['←', 'Previous scene'], ['1–9, 0', 'Jump to scene'], ['O', 'Overview of every scene'], ['A', 'Demo autopilot on/off'], ['R', 'Reset the demo'], ['T', 'Thermal lens'], ['X', 'X-ray the job site'], ['V', 'Play this system’s reel'], ['S', 'Open the presenter console'], ['L', 'Spotlight'], ['B', 'Blackout'], ['F', 'Full screen'], ['Esc', 'Close or exit']].map(([k, d]) => (
+            {[['→ / Space', 'Next scene'], ['G', 'Live in Salesforce (presenter mode)'], ['←', 'Previous scene'], ['1–9, 0', 'Jump to scene'], ['O', 'Overview of every scene'], ['A', 'Demo autopilot on/off'], ['R', 'Reset the demo'], ['T', 'Thermal lens'], ['X', 'X-ray the job site'], ['V', 'Play this system’s reel'], ['S', 'Open the presenter console'], ['L', 'Spotlight'], ['B', 'Blackout'], ['F', 'Full screen'], ['Esc', 'Close or exit']].map(([k, d]) => (
               <div key={k} className="help-row"><span className="kbd">{k}</span><span>{d}</span></div>
             ))}
           </div>
         </div>
       )}
+      {live && scene.zone && <LivePanel zone={scene.zone} onClose={() => setLive(false)} />}
       {spot && <div className="p-spot" style={{ background: `radial-gradient(circle 190px at ${mouse.x}px ${mouse.y}px, transparent 0, transparent 180px, rgba(0,0,0,.78) 200px)` }} />}
       {black && <div className="p-black" onClick={() => setBlack(false)} />}
     </div>

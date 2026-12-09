@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SCENES, TRACKS } from './scenes'
 import { CHANNEL } from './Present'
+import LivePanel from '../ui/LivePanel'
 
 /** Second-screen console: notes, timer, next scene, jump list. Synced with the stage over BroadcastChannel. */
 export default function PresenterConsole() {
@@ -51,6 +52,7 @@ export default function PresenterConsole() {
               <button className="btn" onClick={() => send({ type: 'goto', i: i - 1 })}>← Back</button>
               <button className="btn solid" onClick={() => send({ type: 'goto', i: i + 1 })}>Next →</button>
             </div>
+            {cur.zone && <LivePanel zone={cur.zone} inline />}
           </section>
           <section className="console-next">
             <div className="mono muted">Up next</div>

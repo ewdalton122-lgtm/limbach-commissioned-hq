@@ -7,6 +7,8 @@ import ReelPlayer from './ReelPlayer'
 import Calculator from './Calculator'
 import { leaksFor } from '../three/Hotspots'
 import { useSiteHotkeys } from './Home'
+import LivePanel from '../ui/LivePanel'
+import { isPresenter } from '../content/live'
 
 const DemoModal = lazy(() => import('../demos/DemoModal'))
 const ArchMap = lazy(() => import('./ArchMap'))
@@ -241,6 +243,7 @@ export default function ZonePanel() {
               {z.checks.map((c, i) => <span key={c} className={checks[`${id}:${i}`] ? 'on' : ''}>{checks[`${id}:${i}`] ? '✓' : '○'} {c}</span>)}
             </div>
             <button className="btn solid" onClick={() => setDemo(true)}>▶ Open the demo</button>
+            {isPresenter() && <div style={{ marginTop: 16 }}><LivePanel zone={id} inline /></div>}
           </section>
 
           <section data-s="why">
