@@ -12,7 +12,7 @@ export function hasWebGL() {
 }
 
 /** Where each zone sits on the pre-rendered still (percent of the image). */
-const SPOTS: Record<string, [number, number]> = { marketing: [41.1, 49.9], sales: [52.2, 30.8], service: [47.1, 55.6], integration: [33.7, 41.8] }
+const SPOTS: Record<string, [number, number]> = { marketing: [41.1, 49.7], sales: [52.2, 31.1], service: [43.9, 58.7], integration: [32.8, 40.8] }
 
 /** No WebGL (locked-down laptops, some VMs): a still of the job site with clickable zones. Everything else works. */
 export function StaticSite() {

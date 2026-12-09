@@ -21,6 +21,9 @@ type State = {
   quality: 'high' | 'low'
   reducedMotion: boolean
   hovered: string | null
+  /** inside a zone's room: the camera dives into that zone's reel wall */
+  room: boolean
+  setRoom: (b: boolean) => void
   lite: boolean
   setLite: (b: boolean) => void
   setIntro: (i: Intro) => void
@@ -58,6 +61,8 @@ export const useStore = create<State>()(
       quality: 'high',
       reducedMotion: !!prefersReduced,
       hovered: null,
+      room: false,
+      setRoom: (room) => set({ room }),
       lite: false,
       setLite: (lite) => set({ lite }),
       setIntro: (intro) => set({ intro }),

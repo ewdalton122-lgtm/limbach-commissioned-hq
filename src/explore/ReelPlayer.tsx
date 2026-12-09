@@ -25,8 +25,14 @@ export default function ReelPlayer({ reelId, title, compact, autoPlay, onEnded }
   }, [r])
   useEffect(() => {
     const el = v.current
-    if (el && el.textTracks[0]) el.textTracks[0].mode = 'showing'
+    // captions are burned into the reels; the track stays available from the player menu
+    if (el && el.textTracks[0]) el.textTracks[0].mode = 'hidden'
   }, [])
+  useEffect(() => {
+    const el = v.current
+    if (!el || !autoPlay) return
+    el.play().catch(() => { el.muted = true; el.play().catch(() => {}) })
+  }, [autoPlay])
   if (!r) return null
   const seek = (s: number) => { if (v.current) { v.current.currentTime = s; v.current.play() } }
   return (
@@ -37,15 +43,14 @@ export default function ReelPlayer({ reelId, title, compact, autoPlay, onEnded }
           poster={media(r.files.poster)}
           controls
           playsInline
-          preload="none"
-          autoPlay={autoPlay}
+          preload={autoPlay !== undefined ? "auto" : "none"}
           crossOrigin="anonymous"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={onEnded}
         >
           <source src={media(window.innerWidth < 900 && r.files.small ? r.files.small : r.files.main)} type="video/mp4" />
-          <track kind="captions" src={media(r.files.captions)} srcLang="en" label="English" default />
+          <track kind="captions" src={media(r.files.captions)} srcLang="en" label="English" />
         </video>
         {!playing && t < 0.5 && (
           <button className="reel-play" onClick={() => v.current?.play()} aria-label={`Play ${r.title}`}>

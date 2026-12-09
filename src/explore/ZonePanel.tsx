@@ -93,6 +93,23 @@ export default function ZonePanel() {
   const [demo, setDemo] = useState(false)
   const body = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState('reel')
+  const reduced = useStore((s) => s.reducedMotion)
+  // dive: the camera flies into the reel wall; open: the room unfolds as a full page; closing: it folds away
+  const [phase, setPhase] = useState<'dive' | 'open' | 'closing'>('dive')
+  useEffect(() => {
+    setPhase('dive')
+    const t = setTimeout(() => setPhase('open'), reduced || intro !== 'done' ? 0 : 1350)
+    return () => clearTimeout(t)
+  }, [zone, intro, reduced])
+  const back = () => { setPhase('closing'); setTimeout(() => nav('/'), reduced ? 0 : 420) }
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const k = e.key.toLowerCase()
+      if ((k === 'escape' || k === 'h') && !document.querySelector('.demo-modal, .modal-back') && !(e.target as HTMLElement)?.closest('input,textarea,select')) { e.stopImmediatePropagation(); back() }
+    }
+    window.addEventListener('keydown', on, { capture: true })
+    return () => window.removeEventListener('keydown', on, { capture: true })
+  }) // eslint-disable-line react-hooks/exhaustive-deps
   useSiteHotkeys()
   useEffect(() => { body.current?.scrollTo({ top: 0 }) ; setActive('reel') }, [zone])
   useEffect(() => {
@@ -118,34 +135,39 @@ export default function ZonePanel() {
   if (intro !== 'done') return null
   return (
     <>
-      <aside className="panel glass" style={{ ['--acc' as any]: z.accent }} aria-label={`${z.place}: ${z.team}`}>
-        <div className="panel-top">
-          <div className="panel-nav">
-            <Link to="/" className="btn small">← Whole site</Link>
-            <div className="panel-zones">
-              {ZONES.map((x) => <Link key={x.id} to={`/${x.id}`} className={x.id === id ? 'on' : ''} style={{ ['--acc' as any]: x.accent }} title={x.place}>{x.key}</Link>)}
-            </div>
-          </div>
-          <div className="toc" role="tablist">
+      <div className={`zroom zroom-${phase}`} style={{ ['--acc' as any]: z.accent }} aria-label={`${z.place}: ${z.team}`} aria-hidden={phase === 'dive'}>
+        <div className="room-chrome">
+          <button className="btn small" onClick={back}>← Back to the job site</button>
+          <div className="room-title"><span className="mono">Zone {z.key}</span>{z.place}</div>
+          <nav className="room-toc" role="tablist">
             {SECTIONS.map(([k, l]) => <button key={k} className={active === k ? 'on' : ''} onClick={() => go(k)}>{l}</button>)}
+          </nav>
+          <div className="panel-zones">
+            {ZONES.map((x) => <Link key={x.id} to={`/${x.id}`} className={x.id === id ? 'on' : ''} style={{ ['--acc' as any]: x.accent }} title={x.place}>{x.key}</Link>)}
           </div>
         </div>
-        <div className="panel-body scroll" ref={body}>
-          <header className="zone-head">
-            <div className="eyebrow" style={{ color: z.accent }}>Zone {z.key} · {z.where} · {z.system}</div>
-            <h1>{z.place}</h1>
-            <p className="zone-tag">{f.tagline} <span className="muted">{(f.openingLines || [])[0]}</span></p>
-            <div className="zone-status">
-              <span className="pill" style={{ background: 'color-mix(in srgb, var(--acc) 18%, transparent)', color: z.accent }}>{z.team}</span>
-              <span className="pill" style={{ border: '1px solid var(--glass-line-strong)' }}>Clock · {z.clock}</span>
-              {pass ? <span className="pill pass-pill">PASS · {z.checks.length}/{z.checks.length}</span> : <span className="pill" style={{ border: '1px solid var(--glass-line-strong)' }}>Functional test · {n}/{z.checks.length}</span>}
+        <div className="room-scroll scroll" ref={body}>
+         <div className="room-wrap">
+          <header className="room-hero">
+            <div className="room-hero-text">
+              <div className="eyebrow" style={{ color: z.accent }}>Zone {z.key} · {z.where}</div>
+              <h1>{z.place}</h1>
+              <p className="zone-tag">{f.tagline} <span className="muted">{(f.openingLines || [])[0]}</span></p>
+              <div className="zone-status">
+                <span className="pill" style={{ background: 'color-mix(in srgb, var(--acc) 18%, transparent)', color: z.accent }}>{z.team}</span>
+                <span className="pill" style={{ border: '1px solid var(--glass-line-strong)' }}>Clock · {z.clock}</span>
+                {pass ? <span className="pill pass-pill">PASS · {z.checks.length}/{z.checks.length}</span> : <span className="pill" style={{ border: '1px solid var(--glass-line-strong)' }}>Functional test · {n}/{z.checks.length}</span>}
+              </div>
+              <p className="zone-blurb">{z.blurb}</p>
+              <div className="room-jump">
+                <button className="btn solid" onClick={() => go('try')}>▶ Try the demo</button>
+                <button className="btn" onClick={() => go('worth')}>What it's worth</button>
+              </div>
             </div>
-            <p className="zone-blurb">{z.blurb}</p>
+            <section data-s="reel" className="room-reel">
+              <ReelPlayer key={id} reelId={f.reel} autoPlay={phase === 'open'} />
+            </section>
           </header>
-
-          <section data-s="reel">
-            <ReelPlayer reelId={f.reel} />
-          </section>
 
           <section data-s="glance">
             <h2>At a glance</h2>
@@ -289,8 +311,9 @@ export default function ZonePanel() {
             </div>
             <p className="muted small">Illustrative walkthroughs with invented customers and records. Figures are labeled by source. Future-state designs are proposals for discussion.</p>
           </section>
+         </div>
         </div>
-      </aside>
+      </div>
       {demo && <Suspense fallback={null}><DemoModal zone={id} onClose={() => setDemo(false)} /></Suspense>}
     </>
   )

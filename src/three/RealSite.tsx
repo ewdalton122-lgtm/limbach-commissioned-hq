@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Text } from '@react-three/drei'
 import * as THREE from 'three'
@@ -7,6 +7,7 @@ import { curtainWall, pbr, solid, videoTex, worldBox, canvasTex, type PBRSet } f
 import { G } from './materials'
 import { useStore } from '../store'
 import { asset, media, reelById } from '../content'
+import { SCREENS, type ScreenDef } from './screens'
 
 const FONT = () => asset('fonts/inter-latin-800-normal.woff')
 const FONT_MED = () => asset('fonts/inter-latin-600-normal.woff')
@@ -29,11 +30,11 @@ function Cyl({ p, r, h, mat, axis = 'y', seg = 24 }: { p: V3; r: number; h: numb
 }
 
 /** In-world lettering: inlaid, painted, vinyl or LED. */
-function Sign({ children, p, rot = [0, 0, 0], size = 1, color = '#ffffff', glow = 0, font = 'heavy', anchorX = 'center', anchorY = 'middle', spacing = 0.04, maxWidth, opacity = 1 }: { children: ReactNode; p: V3; rot?: V3; size?: number; color?: string; glow?: number; font?: 'heavy' | 'med' | 'mono'; anchorX?: any; anchorY?: any; spacing?: number; maxWidth?: number; opacity?: number }) {
+function Sign({ children, p, rot = [0, 0, 0], size = 1, color = '#ffffff', glow = 0, font = 'heavy', anchorX = 'center', anchorY = 'middle', spacing = 0.04, maxWidth, opacity = 1, outline }: { children: ReactNode; p: V3; rot?: V3; size?: number; color?: string; glow?: number; font?: 'heavy' | 'med' | 'mono'; anchorX?: any; anchorY?: any; spacing?: number; maxWidth?: number; opacity?: number; outline?: string }) {
   const intro = useStore((s) => s.intro)
   const f = font === 'mono' ? FONT_MONO() : font === 'med' ? FONT_MED() : FONT()
   return (
-    <Text position={p} rotation={rot} fontSize={size} font={f} anchorX={anchorX} anchorY={anchorY} letterSpacing={spacing} maxWidth={maxWidth} visible={intro === 'done' || intro === 'reveal'}>
+    <Text position={p} rotation={rot} fontSize={size} font={f} anchorX={anchorX} anchorY={anchorY} letterSpacing={spacing} maxWidth={maxWidth} visible={intro === 'done' || intro === 'reveal'} outlineWidth={outline ? size * 0.06 : 0} outlineColor={outline || '#000'}>
       {children}
       {glow > 0
         ? <meshBasicMaterial color={new THREE.Color(color).multiplyScalar(glow)} toneMapped={false} transparent opacity={opacity} />
@@ -54,39 +55,98 @@ function useZoneHandlers(zone: string) {
 }
 
 const posterLoader = new THREE.TextureLoader()
-/** A reel playing on the building: a flush LED media wall with its own lettered rail. Click to go inside. */
-function ReelScreen({ reel, zone, p, rot = [0, 0, 0], w, h, label }: { reel: string; zone: string; p: V3; rot?: V3; w: number; h: number; label?: string }) {
+const SCREEN_VS = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`
+const SCREEN_FS = /* glsl */ `
+uniform sampler2D map; uniform float uTime, uBright, uHover, uSeed; varying vec2 vUv;
+void main(){
+  vec3 c = texture2D(map, vUv).rgb;
+  c = clamp((c - 0.5) * 1.1 + 0.5, 0.0, 1.0);
+  float l = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(vec3(l), c, 1.15);
+  // a light sweep crosses the glass every few seconds
+  float ph = fract(uTime / 6.5 + uSeed);
+  float sx = vUv.x * 0.8 + vUv.y * 0.35 - (ph * 2.6 - 0.8);
+  c += vec3(0.30, 0.42, 0.45) * exp(-sx * sx * 90.0) * 0.55;
+  vec2 e = min(vUv, 1.0 - vUv);
+  c *= uBright * mix(0.82, 1.0, smoothstep(0.0, 0.04, min(e.x, e.y)));
+  c += vec3(0.0, 0.69, 0.74) * uHover * 0.16;
+  gl_FragColor = vec4(c, 1.0);
+  #include <colorspace_fragment>
+}`
+const CHASE_FS = /* glsl */ `
+uniform float uTime, uHover; uniform vec3 uCol; uniform vec2 uSize, uInner; varying vec2 vUv;
+void main(){
+  vec2 p = (vUv - 0.5) * uSize;
+  vec2 q = abs(p) - uInner * 0.5;
+  if (max(q.x, q.y) < 0.0) discard;
+  float a = atan(p.y, p.x) / 6.2831853;
+  float dash = smoothstep(0.35, 0.5, fract(a * 46.0 - uTime * 0.55)) * smoothstep(0.85, 0.7, fract(a * 46.0 - uTime * 0.55));
+  vec3 c = uCol * (0.25 + 1.9 * dash) * (1.0 + uHover * 1.4);
+  gl_FragColor = vec4(c, 1.0);
+  #include <colorspace_fragment>
+}`
+
+/** A reel playing on the building: an LED media wall with chase lights and a lettered rail. Click to go inside. */
+function ReelScreen({ def }: { def: ScreenDef }) {
+  const { reel, zone, p, rotY, w, h, label } = def
   const r = reelById(reel)!
-  const vt = useMemo(() => videoTex(media(r.files.loop || r.files.small)), [r])
+  const vt = useMemo(() => videoTex(media((r.files as any).wall || r.files.loop || r.files.small)), [r])
   const poster = useMemo(() => { const t = posterLoader.load(media(r.files.poster)); t.colorSpace = THREE.SRGBColorSpace; return t }, [r])
-  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: poster, toneMapped: false }), [poster])
+  const seed = useMemo(() => Math.random(), [])
+  const mat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: SCREEN_VS, fragmentShader: SCREEN_FS, toneMapped: false, uniforms: { map: { value: poster }, uTime: G.uTime, uBright: { value: 1 }, uHover: { value: 0 }, uSeed: { value: seed } } }), [poster, seed])
+  const accent = useMemo(() => new THREE.Color(zone === 'sales' ? COL.green : zone === 'marketing' ? COL.lime : zone === 'service' ? COL.teal : COL.sf), [zone])
+  const railH = Math.max(0.9, w * 0.07)
+  const b = Math.max(0.16, w * 0.012)
+  const outerW = w + b * 2, outerH = h + b * 2 + railH
+  const chaseW = outerW + 0.36, chaseH = outerH + 0.36
+  const chase = useMemo(() => new THREE.ShaderMaterial({ vertexShader: SCREEN_VS, fragmentShader: CHASE_FS, toneMapped: false, uniforms: { uTime: G.uTime, uHover: { value: 0 }, uCol: { value: accent }, uSize: { value: new THREE.Vector2(chaseW, chaseH) }, uInner: { value: new THREE.Vector2(outerW - 0.02, outerH - 0.02) } } }), [accent, chaseW, chaseH, outerW, outerH])
   const bezel = useMemo(() => solid({ color: '#0c0e0f', metalness: 0.55, roughness: 0.38 }), [])
-  const sheen = useMemo(() => solid({ color: '#ffffff', metalness: 1, roughness: 0.06, transparent: true, opacity: 0.07, physical: true }), [])
-  const glowMat = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(COL.teal).multiplyScalar(1.6), toneMapped: false, transparent: true, opacity: 0 }), [])
+  const sheen = useMemo(() => solid({ color: '#ffffff', metalness: 1, roughness: 0.06, transparent: true, opacity: 0.06, physical: true }), [])
+  const dot = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff3b30').multiplyScalar(2), toneMapped: false, transparent: true }), [])
+  const live = useRef(false)
   const hovered = useStore((s) => s.hovered)
   const h2 = useZoneHandlers(zone)
-  const railH = Math.max(0.6, w * 0.05)
-  useFrame((_, dt) => {
+  useFrame(({ clock }, dt) => {
     const v = vt.video
-    const want = v.readyState >= 2 && v.currentTime > 0.05 ? vt.tex : poster
-    if (mat.map !== want) { mat.map = want; mat.needsUpdate = true }
-    const target = 0.3 + 0.9 * G.uCommission.value
-    mat.color.setScalar(THREE.MathUtils.lerp(mat.color.r, target, Math.min(1, dt * 3)))
-    glowMat.opacity += ((hovered === zone ? 0.95 : 0) - glowMat.opacity) * Math.min(1, dt * 6)
+    // latch on the video once it is really playing, so the wall never flickers back to the poster on loop
+    if (!live.current && v.readyState >= 2 && v.currentTime > 0.05) { live.current = true; mat.uniforms.map.value = vt.tex }
+    const target = 0.6 + 0.6 * G.uCommission.value
+    mat.uniforms.uBright.value += (target - mat.uniforms.uBright.value) * Math.min(1, dt * 3)
+    const hv = hovered === zone ? 1 : 0
+    mat.uniforms.uHover.value += (hv - mat.uniforms.uHover.value) * Math.min(1, dt * 6)
+    chase.uniforms.uHover.value = mat.uniforms.uHover.value
+    dot.opacity = 0.35 + 0.65 * (Math.sin(clock.elapsedTime * 4 + seed * 6) > 0 ? 1 : 0)
   })
-  const b = 0.16
+  const railY = -h / 2 - railH / 2
+  // rail lettering as big as the rail allows, without the label running into GO INSIDE
+  const ls = Math.min(railH * 0.48, (w * 0.94) / ((label.length + 13) * 0.74))
   return (
-    <group position={p} rotation={rot}>
-      <mesh material={glowMat} position={[0, label ? -railH / 2 : 0, -0.13]}><planeGeometry args={[w + 0.9, h + 0.9 + (label ? railH : 0)]} /></mesh>
-      <mesh material={bezel} position={[0, label ? -railH / 2 : 0, -0.06]} castShadow receiveShadow><boxGeometry args={[w + b * 2, h + b * 2 + (label ? railH : 0), 0.12]} /></mesh>
+    <group position={p} rotation={[0, rotY, 0]}>
+      <mesh material={chase} position={[0, -railH / 2, -0.1]} raycast={() => null}><planeGeometry args={[chaseW, chaseH]} /></mesh>
+      <mesh material={bezel} position={[0, -railH / 2, -0.06]} castShadow receiveShadow {...h2}><boxGeometry args={[outerW, outerH, 0.12]} /></mesh>
       <mesh material={mat} position={[0, 0, 0.004]} {...h2}><planeGeometry args={[w, h]} /></mesh>
       <mesh material={sheen} position={[0, 0, 0.012]} raycast={() => null}><planeGeometry args={[w, h]} /></mesh>
-      {label && <>
-        <Sign p={[-w / 2 + 0.05, -h / 2 - railH / 2 - b / 2, 0.01]} size={railH * 0.42} font="mono" anchorX="left" color="#bfe9ec" glow={1.1} spacing={0.12}>{label}</Sign>
-        <Sign p={[w / 2 - 0.05, -h / 2 - railH / 2 - b / 2, 0.01]} size={railH * 0.42} font="mono" anchorX="right" color={COL.lime} glow={1.3} spacing={0.12}>{'WATCH  \u203a'}</Sign>
-      </>}
+      <mesh material={dot} position={[-w / 2 + ls * 0.45, railY, 0.012]}><circleGeometry args={[ls * 0.28, 20]} /></mesh>
+      <Sign p={[-w / 2 + ls * 1.05, railY, 0.012]} size={ls} font="heavy" anchorX="left" color="#ffffff" glow={1.05} spacing={0.08}>{label}</Sign>
+      <Sign p={[w / 2 - 0.05, railY, 0.012]} size={ls} font="heavy" anchorX="right" color={COL.lime} glow={1.3} spacing={0.08}>{'GO INSIDE  ›'}</Sign>
     </group>
   )
+}
+
+/** A brand mark printed on the building (from the real logo artwork). */
+function LogoSign({ src, p, w, rot = [0, 0, 0] }: { src: string; p: V3; w: number; rot?: V3 }) {
+  const [t, setT] = useState<{ tex: THREE.Texture; a: number } | null>(null)
+  useEffect(() => {
+    const img = new Image(); img.crossOrigin = 'anonymous'
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = 2048; c.height = Math.round(2048 * (img.height / img.width || 0.19))
+      c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8
+      setT({ tex, a: c.height / c.width })
+    }
+    img.src = src
+  }, [src])
+  if (!t) return null
+  return <mesh position={p} rotation={rot}><planeGeometry args={[w, w * t.a]} /><meshStandardMaterial map={t.tex} transparent roughness={0.45} metalness={0.1} /></mesh>
 }
 
 /* ---------------- the plinth: a site model cut in section, standing on Viewpoint ---------------- */
@@ -157,9 +217,10 @@ function ViewpointLettering() {
   })
   return (
     <group>
-      <Sign p={[-58, -11.95, 18.02]} size={2.6} color={COL.teal} glow={1.6} anchorX="left" spacing={0.18}>VIEWPOINT VISTA</Sign>
-      <Sign p={[-17.5, -11.95, 18.02]} size={0.62} color="#bfe9ec" glow={1.1} anchorX="left" font="mono" spacing={0.16} maxWidth={40}>SYSTEM OF RECORD · VIEWPOINT STAYS · EVERY SYSTEM STANDS ON IT</Sign>
-      <Sign p={[70.02, -11.95, -15]} rot={[0, Math.PI / 2, 0]} size={2.2} color={COL.teal} glow={1.4} spacing={0.18}>VIEWPOINT VISTA</Sign>
+      <Sign p={[-66, -11.95, 18.02]} size={2.9} color={COL.teal} glow={1.7} anchorX="left" spacing={0.14}>VIEWPOINT VISTA</Sign>
+      <Sign p={[-27, -11.95, 18.02]} size={1.55} color="#d8f6f8" glow={1.25} anchorX="left" spacing={0.1}>SYSTEM OF RECORD · VIEWPOINT STAYS · EVERY SYSTEM STANDS ON IT</Sign>
+      <Sign p={[70.02, -11.35, -15]} rot={[0, Math.PI / 2, 0]} size={2.3} color={COL.teal} glow={1.5} spacing={0.14}>VIEWPOINT VISTA</Sign>
+      <Sign p={[70.02, -13.05, -15]} rot={[0, Math.PI / 2, 0]} size={0.95} color="#d8f6f8" glow={1.2} spacing={0.1}>SYSTEM OF RECORD · VIEWPOINT STAYS</Sign>
       {/* inlaid seams: data running through the foundation */}
       <mesh material={seam} position={[0, -10.02, 18.03]}><boxGeometry args={[140, 0.07, 0.02]} /></mesh>
       <mesh material={seam} position={[0, -13.98, 18.03]}><boxGeometry args={[140, 0.07, 0.02]} /></mesh>
@@ -200,19 +261,19 @@ function Hospital() {
       <Slab min={[-22.2, 3.8, 13.85]} max={[22.2, 4.15, 14.2]} mat={mats.fin} unit={2} />
       {/* parapets + penthouse */}
       <Slab min={[-13.2, 34, -22.2]} max={[13.2, 35, -21.8]} mat={mats.roof} />
-      <Slab min={[-13.2, 34, -6.2]} max={[13.2, 35, -5.8]} mat={mats.roof} />
+      <Slab min={[-13.2, 34, -6.2]} max={[13.2, 36.0, -5.8]} mat={mats.dark} unit={2} />
       <Slab min={[-13.2, 34, -22.2]} max={[-12.8, 35, -5.8]} mat={mats.roof} />
       <Slab min={[12.8, 34, -22.2]} max={[13.2, 35, -5.8]} mat={mats.roof} />
       <Slab min={[-2, 34, -21]} max={[5, 38, -16]} mat={mats.metal} unit={2} />
       {/* entrance canopy */}
       <Slab min={[-7.5, 4.2, 14]} max={[7.5, 4.9, 17.4]} mat={mats.white} />
       {[-6.8, 6.8].map((x) => <Cyl key={x} p={[x, 2.1, 17]} r={0.18} h={4.2} mat={mats.metal} />)}
-      <Sign p={[0, 4.55, 17.42]} size={0.38} color="#20262a" font="med" spacing={0.14}>WESTMERE REGIONAL MEDICAL CENTER · MAIN ENTRANCE</Sign>
+      <Sign p={[0, 4.55, 17.42]} size={0.56} color="#1a1f22" font="heavy" spacing={0.08}>WESTMERE REGIONAL MEDICAL CENTER</Sign>
       {/* emergency bay */}
       <Slab min={[12, 0, 14]} max={[21, 3.6, 17.6]} mat={mats.white} />
-      <Sign p={[16.5, 3.0, 17.62]} size={0.55} color="#c8102e" font="heavy" spacing={0.16}>EMERGENCY</Sign>
+      <Sign p={[16.5, 2.85, 17.62]} size={0.95} color="#c8102e" font="heavy" spacing={0.1}>EMERGENCY</Sign>
       {/* building name on the tower crown */}
-      <Sign p={[0, 33.3, -5.78]} size={1.05} color="#f4f6f6" font="heavy" spacing={0.3}>WESTMERE</Sign>
+      <Sign p={[0, 35.0, -5.76]} size={1.5} color="#f4f6f6" glow={1.15} font="heavy" spacing={0.32}>WESTMERE</Sign>
       <Helipad />
     </group>
   )
@@ -237,7 +298,7 @@ function Helipad() {
 function Lobby() {
     return (
     <group>
-      <ReelScreen reel="r1" zone="marketing" p={[-15.1, 4.35, 14.34]} w={10.4} h={5.85} label="L · THE LOBBY · MARKETING" />
+      <ReelScreen def={SCREENS.marketing} />
     </group>
   )
 }
@@ -267,14 +328,14 @@ function Roof() {
         <Slab min={[2, 35, -13.1]} max={[8, 37.6, -8.9]} mat={m.unit} unit={2} />
         <Cyl p={[3.6, 37.65, -11]} r={1.0} h={0.1} mat={m.fan} />
         <Cyl p={[6.4, 37.65, -11]} r={1.0} h={0.1} mat={m.fan} />
-        <Sign p={[5, 36.3, -8.86]} size={0.5} color="#20262a" font="mono" spacing={0.1}>RTU-4</Sign>
+        <Sign p={[5, 36.3, -8.86]} size={0.85} color="#1a1f22" font="heavy" spacing={0.06}>RTU-4</Sign>
       </group>
       <mesh ref={shimmer} position={[5, 37.9, -11]}>
         <cylinderGeometry args={[2.6, 1.7, 2.2, 24, 1, true]} />
         <meshBasicMaterial color="#ff6a2b" transparent opacity={0.25} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
       {/* rooftop media frame on steel legs */}
-      <ReelScreen reel="r2" zone="sales" p={[0, 26.7, -5.66]} w={20.4} h={11.475} label="2 · THE ROOF · SALES & QUOTING" />
+      <ReelScreen def={SCREENS.sales} />
     </group>
   )
 }
@@ -297,8 +358,8 @@ function Basement() {
         <Cyl p={[-16.5, -6.2, 14]} r={1.5} h={8} axis="x" mat={m.chiller} />
         <Slab min={[-20.9, -8, 7.3]} max={[-12.1, -7.5, 10.7]} mat={m.skid} unit={2} />
         <Slab min={[-20.9, -8, 12.3]} max={[-12.1, -7.5, 15.7]} mat={m.skid} unit={2} />
-        <Sign p={[-16.5, -6.2, 15.52]} size={0.42} color="#f2f5f5" font="mono">CH-2</Sign>
-        <Sign p={[-16.5, -6.2, 10.52]} size={0.42} color="#f2f5f5" font="mono">CH-1</Sign>
+        <Sign p={[-16.5, -6.2, 15.52]} size={0.75} color="#ffffff" font="heavy">CH-2</Sign>
+        <Sign p={[-16.5, -6.2, 10.52]} size={0.75} color="#ffffff" font="heavy">CH-1</Sign>
       </group>
       {[-4, -1].map((x) => <group key={x}><Cyl p={[x, -7.1, 9.5]} r={0.75} h={1.6} mat={m.chiller} /><Cyl p={[x, -7.1, 14]} r={0.75} h={1.6} mat={m.chiller} /></group>)}
       <Cyl p={[-9, -1.25, 5.0]} r={0.42} h={25} axis="x" mat={m.pipeCHW} />
@@ -307,9 +368,11 @@ function Basement() {
       {[-18, -12, -6, 0].map((x) => <mesh key={x} material={m.led} position={[x, -0.85, 11]}><boxGeometry args={[3.2, 0.08, 0.3]} /></mesh>)}
       <pointLight position={[-9, -2.2, 12]} intensity={60} distance={18} color="#ffe7c4" />
       {/* the reel on the back wall, and stencilled wall paint */}
-      <ReelScreen reel="r3" zone="service" p={[-6.2, -3.95, 4.46]} w={8.6} h={4.84} label="B · MECHANICAL ROOM · SERVICE" />
-      <Sign p={[-21.2, -2.55, 4.36]} size={0.5} color="#f0c400" font="heavy" anchorX="left" spacing={0.08}>NO SIGNAL ZONE</Sign>
-      <Sign p={[-21.2, -3.15, 4.36]} size={0.3} color="#e9eef0" font="mono" anchorX="left" spacing={0.12}>FIELD SERVICE · OFFLINE FIRST</Sign>
+      {/* the reel stands in the cut-away, facing out of the section, so it reads from the street */}
+      <ReelScreen def={SCREENS.service} />
+      {[-8.9, -0.7].map((x) => <Slab key={'leg' + x} min={[x - 0.1, -8, 16.55]} max={[x + 0.1, -7.4, 16.75]} mat={m.skid} unit={1} />)}
+      <Sign p={[-21.2, -1.75, 4.36]} size={0.95} color="#f0c400" font="heavy" anchorX="left" spacing={0.05}>B · MECHANICAL ROOM</Sign>
+      <Sign p={[-21.2, -2.75, 4.36]} size={0.6} color="#ffffff" font="heavy" anchorX="left" spacing={0.06}>NO SIGNAL ZONE · FIELD SERVICE</Sign>
     </group>
   )
 }
@@ -317,7 +380,7 @@ function Basement() {
 /* ---------------- the riser + utility tunnel ---------------- */
 function RiserAndTunnel() {
   const m = useMemo(() => ({
-    glass: solid({ color: '#cfe8e2', metalness: 0.2, roughness: 0.08, transparent: true, opacity: 0.34, physical: true, envMapIntensity: 1.4, zone: 'riser' }),
+    glass: solid({ color: '#7fa59d', metalness: 0.3, roughness: 0.06, transparent: true, opacity: 0.5, physical: true, envMapIntensity: 1.4, zone: 'riser' }),
     frame: solid({ color: '#c9ced1', metalness: 0.8, roughness: 0.3, zone: 'riser' }),
     conduit: new THREE.MeshBasicMaterial({ color: new THREE.Color(COL.lime).multiplyScalar(1.6), toneMapped: false }),
     ins: solid({ color: '#eceae4', roughness: 0.7, zone: 'riser' }),
@@ -326,11 +389,19 @@ function RiserAndTunnel() {
   useFrame(() => { m.conduit.color.set(COL.lime).multiplyScalar(0.45 + 1.4 * G.uCommission.value) })
   return (
     <group>
-      <Slab min={[13, -2.4, -8]} max={[15.4, 36, -5.4]} mat={m.glass} cast={false} />
-      {[-8, -5.4].map((z) => [13, 15.4].map((x) => <Slab key={x + ':' + z} min={[x - 0.08, -2.4, z - 0.08]} max={[x + 0.08, 36, z + 0.08]} mat={m.frame} unit={1} />))}
-      <mesh material={m.conduit} position={[14.2, 16.8, -6.7]}><boxGeometry args={[0.26, 38.4, 0.26]} /></mesh>
-      <Sign p={[15.43, 17.5, -6.7]} rot={[0, Math.PI / 2, Math.PI / 2]} size={0.82} color={COL.lime} glow={1.5} spacing={0.18}>SALESFORCE PLATFORM · MULESOFT · DATA 360</Sign>
-      <Sign p={[14.2, 17.5, -5.37]} rot={[0, 0, Math.PI / 2]} size={0.82} color={COL.lime} glow={1.5} spacing={0.18}>SALESFORCE PLATFORM · MULESOFT · DATA 360</Sign>
+      {/* the riser: a glass spine on the tower corner, turned to face the street, carrying the platform through every level */}
+      <group position={[17.1, 0, -7.6]} rotation={[0, 0.66, 0]}>
+        <mesh material={m.glass} position={[0, 18.3, 0]}><boxGeometry args={[10, 41.4, 3.2]} /></mesh>
+        {[-5, 5].map((x) => [-1.6, 1.6].map((z) => <mesh key={x + ':' + z} material={m.frame} position={[x, 18.4, z]} castShadow><boxGeometry args={[0.26, 41.6, 0.26]} /></mesh>))}
+        {Array.from({ length: 10 }, (_, i) => 3.9 + i * 4).map((y) => <mesh key={'rb' + y} material={m.frame} position={[0, y, 0]}><boxGeometry args={[10.2, 0.2, 3.4]} /></mesh>)}
+        <mesh material={m.frame} position={[0, 39.3, 0]} castShadow><boxGeometry args={[10.4, 0.5, 3.6]} /></mesh>
+        {[-4.3, 4.3].map((x) => <mesh key={x} material={m.conduit} position={[x, 18.3, 0]}><boxGeometry args={[0.3, 41.4, 0.3]} /></mesh>)}
+        <Sign p={[-3.15, 28.4, 1.74]} rot={[0, 0, Math.PI / 2]} size={2.0} color={COL.sf} glow={1.6} spacing={0.05}>SALESFORCE</Sign>
+        <Sign p={[-1.05, 28.4, 1.74]} rot={[0, 0, Math.PI / 2]} size={2.0} color="#ffffff" glow={1.3} spacing={0.05}>PLATFORM</Sign>
+        <Sign p={[1.05, 28.4, 1.74]} rot={[0, 0, Math.PI / 2]} size={2.0} color={COL.teal} glow={1.6} spacing={0.05}>MULESOFT</Sign>
+        <Sign p={[3.15, 28.4, 1.74]} rot={[0, 0, Math.PI / 2]} size={2.0} color={COL.lime} glow={1.6} spacing={0.05}>DATA 360</Sign>
+        <Sign p={[0, 40.3, 1.82]} size={0.85} color="#ffffff" glow={1.2} spacing={0.12}>THE RISER</Sign>
+      </group>
       {/* tunnel: chilled water + the data trunk in one gallery */}
       {/* the tunnel stops at the basement walls; the basement stays open in section */}
       {([[-41, 38], [24, 40]] as [number, number][]).map(([cx, len]) => <group key={cx}>
@@ -338,8 +409,8 @@ function RiserAndTunnel() {
         <Cyl p={[cx, -3.6, 16.5]} r={0.55} h={len} axis="x" mat={m.ins} />
         <mesh material={m.conduit} position={[cx, -2.3, 14.3]}><boxGeometry args={[len, 0.24, 0.24]} /></mesh>
       </group>)}
-      <Sign p={[24, -3.4, 12.25]} size={0.62} color="#e9eef0" font="mono" spacing={0.16}>UTILITY TUNNEL · CHILLED WATER + DATA</Sign>
-      <Sign p={[-40, -3.4, 12.25]} size={0.62} color={COL.lime} glow={1.2} font="mono" spacing={0.16}>THE RISER · ONE PLATFORM UNDER THE WHOLE SITE</Sign>
+      <Sign p={[24, -3.6, 12.25]} size={1.05} color="#ffffff" font="heavy" spacing={0.06}>UTILITY TUNNEL · CHILLED WATER + DATA</Sign>
+      <Sign p={[-41, -3.6, 12.25]} size={1.05} color={COL.lime} glow={1.3} font="heavy" spacing={0.06}>ONE PLATFORM UNDER THE WHOLE SITE</Sign>
     </group>
   )
 }
@@ -362,27 +433,37 @@ function Trailer() {
   const h = useZoneHandlers('integration')
   return (
     <group>
+      {/* two-storey Limbach site office: the Controls Room */}
       <group onClick={h.onClick} onPointerOver={h.onPointerOver} onPointerOut={h.onPointerOut}>
-        <Slab min={[-53, 0.1, 0.2]} max={[-39, 0.8, 4.8]} mat={m.skirt} unit={2} />
-        <Slab min={[-53, 0.8, 0]} max={[-39, 4.6, 5]} mat={m.siding} unit={7} />
-        <Slab min={[-53.02, 3.15, 5.0]} max={[-38.98, 3.45, 5.04]} mat={m.stripeG} cast={false} />
-        <Slab min={[-53.02, 2.85, 5.0]} max={[-38.98, 3.1, 5.04]} mat={m.stripeT} cast={false} />
-        {[-51.5, -48.7, -45.9].map((x) => <Slab key={x} min={[x, 1.6, 5.0]} max={[x + 2.2, 2.7, 5.05]} mat={m.glass} cast={false} />)}
-        <Slab min={[-42.2, 0.8, 5.0]} max={[-40.8, 3.5, 5.06]} mat={m.glass} cast={false} />
-        <Sign p={[-52.6, 4.05, 5.06]} size={0.62} color={COL.charcoal} font="heavy" anchorX="left" spacing={0.06}>LIMBACH</Sign>
-        {/* upper module */}
-        <Slab min={[-53, 4.6, 0]} max={[-39, 9.0, 5]} mat={m.siding} unit={7} />
-        <Slab min={[-53.05, 4.55, -0.05]} max={[-38.95, 4.7, 5.05]} mat={m.skirt} unit={2} />
-        {[-43.6, -41.4].map((x) => <Slab key={'u' + x} min={[x, 6.3, 5.0]} max={[x + 1.8, 7.6, 5.05]} mat={m.glass} cast={false} />)}
-        <Slab min={[-53.02, 8.25, 5.0]} max={[-38.98, 8.5, 5.04]} mat={m.stripeG} cast={false} />
+        <Slab min={[-57.5, 0.1, 0.2]} max={[-38.5, 0.8, 4.8]} mat={m.skirt} unit={2} />
+        <Slab min={[-57.5, 0.8, 0]} max={[-38.5, 4.6, 5]} mat={m.siding} unit={7} />
+        <Slab min={[-57.55, 4.55, -0.05]} max={[-38.45, 4.72, 5.05]} mat={m.skirt} unit={2} />
+        <Slab min={[-57.5, 4.72, 0]} max={[-38.5, 11.0, 5]} mat={m.siding} unit={7} />
+        <Slab min={[-57.6, 10.9, -0.1]} max={[-38.4, 11.2, 5.1]} mat={m.skirt} unit={2} />
+        {/* brand band on the ground floor */}
+        <Slab min={[-57.52, 1.05, 5.0]} max={[-38.48, 1.3, 5.04]} mat={m.stripeT} cast={false} />
+        <Slab min={[-57.52, 1.34, 5.0]} max={[-38.48, 1.59, 5.04]} mat={m.stripeG} cast={false} />
+        {[-46.6, -43.9].map((x) => <Slab key={x} min={[x, 1.95, 5.0]} max={[x + 2.2, 3.55, 5.05]} mat={m.glass} cast={false} />)}
+        <Slab min={[-41.1, 0.8, 5.0]} max={[-39.5, 3.75, 5.06]} mat={m.glass} cast={false} />
+        {[-45.2, -42.4].map((x) => <Slab key={'u' + x} min={[x, 6.6, 5.0]} max={[x + 2.2, 8.4, 5.05]} mat={m.glass} cast={false} />)}
+        <Slab min={[-45.4, 9.6, 5.0]} max={[-38.6, 9.85, 5.04]} mat={m.stripeG} cast={false} />
+        {/* side lettering facing the street */}
+        <Sign p={[-38.44, 9.3, 2.5]} rot={[0, Math.PI / 2, 0]} size={1.05} color={COL.charcoal} font="heavy" spacing={0.02}>LIMBACH</Sign>
+        <Sign p={[-38.44, 8.1, 2.5]} rot={[0, Math.PI / 2, 0]} size={0.48} color={COL.green} font="heavy" spacing={0.04}>CONTROLS ROOM</Sign>
       </group>
+      {/* rooftop channel letters, lit, so the name reads from across the site */}
+      <group position={[-48, 11.2, 2.6]} rotation={[0, 0.32, 0]}>
+        {[-4.6, 4.6].map((x) => <mesh key={x} position={[x, 0.7, -0.2]} castShadow><boxGeometry args={[0.14, 1.4, 0.14]} /><meshStandardMaterial color="#3a4044" metalness={0.7} roughness={0.4} /></mesh>)}
+        <mesh position={[0, 0.5, -0.2]}><boxGeometry args={[9.6, 0.14, 0.14]} /><meshStandardMaterial color="#3a4044" metalness={0.7} roughness={0.4} /></mesh>
+        <Sign p={[0, 1.55, 0]} size={2.3} color="#ffffff" glow={1.15} font="heavy" spacing={0.03} outline={COL.green}>LIMBACH</Sign>
+      </group>
+      <LogoSign src={asset('brand/limbach/limbach-logo-black.svg')} p={[-52.2, 3.05, 5.04]} w={9.6} />
       {/* steps */}
-      {[0, 1, 2].map((s) => <Slab key={s} min={[-42.4, 0.1, 5 + s * 0.4]} max={[-40.6, 0.8 - s * 0.25, 5.4 + s * 0.4]} mat={m.steel} unit={1} />)}
-      {/* the reel on a site screen beside the trailer */}
-      <ReelScreen reel="r4" zone="integration" p={[-48.4, 7.15, 5.16]} w={6.4} h={3.6} label="C · CONTROLS ROOM" />
+      {[0, 1, 2].map((s) => <Slab key={s} min={[-41.3, 0.1, 5 + s * 0.4]} max={[-39.3, 0.8 - s * 0.25, 5.4 + s * 0.4]} mat={m.steel} unit={1} />)}
+      <ReelScreen def={SCREENS.integration} />
       {/* Limbach site containers */}
       <Slab min={[-58, 0.1, -10]} max={[-46, 2.7, -7.6]} mat={m.container} unit={2.4} />
-      <Sign p={[-52, 1.7, -7.55]} size={0.9} color="#ffffff" font="heavy" spacing={0.08}>LIMBACH</Sign>
+      <Sign p={[-52, 1.45, -7.55]} size={1.35} color="#ffffff" font="heavy" spacing={0.04}>LIMBACH</Sign>
       <Slab min={[-58, 0.1, -16]} max={[-46, 2.7, -13.6]} mat={m.container2} unit={2.4} />
       {/* a door that isn't on the drawings (CTO room) */}
       {focus === 'integration' && (

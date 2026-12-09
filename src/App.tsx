@@ -23,6 +23,7 @@ const ZONE_ROUTES = ['marketing', 'sales', 'service', 'integration']
 function useRouteFocus() {
   const loc = useLocation()
   const setFocus = useStore((s) => s.setFocus)
+  const setRoom = useStore((s) => s.setRoom)
   const setIntro = useStore((s) => s.setIntro)
   useEffect(() => {
     const seg = loc.pathname.split('/')[1] || ''
@@ -30,8 +31,9 @@ function useRouteFocus() {
     if (ZONE_ROUTES.includes(seg)) f = seg as Focus
     if (seg === 'cto') f = 'cto'
     if (seg === 'thread') f = 'home'
+    setRoom(ZONE_ROUTES.includes(seg))
     setFocus(f)
-  }, [loc.pathname, setFocus])
+  }, [loc.pathname, setFocus, setRoom])
   // Skip the opening on deep links and repeat visits in the same session.
   useEffect(() => {
     const seen = sessionStorage.getItem('westmere-intro')

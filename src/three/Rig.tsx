@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
+import { SCREENS, diveView } from './screens'
 import gsap from 'gsap'
 
 // Keep camera flights on real time even when frames are slow.
@@ -28,33 +29,35 @@ export function Rig() {
   const focus = useStore((s) => s.focus)
   const intro = useStore((s) => s.intro)
   const reduced = useStore((s) => s.reducedMotion)
+  const room = useStore((s) => s.room)
   const controls = useRef<any>(null)
   const { camera, size } = useThree()
   const aspect = size.width / Math.max(1, size.height)
   useEffect(() => { controls.current?.target.set(-2, 6, -4); (window as any).__rig = { camera, controls: controls.current } }, [camera])
   useEffect(() => {
     if (intro !== 'done' || !controls.current) return
-    const v = VIEWS[focus]
+    const scr = room ? SCREENS[focus] : undefined
+    const v = scr ? diveView(scr, aspect) : VIEWS[focus]
     const c = controls.current
-    const d = reduced ? 0.01 : 1.6
+    const d = reduced ? 0.01 : scr ? 1.5 : 1.6
     // portrait screens: step back so the whole subject fits, and sit it below the headline
-    const m = aspect < 1 ? Math.min(1.75, 1 + (1 - aspect) * 1.4) : 1
+    const m = aspect < 1 && !scr ? Math.min(1.75, 1 + (1 - aspect) * 1.4) : 1
     const dist = Math.hypot(v.pos[0] - v.target[0], v.pos[1] - v.target[1], v.pos[2] - v.target[2]) * m
     // home: subject sits below the headline; zones: subject rides above the bottom sheet
-    const dy = aspect < 1 ? (focus === 'home' ? 14 : -dist * 0.2) : 0
+    const dy = aspect < 1 && !scr ? (focus === 'home' ? 14 : -dist * 0.2) : 0
     const t = [v.target[0], v.target[1] + dy, v.target[2]]
     const pos = v.pos.map((p, i) => v.target[i] + (p - v.target[i]) * m + (i === 1 ? dy : 0))
-    gsap.to(camera.position, { x: pos[0], y: pos[1], z: pos[2], duration: d, ease: 'power3.inOut', overwrite: true })
+    gsap.to(camera.position, { x: pos[0], y: pos[1], z: pos[2], duration: d, ease: scr ? 'power2.inOut' : 'power3.inOut', overwrite: true })
     gsap.to(c.target, { x: t[0], y: t[1], z: t[2], duration: d, ease: 'power3.inOut', overwrite: true, onUpdate: () => c.update() })
-  }, [focus, intro, camera, reduced, aspect < 1])
+  }, [focus, intro, camera, reduced, aspect < 1, room])
   return (
     <OrbitControls
       ref={controls}
       makeDefault
-      enabled={intro === 'done'}
+      enabled={intro === 'done' && !room}
       enableDamping
       dampingFactor={0.08}
-      minDistance={12}
+      minDistance={room ? 1 : 12}
       maxDistance={260}
       maxPolarAngle={Math.PI * 0.52}
     />
@@ -64,7 +67,7 @@ export function Rig() {
 /** Panel offset: shift the projection so the subject sits left of an open side panel. */
 export function ViewOffset() {
   const { camera, size } = useThree()
-  const panel = useStore((s) => (s.focus !== 'home' ? 1 : 0))
+  const panel = useStore((s) => (s.focus !== 'home' && !s.room ? 1 : 0))
   const intro = useStore((s) => s.intro)
   const cur = useRef(0)
   if (CAPTURE) (window as any).__cam = camera
