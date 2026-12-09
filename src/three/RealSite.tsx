@@ -8,7 +8,6 @@ import { G } from './materials'
 import { useStore } from '../store'
 import { asset, media, reelById } from '../content'
 import { SCREENS, type ScreenDef } from './screens'
-import { Letters } from './Letters'
 import { Ribbon } from './Ribbon'
 
 const FONT = () => asset('fonts/inter-latin-800-normal.woff')
@@ -137,21 +136,30 @@ function ReelScreen({ def }: { def: ScreenDef }) {
   )
 }
 
-/** A brand mark printed on the building (from the real logo artwork). */
-function LogoSign({ src, p, w, rot = [0, 0, 0] }: { src: string; p: V3; w: number; rot?: V3 }) {
+/** A brand mark printed on the building, from the real logo artwork. With `h`, it is drawn on an opaque white panel (optionally captioned). */
+function LogoSign({ src, p, w, h, rot = [0, 0, 0], pad = 0.1, caption }: { src: string; p: V3; w: number; h?: number; rot?: V3; pad?: number; caption?: string }) {
   const [t, setT] = useState<{ tex: THREE.Texture; a: number } | null>(null)
   useEffect(() => {
     const img = new Image(); img.crossOrigin = 'anonymous'
     img.onload = () => {
-      const c = document.createElement('canvas'); c.width = 2048; c.height = Math.round(2048 * (img.height / img.width || 0.19))
-      c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
+      const ia = img.height / img.width || 0.19
+      const c = document.createElement('canvas'); c.width = 2048; c.height = Math.round(2048 * (h ? h / w : ia))
+      const x = c.getContext('2d')!
+      if (h) {
+        x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height)
+        const capH = caption ? c.height * 0.28 : 0
+        const boxW = c.width * (1 - pad * 2), boxH = (c.height - capH) * (1 - pad * 2)
+        const lw = Math.min(boxW, boxH / ia), lh = lw * ia
+        x.drawImage(img, (c.width - lw) / 2, (c.height - capH - lh) / 2 + (c.height - capH) * pad * 0.4, lw, lh)
+        if (caption) { x.fillStyle = '#16181a'; x.font = `800 ${Math.round(capH * 0.74)}px Inter, Arial`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(caption, c.width / 2, c.height - capH * 0.62) }
+      } else x.drawImage(img, 0, 0, c.width, c.height)
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8
       setT({ tex, a: c.height / c.width })
     }
     img.src = src
-  }, [src])
+  }, [src, w, h, pad, caption])
   if (!t) return null
-  return <mesh position={p} rotation={rot}><planeGeometry args={[w, w * t.a]} /><meshBasicMaterial map={t.tex} transparent /></mesh>
+  return <mesh position={p} rotation={rot}><planeGeometry args={[w, h ?? w * t.a]} /><meshBasicMaterial map={t.tex} transparent={!h} toneMapped={false} /></mesh>
 }
 
 /* ---------------- the plinth: a site model cut in section, standing on Viewpoint ---------------- */
@@ -229,10 +237,10 @@ function ViewpointLettering() {
   return (
     <group>
       {/* the name stands proud of the slab in solid letters: Viewpoint is the foundation */}
-      <Letters text="VIEWPOINT VISTA" size={4.3} depth={0.45} p={[-66.5, -12.75, 18]} anchorX="left" spacing={0.03} face={vp.face} side={vp.side} />
-      <Letters text="SYSTEM OF RECORD · VIEWPOINT STAYS · EVERY SYSTEM STANDS ON IT" size={1.75} depth={0.22} p={[-14.5, -12.75, 18]} anchorX="left" spacing={0.03} face={vp.sub} side={vp.subSide} />
-      <Letters text="VIEWPOINT VISTA" size={3.5} depth={0.4} p={[70, -12.0, -15]} rot={[0, Math.PI / 2, 0]} spacing={0.03} face={vp.face} side={vp.side} />
-      <Letters text="SYSTEM OF RECORD · VIEWPOINT STAYS" size={1.1} depth={0.15} p={[70, -14.5, -15]} rot={[0, Math.PI / 2, 0]} spacing={0.03} face={vp.sub} side={vp.subSide} />
+      <Sign p={[-66.5, -12.75, 18.04]} size={4.4} color="#ffffff" glow={1} font="heavy" anchorX="left" spacing={0.02}>VIEWPOINT VISTA</Sign>
+      <Sign p={[-14.5, -12.75, 18.04]} size={1.8} color={COL.lime} glow={1} font="heavy" anchorX="left" spacing={0.03}>SYSTEM OF RECORD · VIEWPOINT STAYS · EVERY SYSTEM STANDS ON IT</Sign>
+      <Sign p={[70.04, -11.9, -15]} rot={[0, Math.PI / 2, 0]} size={3.6} color="#ffffff" glow={1} font="heavy" spacing={0.02}>VIEWPOINT VISTA</Sign>
+      <Sign p={[70.04, -14.45, -15]} rot={[0, Math.PI / 2, 0]} size={1.15} color={COL.lime} glow={1} font="heavy" spacing={0.03}>SYSTEM OF RECORD · VIEWPOINT STAYS</Sign>
       {/* inlaid seams: data running through the foundation */}
       <mesh material={seam} position={[0, -10.02, 18.03]}><boxGeometry args={[140, 0.07, 0.02]} /></mesh>
       <mesh material={seam} position={[0, -15.45, 18.03]}><boxGeometry args={[140, 0.07, 0.02]} /></mesh>
@@ -403,7 +411,7 @@ function RiserAndTunnel() {
     ins: solid({ color: '#eceae4', roughness: 0.7, zone: 'riser' }),
     chw: solid({ color: '#2f7fb0', roughness: 0.45, metalness: 0.2, zone: 'riser' }),
   }), [])
-  const bladeMats = useMemo(() => BLADES.map((b) => solid({ color: b.color, metalness: 0, roughness: 0.7, emissive: b.color, emissiveIntensity: 0.15, zone: 'riser' })), [])
+  const bladeMats = useMemo(() => BLADES.map((b) => solid({ color: b.color, metalness: 0, roughness: 0.8, emissive: b.color, emissiveIntensity: 0.4, zone: 'riser' })), [])
   const letterMats = useMemo(() => ({
     white: flat('#ffffff', 'riser'),
     whiteSide: solid({ color: '#c9cfd1', roughness: 0.85, zone: 'riser' }),
@@ -415,7 +423,8 @@ function RiserAndTunnel() {
   useFrame(() => {
     const c = G.uCommission.value
     m.conduit.color.set(COL.lime).multiplyScalar(0.45 + 1.4 * c)
-    bladeMats.forEach((mm) => { (mm as THREE.MeshStandardMaterial).emissiveIntensity = 0.04 + 0.18 * c })
+    // the blades carry their own colour, so they never fall into shadow and lose the lettering
+    bladeMats.forEach((mm) => { (mm as THREE.MeshStandardMaterial).emissiveIntensity = 0.22 + 0.33 * c })
   })
   return (
     <group>
@@ -425,15 +434,13 @@ function RiserAndTunnel() {
         {BLADES.map((b, i) => (
           <group key={b.word} position={[(i - 1) * 3.3, 0, 0]}>
             <mesh material={bladeMats[i]} position={[0, 19.3, 0]} castShadow receiveShadow><boxGeometry args={[2.95, 43.4, 1.4]} /></mesh>
-            <Letters text={b.word} size={3.0} depth={0.28} p={[0, 17.2, 0.7]} rot={[0, 0, Math.PI / 2]} anchorX="left" spacing={0.02} face={b.dark ? letterMats.charcoal : letterMats.white} side={b.dark ? letterMats.charcoalSide : letterMats.whiteSide} />
+            <Sign p={[0, 17.2, 0.72]} rot={[0, 0, Math.PI / 2]} size={2.85} color="#16181a" glow={1} font="heavy" anchorX="left" spacing={0.02}>{b.word}</Sign>
           </group>
         ))}
         {/* crown */}
         {/* crown: the Salesforce mark over ONE PLATFORM, on a white panel so it reads from anywhere */}
         <mesh material={letterMats.crownEdge} position={[0, 44.4, -0.3]} castShadow><boxGeometry args={[12.6, 7.4, 3.4]} /></mesh>
-        <mesh material={letterMats.crown} position={[0, 44.4, 1.42]}><boxGeometry args={[12.0, 6.8, 0.04]} /></mesh>
-        <LogoSign src={asset('brand/salesforce/salesforce-logo-full-color.png')} p={[0, 45.75, 1.47]} w={5.6} />
-        <Letters text="ONE PLATFORM" size={1.45} depth={0.18} p={[0, 42.05, 1.44]} spacing={0.03} face={letterMats.charcoal} side={letterMats.charcoalSide} />
+        <LogoSign src={asset('brand/salesforce/salesforce-logo-full-color.png')} p={[0, 44.4, 1.45]} w={12.0} h={6.8} pad={0.12} caption="ONE PLATFORM" />
       </group>
       {/* tunnel: chilled water + the data trunk in one gallery */}
       {/* the tunnel stops at the basement walls; the basement stays open in section */}

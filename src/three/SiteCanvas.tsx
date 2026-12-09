@@ -52,7 +52,7 @@ function Post() {
       <Bloom mipmapBlur intensity={0.75} luminanceThreshold={1.05} luminanceSmoothing={0.15} radius={0.6} />
       <HueSaturation saturation={mode === 'today' ? -0.62 : mode === 'leaks' ? 0 : 0.06} />
       <BrightnessContrast brightness={mode === 'today' ? -0.04 : 0} contrast={mode === 'today' ? -0.06 : 0.04} />
-      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+      <ToneMapping mode={ToneMappingMode.NEUTRAL} />
       <Vignette eskil={false} offset={0.25} darkness={0.6} />
     </EffectComposer>
   )
