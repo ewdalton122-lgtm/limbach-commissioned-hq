@@ -2,10 +2,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { useStore } from '../store'
 import { zoneById, type FloorId } from '../content'
 import { sfx } from '../ui/sound'
+import { LoadBar, REDUCED, WorkVeil } from './agentic'
 
-export type Step = { id: string; title: string; body: string; do: string; check?: number; clock?: string; chip?: string; chipOnEnter?: boolean; hold?: number; kind?: 'click' | 'drag' | 'point' | 'tap' }
+/** work: a save/process spinner shown after the click, before the next state. settle: autopilot waits for the screen to call settle() (agent finished typing). */
+export type Step = { id: string; title: string; body: string; do: string; check?: number; clock?: string; chip?: string; chipOnEnter?: boolean; hold?: number; kind?: 'click' | 'drag' | 'point' | 'tap'; work?: { label: string; ms: number }; settle?: boolean }
 
-export type DemoApi = { i: number; act: (id: string) => void; step: Step | undefined; done: boolean }
+export type DemoApi = { i: number; act: (id: string) => void; step: Step | undefined; done: boolean; settle: () => void; auto: boolean; busy: boolean }
 
 type Props = {
   zone: FloorId
@@ -16,11 +18,13 @@ type Props = {
   onFinish?: () => void
   onNext?: () => void
   pass: { goal: string; jab: string; ask: string }
+  /** which screen a step shows: a change plays the page-load transition */
+  screenOf?: (i: number) => string
   children: (api: DemoApi) => ReactNode
 }
 
 /** The shared demo shell: guide, window, checklist tab beside the window, ghost-cursor autopilot, PASS card. */
-export function DemoShell({ zone, title, steps, startChip, autopilot: autoInit = false, onFinish, onNext, pass, children }: Props) {
+export function DemoShell({ zone, title, steps, startChip, autopilot: autoInit = false, onFinish, onNext, pass, screenOf, children }: Props) {
   const z = zoneById(zone)
   const addCheck = useStore((s) => s.addCheck)
   const checks = useStore((s) => s.checks)
@@ -32,19 +36,48 @@ export function DemoShell({ zone, title, steps, startChip, autopilot: autoInit =
   const win = useRef<HTMLDivElement>(null)
   const step = steps[i]
   const done = i >= steps.length
-  useEffect(() => { if (!done) { setShowPass(false); return } const t = setTimeout(() => setShowPass(true), 2600); return () => clearTimeout(t) }, [done])
+  useEffect(() => { if (!done) { setShowPass(false); return } const t = setTimeout(() => setShowPass(true), 4800); return () => clearTimeout(t) }, [done])
   const iRef = useRef(i)
   iRef.current = i
+  const autoRef = useRef(auto)
+  autoRef.current = auto
+  const [busy, setBusy] = useState<string | null>(null)
+  const busyRef = useRef(false)
+  const [settled, setSettled] = useState(false)
+  useEffect(() => { setSettled(false) }, [i])
+  const settle = useCallback(() => setSettled(true), [])
 
-  const act = useCallback((id: string) => {
+  const commit = useCallback(() => {
     const s = steps[iRef.current]
-    if (!s || s.id !== id) return
-    sfx.click()
+    if (!s) return
     if (s.check !== undefined) { addCheck(`${zone}:${s.check}`); setTimeout(() => sfx.tick(), 180) }
     const next = iRef.current + 1
     setI(next)
     if (next >= steps.length) { setTimeout(() => sfx.pass(), 400); onFinish?.() }
   }, [steps, zone, addCheck, onFinish])
+
+  // press → working → reveal: a click never jumps straight to the next state
+  const act = useCallback((id: string) => {
+    const s = steps[iRef.current]
+    if (!s || s.id !== id || busyRef.current) return
+    sfx.click()
+    if (s.work) {
+      busyRef.current = true
+      setBusy(s.work.label)
+      setTimeout(() => { busyRef.current = false; setBusy(null); commit() }, REDUCED ? 150 : s.work.ms * (autoRef.current ? 1 : 0.65))
+    } else commit()
+  }, [steps, commit])
+
+  // a new screen plays the Lightning page-load bar and slides in
+  const screenKey = screenOf ? screenOf(i) : 'page'
+  const [loading, setLoading] = useState(false)
+  const firstKey = useRef(true)
+  useEffect(() => {
+    if (firstKey.current) { firstKey.current = false; return }
+    setLoading(true)
+    const t = setTimeout(() => setLoading(false), REDUCED ? 0 : 750)
+    return () => clearTimeout(t)
+  }, [screenKey])
 
   // Track the current target for the hint ring.
   useLayoutEffect(() => {
@@ -61,9 +94,12 @@ export function DemoShell({ zone, title, steps, startChip, autopilot: autoInit =
     return () => clearInterval(id)
   }, [i, done, step])
 
-  // Autopilot: glide the ghost cursor to the target and click it.
+  // Autopilot: wait for the screen to settle and for reading time, then glide the ghost cursor to the target and click it.
   useEffect(() => {
-    if (!auto || done) return
+    if (!auto || done || busy) return
+    if (step.settle && !settled) return
+    const words = `${step.title} ${step.body}`.split(/\s+/).length
+    const dwell = Math.max(3400, Math.min(7000, 2000 + words * 220))
     let t2: any
     const t1 = setTimeout(() => {
       const root = win.current
@@ -72,9 +108,9 @@ export function DemoShell({ zone, title, steps, startChip, autopilot: autoInit =
       const a = root.getBoundingClientRect(), b = el.getBoundingClientRect()
       setCursor((c) => ({ ...c, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2 }))
       t2 = setTimeout(() => { setCursor((c) => ({ ...c, click: c.click + 1 })); const live = win.current?.querySelector(`[data-t="${step.id}"]`) as HTMLElement | null; if (live) live.click(); else act(step.id) }, 950)
-    }, 2400 + (step.hold || 0))
+    }, dwell + (step.hold || 0))
     return () => { clearTimeout(t1); clearTimeout(t2) }
-  }, [auto, i, done, step, act])
+  }, [auto, i, done, step, act, busy, settled])
 
   // Hotkeys inside a demo: A autopilot, R reset, →/← step.
   useEffect(() => {
@@ -124,12 +160,14 @@ export function DemoShell({ zone, title, steps, startChip, autopilot: autoInit =
         <div className="demo-window">
           <div className="demo-chrome"><span /><span /><span /><em>Salesforce</em></div>
           <div className="demo-screen" ref={win}>
-            {children({ i, act, step, done })}
-            {ring && !done && (
+            <div className="demo-page" key={screenKey}>{children({ i, act, step, done, settle, auto, busy: !!busy })}</div>
+            {loading && <LoadBar />}
+            {busy && <WorkVeil label={busy} />}
+            {ring && !done && !busy && (
               <div className={`demo-ring ${step.kind || 'click'}`} style={{ left: ring.x - 6, top: ring.y - 6, width: ring.width + 12, height: ring.height + 12 }} />
             )}
             {auto && !done && (
-              <div className="ghost" style={{ left: cursor.x, top: cursor.y }}>
+              <div className={`ghost ${busy ? 'busy' : ''}`} style={{ left: cursor.x, top: cursor.y }}>
                 <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#fff" stroke="#111" strokeWidth="1.4" /></svg>
                 <span key={cursor.click} className="ghost-ripple" />
               </div>

@@ -48,6 +48,11 @@ export default function PresenterConsole() {
             <div className="mono muted">Now · {i + 1} of {list.length}</div>
             <h1>{cur.title}</h1>
             <ul>{cur.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+            {cur.handoff && (
+              <div className="console-hand">
+                {cur.handoff.map((h) => <div key={h.to}><span className="mono">Hand to</span><b>{h.to}</b><p>{h.talk}</p></div>)}
+              </div>
+            )}
             <div className="console-a">
               <button className="btn" onClick={() => send({ type: 'goto', i: i - 1 })}>← Back</button>
               <button className="btn solid" onClick={() => send({ type: 'goto', i: i + 1 })}>Next →</button>
@@ -58,6 +63,7 @@ export default function PresenterConsole() {
             <div className="mono muted">Up next</div>
             <h2>{nxt ? nxt.title : 'End of track'}</h2>
             {nxt && <p className="muted">{nxt.notes[0]}</p>}
+            {nxt?.handoff && <p className="muted small">Co-presenter next: {nxt.handoff.map((h) => h.to).join(' · ')}</p>}
             <div className="console-list">
               {list.map((s, k) => (
                 <button key={s.id} className={k === i ? 'on' : ''} onClick={() => send({ type: 'goto', i: k })}>

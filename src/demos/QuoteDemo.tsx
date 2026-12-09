@@ -1,26 +1,27 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { DemoShell, type Step } from './engine'
 import { Btn, Card, Field, GlobalHeader, Modal, Path, Phone, RecordHeader, SlackCard, Std, Toast, Util, usd } from './slds'
 import { asset, tryit } from '../content'
+import { AgentCard, CountUp, Skeleton, Spinner, Stagger, Stream, Thinking, TimedProgress, TypeIn, useAfter, usePhase } from './agentic'
 
 const g: any = (tryit as any)['price-it']
 
 export const QUOTE_STEPS: Step[] = [
-  { id: 'm-save', title: 'Captured on the roof.', body: 'On a site visit, Avery Castellano spots a failing rooftop unit at Westmere and logs it from a phone in about 20 seconds.', do: 'Tap Save.', check: 0, clock: '8:42 AM', chip: 'On the roof', kind: 'tap' },
+  { id: 'm-save', title: 'Captured on the roof.', body: 'On a site visit, Avery Castellano spots a failing rooftop unit at Westmere and logs it from a phone in about 20 seconds.', do: 'Tap Save.', check: 0, clock: '8:42 AM', chip: 'On the roof', kind: 'tap', settle: true, work: { label: 'Saving · syncing to Salesforce…', ms: 1300 } },
   { id: 'k-drag', title: 'One pipeline.', body: 'It joins one pipeline: every branch, every service job, every project. The Westmere chiller project sits in the same view.', do: 'Move the new card to Proposal.', check: 1, clock: '9:05 AM', kind: 'drag' },
-  { id: 'q-browse', title: g.configure.title, body: 'Back at the desk, the quote starts from one catalog. No personal pricing file.', do: 'Click Browse Catalogs.', clock: '10:02 AM' },
-  { id: 'q-configure', title: g.configure.title, body: g.configure.body, do: g.configure.do },
+  { id: 'q-browse', title: g.configure.title, body: 'Back at the desk, the quote starts from one catalog. No personal pricing file.', do: 'Click Browse Catalogs.', clock: '10:02 AM', work: { label: 'Loading the Limbach catalog…', ms: 900 } },
+  { id: 'q-configure', title: g.configure.title, body: g.configure.body, do: g.configure.do, work: { label: 'Opening the configurator…', ms: 800 } },
   { id: 'q-tonnage', title: g.tonnage.title, body: g.tonnage.body, do: g.tonnage.do },
-  { id: 'q-size', title: g.choice.title, body: g.choice.body, do: g.choice.do },
-  { id: 'q-save', title: g.save.title, body: g.save.body, do: g.save.do },
+  { id: 'q-size', title: g.choice.title, body: g.choice.body, do: g.choice.do, work: { label: 'Re-pricing · applying the Tampa labor rate…', ms: 1200 } },
+  { id: 'q-save', title: g.save.title, body: g.save.body, do: g.save.do, work: { label: 'Adding 5 lines to the quote…', ms: 1300 } },
   { id: 'q-net', title: g.net.title, body: g.net.body, do: g.net.do, check: 2, clock: '10:14 AM', kind: 'point' },
-  { id: 'q-discount', title: g.discount.title, body: g.discount.body, do: g.discount.do },
-  { id: 'q-submit', title: g.submit.title, body: g.submit.body, do: g.submit.do },
-  { id: 'slack-approve', title: 'Approved from Slack.', body: 'Renee Whitfield, the Tampa branch sales manager, approves it from Slack, in minutes.', do: 'Click Approve.', check: 3, clock: '10:31 AM', chip: 'Approved' },
-  { id: 'doc-generate', title: 'Pick the brand.', body: 'The proposal comes out on brand, with no IT ticket. The seller picks the template.', do: 'Click Generate Document.' },
+  { id: 'q-discount', title: g.discount.title, body: `${g.discount.body} Agentforce Deal Coach shows how far the discount can go before it needs approval.`, do: g.discount.do, settle: true },
+  { id: 'q-submit', title: g.submit.title, body: g.submit.body, do: g.submit.do, work: { label: 'Submitting · routing to Renee Whitfield…', ms: 1400 } },
+  { id: 'slack-approve', title: 'Approved from Slack.', body: 'Renee Whitfield, the Tampa branch sales manager, approves it from Slack, in minutes.', do: 'Click Approve.', check: 3, clock: '10:31 AM', chip: 'Approved', settle: true, work: { label: 'Approving in Slack…', ms: 900 } },
+  { id: 'doc-generate', title: 'Pick the brand.', body: 'The proposal comes out on brand, with no IT ticket. The seller picks the template.', do: 'Click Generate Document.', work: { label: 'Opening templates…', ms: 700 } },
   { id: 'doc-template', title: 'One template per brand.', body: 'Limbach, Harper Limbach and Industrial Air each have their own template.', do: 'Choose Limbach.' },
-  { id: 'doc-send', title: 'Quote sent before lunch.', body: 'Same customer, same morning. The branded PDF goes to Jordan Pell at Westmere.', do: 'Click Send.', check: 4, clock: '11:52 AM', chip: 'Quote sent' },
-  { id: 'won', title: 'Next morning: closed won.', body: 'When the customer says yes, the job goes straight to Viewpoint. Viewpoint stays, and nothing disappears.', do: 'Click Mark as Closed Won.', check: 5, clock: 'Next morning', chip: 'Same morning' },
+  { id: 'doc-send', title: 'Quote sent before lunch.', body: 'Same customer, same morning. The branded PDF goes to Jordan Pell at Westmere.', do: 'Click Send.', check: 4, clock: '11:52 AM', chip: 'Quote sent', settle: true, work: { label: 'Sending to Jordan Pell…', ms: 1300 } },
+  { id: 'won', title: 'Next morning: closed won.', body: 'When the customer says yes, the job goes straight to Viewpoint. Viewpoint stays, and nothing disappears.', do: 'Click Mark as Closed Won.', check: 5, clock: 'Next morning', chip: 'Same morning', work: { label: 'Saving…', ms: 800 } },
 ]
 
 const LINES = [
@@ -78,6 +79,68 @@ function Kanban({ act }: { act: (id: string) => void }) {
   )
 }
 
+function DealCoach({ settle, act, live }: { settle: () => void; act: (id: string) => void; live: boolean }) {
+  const [thought, setThought] = useState(!live)
+  const [said, setSaid] = useState(!live)
+  return (
+    <AgentCard title="Deal Coach" working={!said} className="coach">
+      {!thought ? (
+        <Thinking stepMs={760} steps={[
+          { label: 'Comparing similar rooftop-unit deals', detail: '18 closed in Florida · average discount 8%' },
+          { label: 'Checking the margin floor', detail: 'Service jobs: 22% gross margin minimum' },
+          { label: 'Checking the approval policy', detail: 'Over 10% routes to the branch sales manager' },
+        ]} used="Closed Won quotes, pricing policy, approval rules" onDone={() => setThought(true)} />
+      ) : (
+        <>
+          <p><Stream text="Up to 10% keeps this job above the margin floor. Westmere asked for 12% to match a competitor; that works, but it needs Renee’s approval. I drafted the reason for her." onDone={() => { setSaid(true); settle() }} /></p>
+          {said && <div className="a-reco"><b>Suggested reason:</b> “Match competing bid; multi-site healthcare account with a $2.48M project in flight.”</div>}
+          {said && live && <div className="coach-a"><Btn small brand t="q-discount" onClick={() => act('q-discount')}>Apply 12% and add reason</Btn></div>}
+        </>
+      )}
+    </AgentCard>
+  )
+}
+
+function SlackApproval({ act, settle }: { act: (id: string) => void; settle: () => void }) {
+  const arrived = useAfter(1500)
+  useEffect(() => { if (arrived) { const t = setTimeout(settle, 400); return () => clearTimeout(t) } }, [arrived, settle])
+  return (
+    <div className="s-side-phone">
+      <SlackCard channel="Approvals">
+        {!arrived ? <div className="sl-typing"><span /><span /><span /> Salesforce is posting…</div> : (
+          <div className="sl-msg slide">
+            <b>Approval requested · Q-00482</b>
+            <span>Westmere – Rooftop unit replacement</span>
+            <span>Discount 12% (limit 10%) · Total {usd(LINES.reduce((a, l) => a + l.net * l.qty, 0) * 0.88)}</span>
+            <span className="sl-reason">Reason (drafted by Agentforce): Match competing bid; multi-site healthcare account with a $2.48M project in flight.</span>
+            <span className="muted">Requested by Avery Castellano</span>
+            <div className="sl-a"><button className="sl-btn ok" data-t="slack-approve" onClick={() => act('slack-approve')}>Approve</button><button className="sl-btn">Reject</button></div>
+          </div>
+        )}
+      </SlackCard>
+      <span className="s-mobile-note">Renee Whitfield · Branch Sales Manager, Tampa</span>
+    </div>
+  )
+}
+
+function Handoff() {
+  const p = usePhase([700, 900, 900, 600])
+  const nodes = [['Salesforce', 'Closed Won · quote Q-00482'], ['MuleSoft', 'Viewpoint project API'], ['Viewpoint', 'Project created']]
+  return (
+    <Card title="Integration status" icon="flow">
+      <div className="handoff">
+        {nodes.map(([n, d], k) => (
+          <div key={n} className={`ho-n ${p > k ? 'on' : p === k ? 'cur' : ''}`}>
+            <span className="ho-dot">{p > k ? <Util name="check" size={11} color="#fff" /> : p === k ? <Spinner size={12} light /> : null}</span>
+            <b>{n}</b><em>{d}</em>
+          </div>
+        ))}
+      </div>
+      {p >= 3 && <div className="s-int slide"><Util name="success" size={16} color="#2e844a" /> <b>Project created in Viewpoint ✓</b><span>Job <TypeIn value="24-1187" cps={14} /> · via Viewpoint connector</span></div>}
+    </Card>
+  )
+}
+
 function QuoteGrid({ i, act }: { i: number; act: (id: string) => void }) {
   const lines = i >= 7 ? LINES : []
   const subtotal = LINES.reduce((a, l) => a + l.net * l.qty, 0)
@@ -100,8 +163,8 @@ function QuoteGrid({ i, act }: { i: number; act: (id: string) => void }) {
             <table className="s-table">
               <thead><tr><th>Product</th><th>Qty</th><th>List Price</th><th>Net Unit Price</th><th>Total</th></tr></thead>
               <tbody>
-                {lines.map((l) => (
-                  <tr key={l.name} className="s-line-in">
+                {lines.map((l, k) => (
+                  <tr key={l.name} className="s-line-in" style={{ animationDelay: `${i === 7 ? k * 140 : 0}ms` }}>
                     <td>{l.name}</td><td>{l.qty}</td><td>{usd(l.list)}</td>
                     <td>
                       {l.labor ? (
@@ -125,10 +188,10 @@ function QuoteGrid({ i, act }: { i: number; act: (id: string) => void }) {
           )}
           {lines.length > 0 && (
             <div className="s-totals">
-              <Field label="Discount" value={disc ? '12%' : '0%'} t="q-discount" onClick={() => act('q-discount')} focus={i === 8} warn={disc ? 'Discounts over 10% need manager approval.' : undefined} />
-              <div><span>Subtotal</span><b>{usd(subtotal)}</b></div>
-              <div><span>Discount</span><b>−{usd(subtotal * disc)}</b></div>
-              <div className="grand"><span>Total</span><b>{usd(subtotal * (1 - disc))}</b></div>
+              <Field label="Discount" value={disc ? '12%' : '0%'} focus={i === 8} warn={disc ? 'Discounts over 10% need manager approval.' : undefined} />
+              <div><span>Subtotal</span><b>{i === 7 ? <CountUp to={subtotal} ms={1300} format={usd} /> : usd(subtotal)}</b></div>
+              <div><span>Discount</span><b>−{i === 9 ? <CountUp to={subtotal * disc} ms={900} format={usd} /> : usd(subtotal * disc)}</b></div>
+              <div className="grand"><span>Total</span><b>{i === 7 || i === 9 ? <CountUp from={i === 9 ? subtotal : 0} to={subtotal * (1 - disc)} ms={1300} format={usd} /> : usd(subtotal * (1 - disc))}</b></div>
             </div>
           )}
         </Card>
@@ -139,12 +202,47 @@ function QuoteGrid({ i, act }: { i: number; act: (id: string) => void }) {
   )
 }
 
+function CatalogBody({ act }: { act: (id: string) => void }) {
+  const loaded = useAfter(800)
+  return (
+    <div className="s-catalog">
+      <div className="s-cat-side"><b>Limbach catalog</b><span className="on">HVAC · Rooftop</span><span>Chillers</span><span>Boilers</span><span>Controls</span><span>Service agreements</span></div>
+      {!loaded ? <div className="s-cat-grid">{[0, 1, 2, 3].map((k) => <div key={k} className="s-prod"><Skeleton rows={3} /></div>)}</div> : (
+        <Stagger className="s-cat-grid" gap={110}>
+          {[['Rooftop unit replacement', 'Unit, crane lift, rigging, removal and disposal'], ['Rooftop unit repair', 'Diagnosis and parts'], ['Economizer retrofit', 'Damper and controls'], ['Preventive maintenance', 'Quarterly visit']].map(([n, d], k) => (
+            <div key={n} className="s-prod">
+              <Std name="product" size={28} /><b>{n}</b><span>{d}</span>
+              {k === 0 ? <Btn small t="q-configure" onClick={() => act('q-configure')}>Configure</Btn> : <Btn small>Add</Btn>}
+            </div>
+          ))}
+        </Stagger>
+      )}
+    </div>
+  )
+}
+
+function PdfBody({ settle }: { settle: () => void }) {
+  const [ready, setReady] = useState(false)
+  useEffect(() => { if (ready) { const t = setTimeout(settle, 900); return () => clearTimeout(t) } }, [ready, settle])
+  if (!ready) return <div className="pdf-gen"><TimedProgress ms={2800} labels={['Merging 5 quote lines…', 'Applying the Limbach template…', 'Rendering PDF…', 'Attached to quote Q-00482']} onDone={() => setReady(true)} /></div>
+  const total = LINES.reduce((a, l) => a + l.net * l.qty, 0) * 0.88
+  return (
+    <div className="s-pdf slide">
+      <div className="pdf-h"><img src={asset('brand/limbach/limbach-logo-black.svg')} alt="Limbach" /><div><b>Proposal Q-00482</b><span>Tampa branch</span></div></div>
+      <div className="pdf-to"><b>Prepared for</b> Jordan Pell, Director of Facilities · Westmere Regional Medical Center</div>
+      <table className="s-table"><tbody>{LINES.map((l) => <tr key={l.name}><td>{l.name}</td><td>{l.qty}</td><td>{usd(l.net * l.qty)}</td></tr>)}</tbody></table>
+      <div className="pdf-tot">Total (12% discount applied) <b>{usd(total)}</b></div>
+      <div className="pdf-f">Limbach · Proposal</div>
+    </div>
+  )
+}
+
 export default function QuoteDemo({ autopilot, onNext }: { autopilot?: boolean; onNext?: () => void }) {
   const steps = useMemo(() => QUOTE_STEPS, [])
   return (
-    <DemoShell zone="sales" title="Quote by lunch" steps={steps} autopilot={autopilot} onNext={onNext} startChip="On the roof"
+    <DemoShell zone="sales" title="Quote by lunch" steps={steps} autopilot={autopilot} onNext={onNext} startChip="On the roof" screenOf={(i) => (i === 0 ? 'phone' : i === 1 ? 'kanban' : i <= 13 ? 'quote' : 'opp')}
       pass={{ goal: 'The goal: quotes in under a day.', jab: 'This is Lightning.', ask: 'Send us one recent quote. We’ll rebuild it in Salesforce, live.' }}>
-      {({ i, act }) => {
+      {({ i, act, settle }) => {
         if (i === 0) return (
           <div className="s-mobile-stage">
             <Phone time="8:42">
@@ -155,7 +253,7 @@ export default function QuoteDemo({ autopilot, onNext }: { autopilot?: boolean; 
                 <Field label="Record Type" value="Service Job" />
                 <Field label="Stage" value="Qualification" />
                 <Field label="Close Date" value="Next week" />
-                <Field label="Notes" value="RTU-4 short-cycling. Replace like-for-like, 15 ton." />
+                <Field label="Notes" focus value={<TypeIn value="RTU-4 short-cycling. Replace like-for-like, 15 ton." cps={30} delay={600} onDone={settle} />} />
               </div>
               <div className="m-a"><Btn brand t="m-save" onClick={() => act('m-save')}>Save</Btn></div>
             </Phone>
@@ -170,17 +268,7 @@ export default function QuoteDemo({ autopilot, onNext }: { autopilot?: boolean; 
               <Modal wide title={i === 3 ? 'Browse Catalogs · Quote Q-00482' : 'Product Configurator · Rooftop unit replacement'}
                 footer={i >= 4 ? <><Btn>Cancel</Btn><Btn brand t="q-save" onClick={() => act('q-save')}>Save</Btn></> : undefined}>
                 {i === 3 ? (
-                  <div className="s-catalog">
-                    <div className="s-cat-side"><b>Limbach catalog</b><span className="on">HVAC · Rooftop</span><span>Chillers</span><span>Boilers</span><span>Controls</span><span>Service agreements</span></div>
-                    <div className="s-cat-grid">
-                      {[['Rooftop unit replacement', 'Unit, crane lift, rigging, removal and disposal'], ['Rooftop unit repair', 'Diagnosis and parts'], ['Economizer retrofit', 'Damper and controls'], ['Preventive maintenance', 'Quarterly visit']].map(([n, d], k) => (
-                        <div key={n} className="s-prod">
-                          <Std name="product" size={28} /><b>{n}</b><span>{d}</span>
-                          {k === 0 ? <Btn small t="q-configure" onClick={() => act('q-configure')}>Configure</Btn> : <Btn small>Add</Btn>}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  <CatalogBody act={act} />
                 ) : (
                   <div className="s-config">
                     <div>
@@ -203,20 +291,8 @@ export default function QuoteDemo({ autopilot, onNext }: { autopilot?: boolean; 
                 )}
               </Modal>
             )}
-            {i === 10 && (
-              <div className="s-side-phone">
-                <SlackCard channel="Approvals">
-                  <div className="sl-msg">
-                    <b>Approval requested · Q-00482</b>
-                    <span>Westmere – Rooftop unit replacement</span>
-                    <span>Discount 12% (limit 10%) · Total {usd(LINES.reduce((a, l) => a + l.net * l.qty, 0) * 0.88)}</span>
-                    <span className="muted">Requested by Avery Castellano</span>
-                    <div className="sl-a"><button className="sl-btn ok" data-t="slack-approve" onClick={() => act('slack-approve')}>Approve</button><button className="sl-btn">Reject</button></div>
-                  </div>
-                </SlackCard>
-                <span className="s-mobile-note">Renee Whitfield · Branch Sales Manager, Tampa</span>
-              </div>
-            )}
+            {i === 8 && <div className="coach-dock"><DealCoach live settle={settle} act={act} /></div>}
+            {i === 10 && <SlackApproval act={act} settle={settle} />}
           </>
         )
         if (i === 12 || i === 13) return (
@@ -233,13 +309,7 @@ export default function QuoteDemo({ autopilot, onNext }: { autopilot?: boolean; 
                   ))}
                 </div>
               ) : (
-                <div className="s-pdf">
-                  <div className="pdf-h"><img src={asset('brand/limbach/limbach-logo-black.svg')} alt="Limbach" /><div><b>Proposal Q-00482</b><span>Tampa branch</span></div></div>
-                  <div className="pdf-to"><b>Prepared for</b> Jordan Pell, Director of Facilities · Westmere Regional Medical Center</div>
-                  <table className="s-table"><tbody>{LINES.map((l) => <tr key={l.name}><td>{l.name}</td><td>{l.qty}</td><td>{usd(l.net * l.qty)}</td></tr>)}</tbody></table>
-                  <div className="pdf-tot">Total (12% discount applied) <b>{usd(LINES.reduce((a, l) => a + l.net * l.qty, 0) * 0.88)}</b></div>
-                  <div className="pdf-f">Limbach · Proposal</div>
-                </div>
+                <PdfBody settle={settle} />
               )}
             </Modal>
           </>
@@ -257,9 +327,7 @@ export default function QuoteDemo({ autopilot, onNext }: { autopilot?: boolean; 
               </div>
               {i >= 15 && (
                 <div className="s-grid2">
-                  <Card title="Integration status" icon="flow">
-                    <div className="s-int"><Util name="success" size={16} color="#2e844a" /> <b>Project created in Viewpoint ✓</b><span>Job 24-1187 · via Viewpoint connector</span></div>
-                  </Card>
+                  <Handoff />
                   <SlackCard channel="#shared-services">
                     <div className="sl-msg"><b>Won: Westmere – Rooftop unit replacement</b><span>Viewpoint job 24-1187 created. Crew scheduling can start.</span></div>
                   </SlackCard>

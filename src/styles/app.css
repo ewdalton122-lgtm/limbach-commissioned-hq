@@ -659,3 +659,9 @@ input[type='range'] { accent-color: var(--teal); width: 100%; }
 .zroom { border-top: 0; }
 .zroom::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2; background: linear-gradient(90deg, #00B0BC 0 33.3%, #00A854 33.3% 66.6%, #D0DC14 66.6% 100%); }
 .room-hero h1 + .zone-tag { margin-top: 0; }
+
+.console-hand { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.console-hand > div { padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--lime) 45%, transparent); background: color-mix(in srgb, var(--lime) 8%, transparent); }
+.console-hand .mono { display: block; font-size: 10.5px; color: var(--lime); }
+.console-hand b { font-size: 16px; }
+.console-hand p { margin: 4px 0 0; color: #c9d3d6; font-size: 14px; }
