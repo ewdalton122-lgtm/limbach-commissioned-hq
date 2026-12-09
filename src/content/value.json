@@ -1,0 +1,615 @@
+{
+ "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+ "adoption": {
+  "value": 1,
+  "range": {
+   "min": 0.1,
+   "max": 1,
+   "step": 0.05
+  },
+  "marks": [
+   {
+    "value": 0.45,
+    "label": "Early adoption"
+   },
+   {
+    "value": 0.7,
+    "label": "Most teams on"
+   },
+   {
+    "value": 1,
+    "label": "Full adoption"
+   }
+  ]
+ },
+ "reviewLine": "Salesforce estimate, pending Limbach review",
+ "headline": {
+  "value": "~$10.3M",
+  "type": "sfEstimate",
+  "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+  "label": "a year at full adoption"
+ },
+ "phases": [
+  {
+   "id": "p1",
+   "name": "Sales and marketing on one platform",
+   "figure": {
+    "value": "$5.6M",
+    "type": "sfEstimate",
+    "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+    "label": "a year"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Field service around Viewpoint",
+   "figure": {
+    "value": "$4.7M",
+    "type": "sfEstimate",
+    "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+    "label": "a year"
+   }
+  }
+ ],
+ "levers": [
+  {
+   "id": "win-more",
+   "name": "Win more of the work in view",
+   "phase": "p1",
+   "floors": [
+    "sales",
+    "marketing"
+   ],
+   "amount": 3.8,
+   "figure": {
+    "value": "$3.8M",
+    "type": "sfEstimate",
+    "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+    "label": "a year"
+   },
+   "friction": "Field and web leads never reach the CRM.",
+   "action": "Sales Cloud and Marketing Cloud capture every lead.",
+   "kpi": "1 more win in every 50"
+  },
+  {
+   "id": "one-crm",
+   "name": "One CRM, fewer tools",
+   "phase": "p1",
+   "floors": [
+    "sales",
+    "marketing"
+   ],
+   "amount": 0.7,
+   "figure": {
+    "value": "$0.7M",
+    "type": "sfEstimate",
+    "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+    "label": "a year"
+   },
+   "friction": "Today's CRM looks modern, but it can't flex.",
+   "action": "One CRM replaces the exports, today's CRM and the marketing automation tool.",
+   "kpi": "0.8 hours a week back per user"
+  },
+  {
+   "id": "acquired",
+   "name": "Acquired and renewing customers",
+   "phase": "p1",
+   "floors": [
+    "integration"
+   ],
+   "amount": 1.1,
+   "figure": {
+    "value": "$1.1M",
+    "type": "sfEstimate",
+    "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+    "label": "a year"
+   },
+   "friction": "Acquired customers wait six months, and renewals live in spreadsheets.",
+   "action": "Data 360 puts every customer on one record.",
+   "kpi": "2% more from acquired customers"
+  },
+  {
+   "id": "tech-time",
+   "name": "Technician time into Viewpoint",
+   "phase": "p2",
+   "floors": [
+    "service"
+   ],
+   "amount": 1.6,
+   "figure": {
+    "value": "$1.6M",
+    "type": "sfEstimate",
+    "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+    "label": "a year"
+   },
+   "friction": "Technician time is rebuilt by hand.",
+   "action": "Field Service time flows to Viewpoint.",
+   "kpi": "40% less service rework",
+   "limbachLeak": "labor-capture"
+  },
+  {
+   "id": "field-app",
+   "name": "One field app, billed spot work",
+   "phase": "p2",
+   "floors": [
+    "service"
+   ],
+   "amount": 1.6,
+   "figure": {
+    "value": "$1.6M",
+    "type": "sfEstimate",
+    "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+    "label": "a year"
+   },
+   "friction": "Photos go one at a time, and spot work waits on billing.",
+   "action": "One field app replaces today's two field apps.",
+   "kpi": "5 minutes saved per work order"
+  },
+  {
+   "id": "deficiencies",
+   "name": "Deficiencies and assets",
+   "phase": "p2",
+   "floors": [
+    "service"
+   ],
+   "amount": 1.5,
+   "figure": {
+    "value": "$1.5M",
+    "type": "sfEstimate",
+    "source": "Salesforce Business Value Services, value hypothesis for Limbach, Nov 2026",
+    "label": "a year"
+   },
+   "friction": "Deficiencies and assets go unlogged.",
+   "action": "Technicians quote and log assets on mobile.",
+   "kpi": "Close rate from 35% to 42.5%"
+  }
+ ],
+ "drivers": [
+  {
+   "id": "quick-turn",
+   "lever": "win-more",
+   "floors": [
+    "sales"
+   ],
+   "name": "Win more quick-turn jobs",
+   "whatIf": "What if Limbach wins 1 more small job for every 10 it wins today?",
+   "proof": "dynamic-ecohome",
+   "calculator": {
+    "inputs": [
+     {
+      "id": "A",
+      "label": "Projects won a year",
+      "value": 2600,
+      "format": "count",
+      "type": "stated",
+      "source": "Limbach sales leadership, reverse demo, Oct 2026",
+      "key": "projectsWon",
+      "range": {
+       "min": 1300,
+       "max": 3900,
+       "step": 50
+      }
+     },
+     {
+      "id": "B",
+      "label": "Web-sourced wins a year",
+      "value": 78,
+      "format": "count",
+      "type": "stated",
+      "source": "Limbach sales leadership, reverse demo, Oct 2026",
+      "note": "Taken out here so the web-lead driver isn't counted twice.",
+      "key": "webWins",
+      "range": {
+       "min": 0,
+       "max": 260,
+       "step": 2
+      }
+     },
+     {
+      "id": "C",
+      "label": "Projects won outside the web",
+      "formula": "A − B",
+      "of": [
+       "A",
+       "-B"
+      ],
+      "format": "count"
+     },
+     {
+      "id": "D",
+      "label": "Share of those that are small jobs",
+      "value": 0.5,
+      "format": "percent",
+      "type": "stated",
+      "source": "Limbach sales leadership, reverse demo, Oct 2026",
+      "note": "Work splits roughly 50/50 between large and small projects.",
+      "key": "smallShare",
+      "range": {
+       "min": 0.3,
+       "max": 0.7,
+       "step": 0.01
+      }
+     },
+     {
+      "id": "E",
+      "label": "Small jobs won a year",
+      "formula": "C × D",
+      "of": [
+       "C",
+       "D"
+      ],
+      "format": "count"
+     },
+     {
+      "id": "F",
+      "label": "Average small job",
+      "value": 50000,
+      "format": "usd",
+      "type": "illustrative",
+      "source": "Salesforce placeholder",
+      "note": "A placeholder. Proposals under about $150K have no standard tool, and on-site quotes run mostly under $50K.",
+      "range": {
+       "min": 10000,
+       "max": 150000,
+       "step": 5000
+      }
+     },
+     {
+      "id": "G",
+      "label": "Extra small jobs won per 100 won today",
+      "value": 10,
+      "scale": 0.01,
+      "format": "per100",
+      "type": "illustrative",
+      "source": "Salesforce benchmark, conservative case",
+      "note": "A conservative lift from quoting on site, the same day.",
+      "range": {
+       "min": 0,
+       "max": 45,
+       "step": 1
+      },
+      "marks": [
+       {
+        "value": 10,
+        "label": "Conservative case"
+       },
+       {
+        "value": 13,
+        "label": "Benchmark low",
+        "type": "sfEstimate",
+        "source": "Salesforce benchmark range for increase in win rate (n = 49), value hypothesis for Limbach, Nov 2026"
+       },
+       {
+        "value": 21,
+        "label": "Benchmark average",
+        "type": "sfEstimate",
+        "source": "Salesforce benchmark range for increase in win rate (n = 49), value hypothesis for Limbach, Nov 2026"
+       },
+       {
+        "value": 45,
+        "label": "Benchmark high",
+        "type": "sfEstimate",
+        "source": "Salesforce benchmark range for increase in win rate (n = 49), value hypothesis for Limbach, Nov 2026"
+       }
+      ]
+     },
+     {
+      "id": "H",
+      "label": "Owner-direct gross margin",
+      "value": 0.254,
+      "format": "percent",
+      "type": "public",
+      "source": "Limbach Form 10-Q, Q3 2026 (owner-direct gross margin)",
+      "note": "Quick-turn work is owner-direct.",
+      "range": {
+       "min": 0.15,
+       "max": 0.35,
+       "step": 0.001
+      }
+     }
+    ],
+    "result": {
+     "label": "Annual benefit",
+     "formula": "E × G ÷ 100 × F × H",
+     "of": [
+      "E",
+      "G",
+      "F",
+      "H"
+     ],
+     "expected": 1601470
+    }
+   }
+  },
+  {
+   "id": "large-projects",
+   "lever": "win-more",
+   "floors": [
+    "sales"
+   ],
+   "name": "Win more large projects",
+   "whatIf": "What if Limbach wins 1 more large project for every 100 it wins today?",
+   "calculator": {
+    "inputs": [
+     {
+      "id": "A",
+      "label": "Projects won a year",
+      "value": 2600,
+      "format": "count",
+      "type": "stated",
+      "source": "Limbach sales leadership, reverse demo, Oct 2026",
+      "key": "projectsWon",
+      "range": {
+       "min": 1300,
+       "max": 3900,
+       "step": 50
+      }
+     },
+     {
+      "id": "B",
+      "label": "Web-sourced wins a year",
+      "value": 78,
+      "format": "count",
+      "type": "stated",
+      "source": "Limbach sales leadership, reverse demo, Oct 2026",
+      "key": "webWins",
+      "range": {
+       "min": 0,
+       "max": 260,
+       "step": 2
+      }
+     },
+     {
+      "id": "C",
+      "label": "Projects won outside the web",
+      "formula": "A − B",
+      "of": [
+       "A",
+       "-B"
+      ],
+      "format": "count"
+     },
+     {
+      "id": "D",
+      "label": "Share of those that are small jobs",
+      "value": 0.5,
+      "format": "percent",
+      "type": "stated",
+      "source": "Limbach sales leadership, reverse demo, Oct 2026",
+      "key": "smallShare",
+      "range": {
+       "min": 0.3,
+       "max": 0.7,
+       "step": 0.01
+      }
+     },
+     {
+      "id": "E",
+      "label": "Large projects won a year",
+      "formula": "C × (1 − D)",
+      "of": [
+       "C",
+       "1-D"
+      ],
+      "format": "count"
+     },
+     {
+      "id": "F",
+      "label": "Average large project",
+      "value": 450000,
+      "format": "usd",
+      "type": "illustrative",
+      "source": "Salesforce placeholder",
+      "note": "A placeholder. Jobs of about $500K and up use the cloud estimating app, and the larger half also holds mid-size jobs.",
+      "range": {
+       "min": 100000,
+       "max": 1500000,
+       "step": 25000
+      }
+     },
+     {
+      "id": "G",
+      "label": "Extra large projects won per 100 won today",
+      "value": 1,
+      "scale": 0.01,
+      "format": "per100",
+      "type": "illustrative",
+      "source": "Salesforce benchmark, conservative case",
+      "note": "Limbach told us potential projects get missed when the one person who routes them is out. At about four weeks out a year, that is roughly 1 in 100.",
+      "range": {
+       "min": 0,
+       "max": 13,
+       "step": 0.5
+      },
+      "marks": [
+       {
+        "value": 1,
+        "label": "Conservative case"
+       }
+      ]
+     },
+     {
+      "id": "H",
+      "label": "Gross margin",
+      "value": 0.235,
+      "format": "percent",
+      "type": "sfEstimate",
+      "source": "Salesforce value hypothesis assumption for Limbach's gross margin (Limbach's Q3 2026 filing reports 23.4%)",
+      "note": "Larger projects include work led by general contractors.",
+      "range": {
+       "min": 0.15,
+       "max": 0.35,
+       "step": 0.001
+      }
+     }
+    ],
+    "result": {
+     "label": "Annual benefit",
+     "formula": "E × G ÷ 100 × F × H",
+     "of": [
+      "E",
+      "G",
+      "F",
+      "H"
+     ],
+     "expected": 1333508
+    }
+   }
+  },
+  {
+   "id": "web-leads",
+   "lever": "win-more",
+   "floors": [
+    "marketing"
+   ],
+   "name": "Web lead conversion",
+   "whatIf": "What if 10% more qualified web leads turn into won work?",
+   "proof": "equipter"
+  },
+  {
+   "id": "seller-time",
+   "lever": "one-crm",
+   "floors": [
+    "sales",
+    "marketing"
+   ],
+   "name": "Seller time back",
+   "whatIf": "What if each CRM user gets 0.8 hours a week back from exports, spreadsheets and re-keying?"
+  },
+  {
+   "id": "retire-crm",
+   "lever": "one-crm",
+   "floors": [
+    "sales",
+    "marketing"
+   ],
+   "name": "Retire today's CRM and marketing automation tool",
+   "whatIf": "What if Limbach stops paying for two systems that one platform replaces?"
+  },
+  {
+   "id": "cross-sell",
+   "lever": "acquired",
+   "floors": [
+    "integration"
+   ],
+   "name": "Cross-sell acquired accounts",
+   "whatIf": "What if Limbach sells 2% more to the customers it acquires?",
+   "proof": "fedex"
+  },
+  {
+   "id": "renewals",
+   "lever": "acquired",
+   "floors": [
+    "integration"
+   ],
+   "name": "Service agreement renewals",
+   "whatIf": "What if 2 more points of agreement revenue renew each year?"
+  },
+  {
+   "id": "tech-time-flow",
+   "lever": "tech-time",
+   "floors": [
+    "service"
+   ],
+   "name": "Technician time flows to Viewpoint",
+   "whatIf": "What if 40% of the time spent rebuilding technician time goes away?"
+  },
+  {
+   "id": "agreement-fixes",
+   "lever": "tech-time",
+   "floors": [
+    "service"
+   ],
+   "name": "Agreement and billing fixes",
+   "whatIf": "What if 40% of manual agreement repairs, spot-billing work and inventory corrections go away?"
+  },
+  {
+   "id": "tech-admin",
+   "lever": "field-app",
+   "floors": [
+    "service"
+   ],
+   "name": "Technician admin time",
+   "whatIf": "What if technicians save 5 minutes of paperwork per work order?"
+  },
+  {
+   "id": "spot-work",
+   "lever": "field-app",
+   "floors": [
+    "service"
+   ],
+   "name": "Bill spot work that slips",
+   "whatIf": "What if 1% of the spot work that goes unbilled today gets billed?",
+   "proof": "grout-guy"
+  },
+  {
+   "id": "retire-field-apps",
+   "lever": "field-app",
+   "floors": [
+    "service"
+   ],
+   "name": "Retire today's two field apps",
+   "whatIf": "What if two field tools go away?"
+  },
+  {
+   "id": "deficiency-quotes",
+   "lever": "deficiencies",
+   "floors": [
+    "service"
+   ],
+   "name": "Close more deficiency quotes",
+   "whatIf": "What if Limbach closes 42.5% of deficiencies instead of 35%?"
+  },
+  {
+   "id": "capital-planning",
+   "lever": "deficiencies",
+   "floors": [
+    "service"
+   ],
+   "name": "Scale capital planning",
+   "whatIf": "What if 10 of 21 branches produce capital plans the way one person does today?"
+  },
+  {
+   "id": "installs",
+   "lever": "deficiencies",
+   "floors": [
+    "service"
+   ],
+   "name": "Installs become agreements",
+   "whatIf": "What if 1 in 20 completed owner-direct projects adds a maintenance agreement?"
+  }
+ ],
+ "proofs": [
+  {
+   "id": "dynamic-ecohome",
+   "customer": "Dynamic EcoHome",
+   "paraphrase": "A home efficiency contractor automated its proposals on Sales Cloud and Field Service. Proposals that took 30 minutes now take 15 seconds, and monthly job volume grew from 25 to more than 250.",
+   "url": "https://www.salesforce.com/customer-stories/dynamic-ecohome/"
+  },
+  {
+   "id": "equipter",
+   "customer": "Equipter",
+   "paraphrase": "A construction equipment maker has an Agentforce sales agent in Sales Cloud start outreach on new leads within minutes, instead of after 8 hours. Lead response rates rose 2.5x.",
+   "url": "https://www.salesforce.com/customer-stories/equipter/"
+  },
+  {
+   "id": "grout-guy",
+   "customer": "The Grout Guy",
+   "paraphrase": "A field service business that grew from 30 to 130 technicians processes a work order in 2 minutes instead of up to 2 days on Agentforce Field Service, and saves more than 20 hours a week of manual data entry.",
+   "url": "https://www.salesforce.com/au/customer-stories/the-grout-guy/"
+  },
+  {
+   "id": "fedex",
+   "customer": "FedEx",
+   "paraphrase": "Data 360 joins sales, shipping and web data in real time, and alerts a rep when a customer that only ships at home starts researching international shipping.",
+   "url": "https://www.salesforce.com/customer-stories/fedex/"
+  }
+ ],
+ "assumptions": [
+  "Built from Limbach's own estimates and Salesforce benchmarks.",
+  "Revenue counts at Limbach's gross margin: 23.5%, or 25.4% for owner-direct work.",
+  "Field service value starts about a year after sales and marketing.",
+  "Adoption reaches 45% in the first year, 70% in the second, then 100%.",
+  "Every figure here is a first estimate for Limbach to correct."
+ ]
+}

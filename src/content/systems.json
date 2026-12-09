@@ -1,0 +1,1667 @@
+{
+ "meta": {
+  "title": "Limbach systems: today and commissioned",
+  "source": "Customer-safe extract of Salesforce discovery notes (process and systems map). Future state is a working design for discussion, not an agreed plan.",
+  "lastUpdated": "2026-11-25",
+  "figureTypes": {
+   "stated": "Limbach, in discovery",
+   "modeled": "Limbach estimate (shown only after review)"
+  }
+ },
+ "floors": [
+  "marketing",
+  "sales",
+  "service",
+  "integration",
+  "shared"
+ ],
+ "nodes": [
+  {
+   "id": "website-forms",
+   "label": "Website forms and chat",
+   "kind": "channel",
+   "floor": "marketing",
+   "today": {
+    "does": "Contact forms on Limbach's WordPress sites send leads into the marketing automation tool. Website chat is launching, staffed about 8 to 5.",
+    "scale": "~95% of leads; 10 sites (3 active)"
+   },
+   "tomorrow": {
+    "fate": "stays",
+    "becomes": "stays; forms post to Marketing Cloud and Sales Cloud"
+   }
+  },
+  {
+   "id": "marketing-automation-capture",
+   "label": "Marketing automation (lead capture)",
+   "kind": "system",
+   "floor": "marketing",
+   "today": {
+    "does": "Captures web-form and event leads with source and engagement data. Not connected to the CRM; run by one super user.",
+    "scale": "1 super user"
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Marketing Cloud (with Data 360)",
+    "changed": "Every web and event lead is captured with its source, and sales can see it."
+   }
+  },
+  {
+   "id": "lead-triage",
+   "label": "Lead triage by hand",
+   "kind": "manual-step",
+   "floor": "marketing",
+   "today": {
+    "does": "The marketing automation tool emails each web lead to one national demand-gen specialist, who qualifies it by email and logs it in a Google Sheet by branch. No backup coverage.",
+    "scale": "5–10 hrs/wk; 15–35 leads/wk"
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Sales Cloud lead routing to branches with accept/reject",
+    "changed": "Leads go straight to the right branch. No one person has to sort them by hand."
+   }
+  },
+  {
+   "id": "google-lead-sheet",
+   "label": "Google lead sheet",
+   "kind": "spreadsheet",
+   "floor": "sales",
+   "today": {
+    "does": "Branch-by-branch lead list. Accept/reject status lives here while source data stays in the marketing automation tool; the branch then re-keys the opportunity into today's CRM.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "retired",
+    "becomes": "Sales Cloud lead queue and routing",
+    "changed": "No more lead sheet. Branches accept or reject leads where the opportunity lives."
+   }
+  },
+  {
+   "id": "small-mid-proposals",
+   "label": "Small and mid-size proposals",
+   "kind": "manual-step",
+   "floor": "sales",
+   "today": {
+    "does": "Sellers price small and mid-size jobs in a pricing add-on to today's CRM, a shared cloud spreadsheet or their own spreadsheets, by preference. Pricing factors live in personal sheets; printed proposals are off-brand.",
+    "scale": "jobs ~$1.5K–$50K (also cited as under $150K)"
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Revenue Cloud (catalog and pricing, guided quoting, branded documents)",
+    "changed": "Every seller prices from one catalog and sends a branded proposal."
+   }
+  },
+  {
+   "id": "approval-contract-po",
+   "label": "Approval, contract and PO",
+   "kind": "manual-step",
+   "floor": "sales",
+   "today": {
+    "does": "For large estimates, an internal operations review acts as the approval step. Small-quote approval, signature and PO intake are not yet documented.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Revenue Cloud approval workflow",
+    "changed": "Every quote follows the same approval step, on the same record."
+   }
+  },
+  {
+   "id": "lead-services",
+   "label": "Construction lead services",
+   "kind": "system",
+   "floor": "sales",
+   "today": {
+    "does": "Project-lead intelligence: bid boards, bidding platforms, municipal boards, news and GC postings. One service is worked by hand.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "integrated",
+    "becomes": "MuleSoft intake (API or RPA) into Sales Cloud",
+    "changed": "Project leads flow in automatically instead of being worked by hand."
+   }
+  },
+  {
+   "id": "daily-lead-pull",
+   "label": "Daily manual lead pull",
+   "kind": "manual-step",
+   "floor": "sales",
+   "today": {
+    "does": "The demand-gen specialist reviews new project leads by hand every day. Some public bids post only ~2 days before a mandatory bid walk.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "MuleSoft automated intake into Sales Cloud",
+    "changed": "Project leads arrive on their own, even when the reviewer is out."
+   }
+  },
+  {
+   "id": "ai-lead-formatting",
+   "label": "AI assistant (lead formatting)",
+   "kind": "system",
+   "floor": "sales",
+   "today": {
+    "does": "Formats each project lead and adds public information before it goes to reps.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "stays",
+    "becomes": "stays"
+   }
+  },
+  {
+   "id": "project-lead-handoff",
+   "label": "Project-lead handoff to reps",
+   "kind": "manual-step",
+   "floor": "sales",
+   "today": {
+    "does": "Formatted project leads 'go to reps', but the channel and owner aren't documented. Opportunities are keyed into today's CRM by hand.",
+    "scale": "10–15 hrs/wk of entry, untracked"
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Sales Cloud lead routing",
+    "changed": "Project leads reach the right branch, with a clear owner."
+   }
+  },
+  {
+   "id": "large-job-estimating",
+   "label": "Large-job estimating tools",
+   "kind": "system",
+   "floor": "sales",
+   "today": {
+    "does": "Jobs over $1M are taken off in an estimating tool, then priced by script in Limbach's in-house estimator (materials pricing, labor units, regional multipliers). No link to the CRM or Viewpoint.",
+    "scale": "jobs over $1M, up to $20–50M; ~4.5 days per estimate"
+   },
+   "tomorrow": {
+    "fate": "integrated",
+    "becomes": "stays; estimate files imported into Revenue Cloud, then handed to Viewpoint through MuleSoft",
+    "changed": "Estimates come into the quote and on to the job, without re-keying."
+   }
+  },
+  {
+   "id": "closed-won-handoff",
+   "label": "Closed-won handoff",
+   "kind": "manual-step",
+   "floor": "integration",
+   "today": {
+    "does": "None today. Won, lost and dead opportunities 'disappear'; nothing passes to shared services or Viewpoint for project setup and approvals.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "MuleSoft: won job to Viewpoint project setup",
+    "changed": "A won job goes to Viewpoint for project setup instead of disappearing."
+   }
+  },
+  {
+   "id": "technicians-field-sellers",
+   "label": "Technicians and field sellers",
+   "kind": "manual-step",
+   "floor": "service",
+   "today": {
+    "does": "Quick-turn sales get a PO in about 2 hours, but with no mobile app many never reach the CRM, and equipment and part data is lost.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "integrated",
+    "becomes": "Sales Cloud mobile and Field Service mobile",
+    "changed": "Quick-turn sales and equipment details are captured on the phone, on site."
+   }
+  },
+  {
+   "id": "field-apps",
+   "label": "Field app + photo app",
+   "kind": "system",
+   "floor": "service",
+   "today": {
+    "does": "Technicians handle work orders, time capture, documentation and customer service reports in today's field app, and photos, video and forms in a separate photo and video app. Offline sync is unreliable and photos upload one by one.",
+    "scale": "~250 users each (the photo app isn't at every branch)"
+   },
+   "tomorrow": {
+    "fate": "integrated",
+    "becomes": "MuleSoft turns field-app status timestamps into Viewpoint labor entries",
+    "changed": "Time captured in the field posts to Viewpoint as labor, with no re-keying."
+   }
+  },
+  {
+   "id": "viewpoint-service-module",
+   "label": "Viewpoint Service Module",
+   "kind": "system",
+   "floor": "service",
+   "today": {
+    "does": "Service intake, entitlement lookup, booking, work orders, scheduling and dispatch, contracts, PM and client profiles, handled by area service managers, service coordinators and dispatchers in each branch.",
+    "scale": "~20 branches"
+   },
+   "tomorrow": {
+    "fate": "stays",
+    "becomes": "stays as system of record for contracts, PM and client profiles"
+   }
+  },
+  {
+   "id": "service-google-sheets",
+   "label": "Service Google Sheets",
+   "kind": "spreadsheet",
+   "floor": "service",
+   "today": {
+    "does": "The workflow engine for deficiencies, on-site quotes, agreement renewals and unbilled work. Technician-spotted opportunities are logged late or never.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "retired",
+    "becomes": "work moves into Service Cloud and Field Service",
+    "changed": "Deficiencies, on-site quotes and renewals are tracked in the system, not a sheet."
+   }
+  },
+  {
+   "id": "service-quoting",
+   "label": "Service quoting",
+   "kind": "manual-step",
+   "floor": "service",
+   "today": {
+    "does": "How a found deficiency becomes a quote isn't documented. Limbach's goal is a quote within 1 day.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Field Service mobile quoting with Revenue Cloud",
+    "changed": "A deficiency found on site becomes a quote on the tech's phone."
+   }
+  },
+  {
+   "id": "markup-calculator",
+   "label": "Markup calculator (spot billing)",
+   "kind": "system",
+   "floor": "service",
+   "today": {
+    "does": "Billing staff re-key Viewpoint data into this separate tool to check markup, because markup policy lives in manual reference sheets.",
+    "scale": "~2,000 spot reports a week (modeled)"
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "markup rules built into a system (pricing layer or Viewpoint; not decided)",
+    "changed": "Markup rules live in one system, so billing stops re-keying to check them."
+   }
+  },
+  {
+   "id": "content-drafting",
+   "label": "Content drafting",
+   "kind": "manual-step",
+   "floor": "marketing",
+   "today": {
+    "does": "Regional marketers draft campaigns in Google Docs with AI help, then rebuild them by hand in the marketing automation tool.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "stays",
+    "becomes": "stays; content goes to Marketing Cloud instead of the current tool"
+   }
+  },
+  {
+   "id": "marketing-automation-outbound",
+   "label": "Marketing automation (outbound)",
+   "kind": "system",
+   "floor": "marketing",
+   "today": {
+    "does": "One instance sends everything: all-company email, newsletters, CEO updates, press, talent and investor relations. A campaign takes weeks to build.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Marketing Cloud",
+    "changed": "Campaigns are drafted for your team to review, not rebuilt by hand."
+   }
+  },
+  {
+   "id": "mixed-audiences",
+   "label": "Audiences in one instance",
+   "kind": "system",
+   "floor": "marketing",
+   "today": {
+    "does": "Customers, employees, investors and talent share one instance with no partitions; segments aren't scored.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Marketing Cloud business units and Data 360 segments",
+    "changed": "Customers, employees, investors and talent each get their own audience."
+   }
+  },
+  {
+   "id": "multi-brand-sends",
+   "label": "Multi-brand sends",
+   "kind": "system",
+   "floor": "marketing",
+   "today": {
+    "does": "The marketing automation tool is tied to the Limbach domain, so other brands' emails land in spam with no analytics and marketers fall back to Gmail. Partitions were tried and didn't work.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Marketing Cloud business units per brand",
+    "changed": "Each brand sends as itself, with analytics. No more falling back to Gmail."
+   }
+  },
+  {
+   "id": "diligence-customer-list",
+   "label": "Diligence customer list",
+   "kind": "manual-step",
+   "floor": "integration",
+   "today": {
+    "does": "Each acquisition's customer list (usually a spreadsheet) is collected in diligence; no outreach for 6 months unless approved.",
+    "scale": "1–2 acquisitions per quarter"
+   },
+   "tomorrow": {
+    "fate": "integrated",
+    "becomes": "Data 360 (acquired-company data unified and deduped)",
+    "changed": "Acquired customer lists are unified and deduped in one place."
+   }
+  },
+  {
+   "id": "load-into-marketing-automation",
+   "label": "Load into the marketing automation tool",
+   "kind": "manual-step",
+   "floor": "integration",
+   "today": {
+    "does": "After the hold, acquired customers and employees are imported into the marketing automation tool by hand.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Data 360 and Marketing Cloud",
+    "changed": "Acquired customers reach marketing without a hand import."
+   }
+  },
+  {
+   "id": "acquired-site-capture",
+   "label": "Acquired-site lead capture",
+   "kind": "manual-step",
+   "floor": "integration",
+   "today": {
+    "does": "A contact form goes on the acquired company's site in week 1; leads are routed by hand to the regional VP until the site redirects to Limbach by year-end.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "integrated",
+    "becomes": "Sales Cloud web-to-lead routing for acquired brands",
+    "changed": "Acquired-brand web leads are routed automatically, not by hand."
+   }
+  },
+  {
+   "id": "reformat-and-import",
+   "label": "Reformat and import to CRM",
+   "kind": "manual-step",
+   "floor": "integration",
+   "today": {
+    "does": "The acquired company's export is reformatted by hand and imported into today's CRM.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "MuleSoft and Data 360 import-and-dedupe playbook",
+    "changed": "Every acquisition follows the same import-and-dedupe playbook."
+   }
+  },
+  {
+   "id": "lead-gen-reporting",
+   "label": "Lead-gen reporting (SLT and board)",
+   "kind": "manual-step",
+   "floor": "marketing",
+   "today": {
+    "does": "The monthly SLT and quarterly board lead-gen report traces to zero opportunities because of naming mismatches and no link to CRM records.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Closed-loop attribution in Marketing Cloud, Data 360 and Sales Cloud",
+    "changed": "Closed revenue traces back to the campaign that started it."
+   }
+  },
+  {
+   "id": "exec-adhoc-reporting",
+   "label": "Ad hoc executive reporting",
+   "kind": "manual-step",
+   "floor": "shared",
+   "today": {
+    "does": "Ad hoc reports for the CEO, earnings, board and executive sessions, built by marketing and the demand-gen specialist.",
+    "scale": "~10 hrs/month (demand-gen specialist)"
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Sales Cloud reports and dashboards",
+    "changed": "Executive reports come straight from the CRM instead of being built each time."
+   }
+  },
+  {
+   "id": "sheets-pipeline-meetings",
+   "label": "Pipeline meetings in Sheets",
+   "kind": "spreadsheet",
+   "floor": "sales",
+   "today": {
+    "does": "Reps export from the CRM and run sales meetings in Google Sheets; status, notes and next steps live there, not in the CRM.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Sales Cloud pipeline views (Kanban, inline edit, native reports)",
+    "changed": "Pipeline meetings run from the CRM, so status and next steps stay in one place."
+   }
+  },
+  {
+   "id": "reporting-dashboards",
+   "label": "Reporting dashboards",
+   "kind": "system",
+   "floor": "shared",
+   "today": {
+    "does": "Dashboards fed by today's CRM; reports are canned and scheduled.",
+    "scale": "under 200 users (with the SQL data layer)"
+   },
+   "tomorrow": {
+    "fate": "integrated",
+    "becomes": "stays; re-pointed at Salesforce",
+    "changed": "Your dashboards stay, now pointed at clean data."
+   }
+  },
+  {
+   "id": "sql-data-layer",
+   "label": "SQL data layer",
+   "kind": "system",
+   "floor": "shared",
+   "today": {
+    "does": "Named as a Viewpoint data source; scope and owner not yet known.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "stays",
+    "becomes": "stays (role in the future design not yet scoped)"
+   }
+  },
+  {
+   "id": "spreadsheet-rollups",
+   "label": "Spreadsheet rollups",
+   "kind": "spreadsheet",
+   "floor": "shared",
+   "today": {
+    "does": "Account rollups and top-customer dashboards built by hand in spreadsheets; no lead or engagement scoring.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Sales Cloud reports and dashboards",
+    "changed": "Account rollups and top-customer views come from CRM reports, not hand-built sheets."
+   }
+  },
+  {
+   "id": "capital-plans-qbrs",
+   "label": "Capital plans and QBRs",
+   "kind": "manual-step",
+   "floor": "service",
+   "today": {
+    "does": "3–5 year capital plans built from Viewpoint work orders and technician notes, delivered as QBRs to top enterprise clients only, by one person.",
+    "scale": "~$360K influenced revenue to date"
+   },
+   "tomorrow": {
+    "fate": "integrated",
+    "becomes": "Field Service asset tracking and Data 360 (Viewpoint data on the account)",
+    "changed": "Asset and equipment history by customer and site feeds the capital plan."
+   }
+  },
+  {
+   "id": "todays-crm",
+   "label": "Today's CRM",
+   "kind": "system",
+   "floor": "sales",
+   "today": {
+    "does": "Sales CRM, separate from Viewpoint: Company > Location > Opportunity in a card view. Max 10 custom fields; no record types, automation, inline edit or mobile app.",
+    "scale": "~200 users"
+   },
+   "tomorrow": {
+    "fate": "replaced",
+    "becomes": "Sales Cloud",
+    "changed": "One CRM for every seller, at the desk and in the field."
+   }
+  },
+  {
+   "id": "viewpoint-vista",
+   "label": "Viewpoint Vista",
+   "kind": "system",
+   "floor": "shared",
+   "today": {
+    "does": "ERP and system of record: payroll, AP/AR, job cost and invoicing, plus the Service Module. Slows and freezes at month-end for billing users.",
+    "scale": "~2,000 users company-wide"
+   },
+   "tomorrow": {
+    "fate": "stays",
+    "becomes": "stays as system of record"
+   }
+  },
+  {
+   "id": "customers",
+   "label": "Customers",
+   "kind": "customer",
+   "floor": "shared",
+   "today": {
+    "does": "Building owners and clients: request service by phone or email, request quotes, and receive proposals and service reports.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "stays",
+    "becomes": "stays"
+   }
+  },
+  {
+   "id": "marketing-cloud-advanced",
+   "label": "Marketing Cloud",
+   "kind": "system",
+   "floor": "marketing",
+   "today": {
+    "does": "Not in place today.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "new",
+    "becomes": "Marketing Cloud",
+    "changed": "Marketing and sales share one view of every lead."
+   }
+  },
+  {
+   "id": "sales-cloud",
+   "label": "Sales Cloud",
+   "kind": "system",
+   "floor": "sales",
+   "today": {
+    "does": "Not in place today.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "new",
+    "becomes": "Sales Cloud",
+    "changed": "Every lead and project in one pipeline."
+   }
+  },
+  {
+   "id": "revenue-cloud",
+   "label": "Revenue Cloud",
+   "kind": "system",
+   "floor": "sales",
+   "today": {
+    "does": "Not in place today.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "new",
+    "becomes": "Revenue Cloud",
+    "changed": "Opportunity to quote on one record, priced from one catalog."
+   }
+  },
+  {
+   "id": "service-cloud",
+   "label": "Service Cloud",
+   "kind": "system",
+   "floor": "service",
+   "today": {
+    "does": "Not in place today.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "new",
+    "becomes": "Service Cloud",
+    "changed": "Opportunities a technician spots get tracked instead of lost."
+   }
+  },
+  {
+   "id": "field-service",
+   "label": "Field Service",
+   "kind": "system",
+   "floor": "service",
+   "today": {
+    "does": "Not in place today.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "new",
+    "becomes": "Field Service",
+    "changed": "Techs have the work order, the checklist and the history on the phone, even with no signal."
+   }
+  },
+  {
+   "id": "data-360",
+   "label": "Data 360",
+   "kind": "system",
+   "floor": "integration",
+   "today": {
+    "does": "Not in place today.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "new",
+    "becomes": "Data 360",
+    "changed": "Viewpoint and acquired-company data show up on the account."
+   }
+  },
+  {
+   "id": "mulesoft",
+   "label": "MuleSoft",
+   "kind": "system",
+   "floor": "integration",
+   "today": {
+    "does": "Not in place today.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "new",
+    "becomes": "MuleSoft",
+    "changed": "Systems pass work to each other, monitored, not run by hand."
+   }
+  },
+  {
+   "id": "viewpoint-connector",
+   "label": "Viewpoint connector (Trimble App Xchange or certified partner)",
+   "kind": "system",
+   "floor": "integration",
+   "today": {
+    "does": "Not in place today.",
+    "scale": null
+   },
+   "tomorrow": {
+    "fate": "new",
+    "becomes": "Viewpoint connector via Trimble App Xchange or a certified partner",
+    "changed": "Viewpoint is connected both ways, and still the system of record."
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "website-forms",
+   "to": "marketing-automation-capture",
+   "label": "web-form lead",
+   "mode": "sync",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e2",
+   "from": "marketing-automation-capture",
+   "to": "lead-triage",
+   "label": "lead alert",
+   "mode": "email",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e3",
+   "from": "lead-triage",
+   "to": "google-lead-sheet",
+   "label": "qualified lead, logged by branch",
+   "mode": "spreadsheet",
+   "state": "today",
+   "gap": {
+    "description": "One person qualifies every web lead by email and logs it in a sheet by hand, with no backup coverage.",
+    "leakId": "lead-triage",
+    "figure": "5–10 hrs/wk, 15–35 leads/wk",
+    "figureType": "stated",
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e4",
+   "from": "google-lead-sheet",
+   "to": "todays-crm",
+   "label": "accepted lead, re-keyed as an opportunity",
+   "mode": "rekey",
+   "state": "today",
+   "gap": {
+    "description": "Each branch re-keys accepted leads into today's CRM; source and engagement data stay behind in the marketing automation tool.",
+    "leakId": "lead-triage",
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e5",
+   "from": "marketing-automation-capture",
+   "to": "todays-crm",
+   "label": "campaign source (no shared ID)",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "No link between the marketing automation tool and the CRM; naming mismatches mean the SLT report traces marketing to zero opportunities.",
+    "leakId": "lead-attribution",
+    "figure": "$0 attributed revenue",
+    "figureType": "stated",
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e6",
+   "from": "marketing-automation-capture",
+   "to": "lead-gen-reporting",
+   "label": "lead-gen data for the SLT and board report",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Not documented: how the monthly SLT and quarterly board report is built from marketing automation data.",
+    "leakId": "lead-attribution",
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e7",
+   "from": "lead-services",
+   "to": "daily-lead-pull",
+   "label": "new project leads (bid boards, news, GC postings)",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Project leads are reviewed by hand once a day; some bids post ~2 days before a mandatory walk, and nobody covers when the reviewer is out.",
+    "leakId": "missed-projects",
+    "figure": "1 in 10 to 1 in 20",
+    "figureType": "stated",
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e8",
+   "from": "daily-lead-pull",
+   "to": "ai-lead-formatting",
+   "label": "lead details for formatting",
+   "mode": "manual",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e9",
+   "from": "ai-lead-formatting",
+   "to": "project-lead-handoff",
+   "label": "formatted project lead",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Not documented: how formatted project leads reach reps (email, sheet or regional routing) and who owns them.",
+    "leakId": "lead-triage",
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e10",
+   "from": "project-lead-handoff",
+   "to": "todays-crm",
+   "label": "project opportunity, keyed by hand",
+   "mode": "rekey",
+   "state": "today",
+   "gap": {
+    "description": "Project-lead opportunities are typed into today's CRM by hand, and the time isn't tracked.",
+    "leakId": "lead-triage",
+    "figure": "10–15 hrs/wk",
+    "figureType": "stated",
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e11",
+   "from": "technicians-field-sellers",
+   "to": "field-apps",
+   "label": "time, work details and photos",
+   "mode": "sync",
+   "state": "both",
+   "gap": null
+  },
+  {
+   "id": "e12",
+   "from": "field-apps",
+   "to": "viewpoint-service-module",
+   "label": "work-order status events",
+   "mode": "sync",
+   "state": "today",
+   "gap": {
+    "description": "Not documented: how work orders reach the field app and status events return; those events don't become labor entries.",
+    "leakId": "labor-capture",
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e13",
+   "from": "viewpoint-service-module",
+   "to": "service-google-sheets",
+   "label": "service details for deficiencies, renewals and unbilled work",
+   "mode": "spreadsheet",
+   "state": "today",
+   "gap": {
+    "description": "Not documented: how dispatch and service data reach the service spreadsheets.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e14",
+   "from": "service-google-sheets",
+   "to": "todays-crm",
+   "label": "technician-spotted opportunities",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Technician-spotted opportunities are logged late or never; nothing tracks them in the CRM.",
+    "leakId": "deficiency-to-quote",
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e15",
+   "from": "field-apps",
+   "to": "viewpoint-vista",
+   "label": "status timestamps to labor entries (no automated path)",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Field-app status timestamps don't become Viewpoint labor entries; there is no automated path. Limbach's largest quantified issue.",
+    "leakId": "labor-capture",
+    "figure": null,
+    "figureType": "modeled",
+    "figurePending": true
+   }
+  },
+  {
+   "id": "e17",
+   "from": "small-mid-proposals",
+   "to": "todays-crm",
+   "label": "proposal (creates the opportunity)",
+   "mode": "sync",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e18",
+   "from": "todays-crm",
+   "to": "large-job-estimating",
+   "label": "estimate and opportunity (no link)",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "The in-house estimator and today's CRM aren't connected, so estimate data never reaches the opportunity.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e19",
+   "from": "todays-crm",
+   "to": "service-quoting",
+   "label": "service quote request",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Not documented: how service quotes are produced and approved.",
+    "leakId": "deficiency-to-quote",
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e20",
+   "from": "small-mid-proposals",
+   "to": "approval-contract-po",
+   "label": "proposal to approval and signature",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Not documented: approval, signature and PO intake for small and mid-size jobs.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e21",
+   "from": "large-job-estimating",
+   "to": "approval-contract-po",
+   "label": "large-job estimate for the operations review",
+   "mode": "manual",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e22",
+   "from": "approval-contract-po",
+   "to": "closed-won-handoff",
+   "label": "won job (no handoff)",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "No handoff after a win: closed opportunities disappear and nothing reaches shared services.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e23",
+   "from": "closed-won-handoff",
+   "to": "viewpoint-vista",
+   "label": "project setup and approvals",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Not documented: how a won project gets set up in Viewpoint; no estimate-to-job link exists.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e24",
+   "from": "service-quoting",
+   "to": "markup-calculator",
+   "label": "quoted repair to billable work",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "No streamlined path from a found deficiency to a quote to billable work; deficiencies are often logged late or not at all.",
+    "leakId": "deficiency-to-quote",
+    "figure": null,
+    "figureType": "modeled",
+    "figurePending": true
+   }
+  },
+  {
+   "id": "e25",
+   "from": "diligence-customer-list",
+   "to": "load-into-marketing-automation",
+   "label": "customers and employees after the 6-month hold",
+   "mode": "manual",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e26",
+   "from": "diligence-customer-list",
+   "to": "reformat-and-import",
+   "label": "same data, retyped",
+   "mode": "rekey",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e27",
+   "from": "reformat-and-import",
+   "to": "todays-crm",
+   "label": "reformatted export, imported by hand",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Acquired-company data is reformatted and imported by hand; one acquisition's data integration took more than 12 months.",
+    "leakId": null,
+    "figure": "more than 12 months",
+    "figureType": "stated",
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e28",
+   "from": "content-drafting",
+   "to": "marketing-automation-outbound",
+   "label": "drafts rebuilt by hand",
+   "mode": "rekey",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e29",
+   "from": "marketing-automation-outbound",
+   "to": "mixed-audiences",
+   "label": "sends; engagement data back",
+   "mode": "email",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e30",
+   "from": "mixed-audiences",
+   "to": "multi-brand-sends",
+   "label": "other brands' emails",
+   "mode": "email",
+   "state": "today",
+   "gap": {
+    "description": "Other brands' sends land in spam with zero analytics; marketers fall back to Gmail.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e31",
+   "from": "todays-crm",
+   "to": "sheets-pipeline-meetings",
+   "label": "pipeline export for meetings",
+   "mode": "export",
+   "state": "today",
+   "gap": {
+    "description": "Pipeline meetings run from exported sheets; status, notes and next steps never return to the CRM.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e32",
+   "from": "todays-crm",
+   "to": "reporting-dashboards",
+   "label": "CRM data feed (mechanism not described)",
+   "mode": "sync",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e33",
+   "from": "sql-data-layer",
+   "to": "reporting-dashboards",
+   "label": "Viewpoint data (path unknown)",
+   "mode": "sync",
+   "state": "today",
+   "gap": {
+    "description": "Not documented: whether Viewpoint data reaches the reporting dashboards through the SQL data layer.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e34",
+   "from": "viewpoint-vista",
+   "to": "sql-data-layer",
+   "label": "Viewpoint data (path unknown)",
+   "mode": "sync",
+   "state": "today",
+   "gap": {
+    "description": "Not documented: the SQL data layer is named as a Viewpoint data source, but the path and owner are unknown.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "e35",
+   "from": "viewpoint-vista",
+   "to": "capital-plans-qbrs",
+   "label": "work orders and technician notes, pulled by hand",
+   "mode": "manual",
+   "state": "today",
+   "gap": null
+  },
+  {
+   "id": "e36a",
+   "from": "viewpoint-vista",
+   "to": "markup-calculator",
+   "label": "billing data, re-keyed to check markup",
+   "mode": "rekey",
+   "state": "today",
+   "gap": {
+    "description": "Billing staff re-key Viewpoint data into a separate markup tool because markup policy lives in manual reference sheets; spot billing is manual and slow.",
+    "leakId": "spot-billing",
+    "figure": null,
+    "figureType": "modeled",
+    "figurePending": true
+   }
+  },
+  {
+   "id": "e36b",
+   "from": "markup-calculator",
+   "to": "viewpoint-vista",
+   "label": "validated invoice",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Viewpoint freezes at month-end (about 3–5 times per user per day for ~50 users), slowing the close.",
+    "leakId": "month-end-freezes",
+    "figure": null,
+    "figureType": "modeled",
+    "figurePending": true
+   }
+  },
+  {
+   "id": "x1",
+   "from": "viewpoint-service-module",
+   "to": "viewpoint-vista",
+   "label": "service dates, labor and billing periods",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Service dates, labor entries and billing periods are lined up by hand; serviceable items can't be edited once created, and agreement amendments lose attachments.",
+    "leakId": "agreement-alignment",
+    "figure": null,
+    "figureType": "modeled",
+    "figurePending": true
+   }
+  },
+  {
+   "id": "x2",
+   "from": "viewpoint-service-module",
+   "to": "field-apps",
+   "label": "weekend and after-hours work orders",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Weekend work orders are coordinated ad hoc; role limits make weekend and PTO coverage hard.",
+    "leakId": "after-hours",
+    "figure": null,
+    "figureType": "modeled",
+    "figurePending": true
+   }
+  },
+  {
+   "id": "x3",
+   "from": "field-apps",
+   "to": "viewpoint-vista",
+   "label": "parts, truck stock and purchase orders",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Inventory features in Viewpoint and the field app go unused because they're hard to use, so parts, PO and truck-stock records are corrected by hand.",
+    "leakId": "inventory-po",
+    "figure": null,
+    "figureType": "modeled",
+    "figurePending": true
+   }
+  },
+  {
+   "id": "x4",
+   "from": "customers",
+   "to": "viewpoint-service-module",
+   "label": "service request by phone or email",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Requests arrive by phone and email at each branch; volume isn't tracked and there's no case or SLA concept.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "x5",
+   "from": "field-apps",
+   "to": "customers",
+   "label": "service reports and notifications",
+   "mode": "email",
+   "state": "today",
+   "gap": {
+    "description": "No internal review step before service reports reach customers.",
+    "leakId": null,
+    "figure": null,
+    "figureType": null,
+    "figurePending": false
+   }
+  },
+  {
+   "id": "x6",
+   "from": "customers",
+   "to": "small-mid-proposals",
+   "label": "quote request",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "Quotes take 3–5 days because pricing factors live in personal sheets and tools vary by seller; the industry norm is about a day.",
+    "leakId": "quote-turnaround",
+    "figure": "3–5 days typical",
+    "figureType": "stated",
+    "figurePending": false
+   }
+  },
+  {
+   "id": "x7",
+   "from": "small-mid-proposals",
+   "to": "customers",
+   "label": "printed proposal",
+   "mode": "export",
+   "state": "today",
+   "gap": {
+    "description": "Proposals print without a cover page, off-brand and with legacy content; each template change needs an IT ticket.",
+    "leakId": "proposal-branding",
+    "figure": "20–30 hrs (or 30–60 min per template, sources differ)",
+    "figureType": "stated",
+    "figurePending": false
+   }
+  },
+  {
+   "id": "x8",
+   "from": "technicians-field-sellers",
+   "to": "todays-crm",
+   "label": "quick-turn field sales",
+   "mode": "manual",
+   "state": "today",
+   "gap": {
+    "description": "With no mobile app, at least half of quick-turn field sales never reach the CRM, and equipment and part data is lost.",
+    "leakId": null,
+    "figure": "≥50% of quick-turn sales",
+    "figureType": "stated",
+    "figurePending": false
+   }
+  },
+  {
+   "id": "t1",
+   "from": "website-forms",
+   "to": "marketing-cloud-advanced",
+   "label": "web-form and chat leads with source data",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t2",
+   "from": "marketing-cloud-advanced",
+   "to": "sales-cloud",
+   "label": "scored lead routed to the branch, source attached",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t3",
+   "from": "sales-cloud",
+   "to": "marketing-cloud-advanced",
+   "label": "closed revenue tied back to the campaign",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t4",
+   "from": "data-360",
+   "to": "marketing-cloud-advanced",
+   "label": "unified profiles and audience segments",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t5",
+   "from": "marketing-cloud-advanced",
+   "to": "customers",
+   "label": "brand-specific sends with analytics",
+   "mode": "email",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t6",
+   "from": "content-drafting",
+   "to": "marketing-cloud-advanced",
+   "label": "campaign content",
+   "mode": "manual",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t7",
+   "from": "lead-services",
+   "to": "mulesoft",
+   "label": "project leads (API or RPA intake)",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t8",
+   "from": "mulesoft",
+   "to": "sales-cloud",
+   "label": "project leads routed to branches",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t9",
+   "from": "acquired-site-capture",
+   "to": "sales-cloud",
+   "label": "acquired-brand web leads, routed automatically",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t10",
+   "from": "technicians-field-sellers",
+   "to": "sales-cloud",
+   "label": "quick-turn sales captured on mobile",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t11",
+   "from": "sales-cloud",
+   "to": "revenue-cloud",
+   "label": "opportunity to quote on one record",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t12",
+   "from": "large-job-estimating",
+   "to": "revenue-cloud",
+   "label": "Estimate file import; time and labor updated in one place",
+   "mode": "export",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t13",
+   "from": "customers",
+   "to": "revenue-cloud",
+   "label": "quote request, priced from one catalog",
+   "mode": "manual",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t14",
+   "from": "revenue-cloud",
+   "to": "customers",
+   "label": "branded proposal from branch and brand templates",
+   "mode": "export",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t15",
+   "from": "sales-cloud",
+   "to": "mulesoft",
+   "label": "won job for project setup",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t16",
+   "from": "mulesoft",
+   "to": "viewpoint-connector",
+   "label": "two-way: job setup, labor entries and billing out; job cost and history back",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t17",
+   "from": "viewpoint-connector",
+   "to": "viewpoint-vista",
+   "label": "two-way sync with the system of record",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t18",
+   "from": "viewpoint-connector",
+   "to": "viewpoint-service-module",
+   "label": "two-way: work orders and service agreements",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t19",
+   "from": "mulesoft",
+   "to": "field-service",
+   "label": "two-way: work orders for scheduling and mobile; completed work back for billing",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t20",
+   "from": "mulesoft",
+   "to": "data-360",
+   "label": "Viewpoint job, work-order and service history",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t21",
+   "from": "field-apps",
+   "to": "mulesoft",
+   "label": "status timestamps become Viewpoint labor entries",
+   "mode": "api",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t22",
+   "from": "data-360",
+   "to": "sales-cloud",
+   "label": "Account 360: Viewpoint and acquired-company data on the account",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t23",
+   "from": "diligence-customer-list",
+   "to": "data-360",
+   "label": "acquired customer lists, unified and deduped",
+   "mode": "export",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t24",
+   "from": "technicians-field-sellers",
+   "to": "field-service",
+   "label": "deficiencies, photos and equipment captured on mobile",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t25",
+   "from": "field-service",
+   "to": "revenue-cloud",
+   "label": "deficiency to quote on mobile (goal: 1 day)",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t26",
+   "from": "field-service",
+   "to": "service-cloud",
+   "label": "deficiencies and work history",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t27",
+   "from": "service-cloud",
+   "to": "sales-cloud",
+   "label": "technician-spotted opportunity tracked in the CRM",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t28",
+   "from": "field-service",
+   "to": "capital-plans-qbrs",
+   "label": "asset and equipment history by customer and site",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  },
+  {
+   "id": "t31",
+   "from": "sales-cloud",
+   "to": "reporting-dashboards",
+   "label": "re-pointed reporting feed",
+   "mode": "sync",
+   "state": "tomorrow",
+   "gap": null
+  }
+ ],
+ "architecture": {
+  "risers": {
+   "left": "data-360",
+   "right": "mulesoft"
+  },
+  "bands": [
+   {
+    "id": "outside",
+    "nodes": [
+     "customers"
+    ]
+   },
+   {
+    "id": "integration",
+    "nodes": [
+     "diligence-customer-list",
+     "acquired-site-capture",
+     "reporting-dashboards"
+    ]
+   },
+   {
+    "id": "service",
+    "nodes": [
+     "technicians-field-sellers",
+     "field-apps",
+     "service-cloud",
+     "field-service",
+     "capital-plans-qbrs"
+    ]
+   },
+   {
+    "id": "sales",
+    "nodes": [
+     "lead-services",
+     "sales-cloud",
+     "revenue-cloud",
+     "large-job-estimating"
+    ]
+   },
+   {
+    "id": "marketing",
+    "nodes": [
+     "website-forms",
+     "content-drafting",
+     "marketing-cloud-advanced"
+    ]
+   },
+   {
+    "id": "foundation",
+    "nodes": [
+     "viewpoint-service-module",
+     "viewpoint-vista",
+     "viewpoint-connector"
+    ]
+   }
+  ],
+  "routes": [
+   {
+    "id": "lead-to-project",
+    "name": "Lead to project",
+    "steps": [
+     {
+      "edge": "t1"
+     },
+     {
+      "edge": "t2"
+     },
+     {
+      "edge": "t11"
+     },
+     {
+      "edge": "t14"
+     },
+     {
+      "edge": "t15"
+     },
+     {
+      "edge": "t16"
+     },
+     {
+      "edge": "t17"
+     }
+    ]
+   },
+   {
+    "id": "work-order-to-billing",
+    "name": "Work order to billing",
+    "steps": [
+     {
+      "edge": "t18",
+      "reverse": true
+     },
+     {
+      "edge": "t16",
+      "reverse": true
+     },
+     {
+      "edge": "t19"
+     },
+     {
+      "edge": "t24"
+     },
+     {
+      "edge": "t21"
+     },
+     {
+      "edge": "t19",
+      "reverse": true
+     },
+     {
+      "edge": "t16"
+     },
+     {
+      "edge": "t17"
+     }
+    ]
+   },
+   {
+    "id": "acquisition-day-one",
+    "name": "Acquisition, day one",
+    "steps": [
+     {
+      "edge": "t23"
+     },
+     {
+      "edge": "t20"
+     },
+     {
+      "edge": "t22"
+     },
+     {
+      "edge": "t9"
+     },
+     {
+      "edge": "t4"
+     },
+     {
+      "edge": "t5"
+     }
+    ]
+   }
+  ]
+ }
+}

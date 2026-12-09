@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "pendingLabel": "Estimate under review"
+ },
+ "items": [
+  {
+   "id": "lead-attribution",
+   "floor": "marketing",
+   "title": "Marketing gets no credit",
+   "kind": "visibility",
+   "figure": {
+    "value": "$0",
+    "type": "stated",
+    "label": "attributed on the monthly leadership report"
+   }
+  },
+  {
+   "id": "lead-triage",
+   "floor": "marketing",
+   "title": "Every lead routed by hand",
+   "kind": "time",
+   "figure": {
+    "value": "5–10 hrs/week",
+    "type": "stated",
+    "label": "of manual web-lead handling"
+   }
+  },
+  {
+   "id": "missed-projects",
+   "floor": "sales",
+   "title": "Projects that never enter the system",
+   "kind": "revenue",
+   "figure": {
+    "value": "1 in 10 to 1 in 20",
+    "type": "stated",
+    "label": "projects"
+   }
+  },
+  {
+   "id": "quote-turnaround",
+   "floor": "sales",
+   "title": "Quotes take days",
+   "kind": "revenue",
+   "figure": {
+    "value": "3–5 days",
+    "type": "stated",
+    "label": "typical turnaround"
+   }
+  },
+  {
+   "id": "proposal-branding",
+   "floor": "sales",
+   "title": "Off-brand proposals",
+   "kind": "time",
+   "figure": {
+    "value": null,
+    "type": "stated",
+    "label": "An IT ticket for every template change"
+   }
+  },
+  {
+   "id": "labor-capture",
+   "floor": "service",
+   "title": "Labor that never becomes a labor entry",
+   "kind": "cost",
+   "figure": {
+    "value": "$1.95M–$3.9M",
+    "type": "modeled",
+    "source": "Limbach's own impact model (service discovery questionnaire)",
+    "label": "labor capture gap",
+    "validated": true
+   }
+  },
+  {
+   "id": "deficiency-to-quote",
+   "floor": "service",
+   "title": "Deficiencies that stall before a quote",
+   "kind": "revenue",
+   "figure": {
+    "value": null,
+    "type": "modeled",
+    "pending": true
+   }
+  },
+  {
+   "id": "agreement-alignment",
+   "floor": "service",
+   "title": "Agreement, labor and billing periods fixed by hand",
+   "kind": "cost",
+   "figure": {
+    "value": null,
+    "type": "modeled",
+    "pending": true
+   }
+  },
+  {
+   "id": "spot-billing",
+   "floor": "service",
+   "title": "Spot billing re-keyed into a calculator",
+   "kind": "cost",
+   "figure": {
+    "value": null,
+    "type": "modeled",
+    "pending": true
+   }
+  },
+  {
+   "id": "inventory-po",
+   "floor": "service",
+   "title": "Inventory, PO and truck-stock corrections",
+   "kind": "cost",
+   "figure": {
+    "value": null,
+    "type": "modeled",
+    "pending": true
+   }
+  },
+  {
+   "id": "after-hours",
+   "floor": "service",
+   "title": "After-hours and weekend coordination",
+   "kind": "cost",
+   "figure": {
+    "value": null,
+    "type": "modeled",
+    "pending": true
+   }
+  },
+  {
+   "id": "month-end-freezes",
+   "floor": "service",
+   "title": "Month-end system freezes",
+   "kind": "cost",
+   "figure": {
+    "value": null,
+    "type": "modeled",
+    "pending": true
+   }
+  }
+ ],
+ "total": {
+  "value": null,
+  "type": "modeled",
+  "label": "Annual drag plus upside, Limbach's own estimate",
+  "pending": true
+ },
+ "detectorInputs": [
+  {
+   "id": "technicians",
+   "label": "Technicians",
+   "default": null
+  },
+  {
+   "id": "workOrdersPerWeek",
+   "label": "Work orders per week",
+   "default": null
+  },
+  {
+   "id": "deficienciesPerWeek",
+   "label": "Deficiencies spotted per week",
+   "default": null
+  },
+  {
+   "id": "deficiencyCloseRate",
+   "label": "Deficiency close rate",
+   "default": null
+  },
+  {
+   "id": "approvalDays",
+   "label": "Days to approve larger jobs",
+   "default": null
+  }
+ ]
+}

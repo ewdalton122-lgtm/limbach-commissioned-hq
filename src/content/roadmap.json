@@ -1,0 +1,45 @@
+{
+ "title": "Your roadmap, in your words",
+ "intro": "Three phases, named the way Limbach named them. The details get shaped together.",
+ "phases": [
+  {
+   "id": "p1",
+   "name": "Quick Wins / Low Disruption",
+   "purpose": "Fix the handoffs that leak the most, with the least change for the field.",
+   "type": "stated"
+  },
+  {
+   "id": "p2",
+   "name": "Enablement & Visibility",
+   "purpose": "Give every team the same picture, from first inquiry to final invoice.",
+   "type": "stated"
+  },
+  {
+   "id": "p3",
+   "name": "Optimization & Scale",
+   "purpose": "Make it repeatable: every branch, every acquired business, every year.",
+   "type": "stated"
+  }
+ ],
+ "phaseNamesSource": "Service discovery questionnaire, Nov 2026 (phase names are Limbach's; purposes are a plain-language summary for discussion)",
+ "principles": [
+  {
+   "text": "Viewpoint stays the system of record.",
+   "type": "stated"
+  },
+  {
+   "text": "Stand up alongside Viewpoint, train, then cut over.",
+   "type": "stated"
+  },
+  {
+   "text": "Cut over in a non-peak season, mid-month, on a weekend.",
+   "type": "stated"
+  }
+ ],
+ "principlesSource": "Service discovery questionnaire, Nov 2026",
+ "cta": {
+  "text": "Phase details to be shaped together.",
+  "cta": "Plan Phase 1 with us",
+  "subject": "Limbach: shaping Phase 1"
+ }
+}

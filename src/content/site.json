@@ -1,0 +1,702 @@
+{
+ "title": "Limbach, Commissioned",
+ "description": "How one connected platform runs every floor of Limbach — prepared for Limbach by Salesforce.",
+ "preparedBy": "Prepared for Limbach by Salesforce.",
+ "disclaimer": "Illustrative walkthroughs with invented customers and records. Figures are labeled by source: public filings, figures Limbach stated in discovery, or Limbach estimates. Future-state designs are proposals for discussion.",
+ "contact": {
+  "teamRef": "team.json"
+ },
+ "badges": {
+  "public": "Public filing",
+  "stated": "Limbach, in discovery",
+  "modeled": "Limbach estimate",
+  "illustrative": "Illustrative",
+  "ourMath": "Salesforce calculation",
+  "sfEstimate": "Salesforce estimate",
+  "customerStory": "Customer story",
+  "pending": "Estimate under review"
+ },
+ "routes": [
+  {
+   "path": "/",
+   "title": "The Building"
+  },
+  {
+   "path": "/marketing",
+   "title": "The Lobby · Marketing"
+  },
+  {
+   "path": "/sales",
+   "title": "The Sales Floor · Sales & quoting"
+  },
+  {
+   "path": "/service",
+   "title": "The Mechanical Room · Service & field service"
+  },
+  {
+   "path": "/integration",
+   "title": "The Controls Room · Integration & trust"
+  },
+  {
+   "path": "/thread",
+   "title": "The Thread · End to end"
+  },
+  {
+   "path": "/leadership",
+   "title": "Leadership brief"
+  },
+  {
+   "path": "/roadmap",
+   "title": "Roadmap"
+  },
+  {
+   "path": "/cto",
+   "title": "For the CTO",
+   "hidden": true
+  }
+ ],
+ "elevator": [
+  {
+   "code": "C",
+   "floor": "integration",
+   "label": "Controls Room"
+  },
+  {
+   "code": "B",
+   "floor": "service",
+   "label": "Mechanical Room"
+  },
+  {
+   "code": "2",
+   "floor": "sales",
+   "label": "Sales Floor"
+  },
+  {
+   "code": "L",
+   "floor": "marketing",
+   "label": "Lobby"
+  }
+ ],
+ "toggles": {
+  "mode": {
+   "today": "Today",
+   "commissioned": "Commissioned",
+   "notes": {
+    "today": "Current state",
+    "commissioned": "Future state"
+   }
+  },
+  "thermal": {
+   "label": "Thermal",
+   "toggle": "Where work leaks",
+   "legend": "Heat = work leaking between systems."
+  }
+ },
+ "ui": {
+  "foundationLabel": "Viewpoint Vista · system of record",
+  "riserLabel": "Salesforce platform + MuleSoft + Data 360",
+  "foundationExplain": "The foundation. Viewpoint Vista stays the system of record, and every floor stands on it.",
+  "riserExplain": "The riser. One connected platform every floor taps into, wired to Viewpoint through MuleSoft.",
+  "arch": {
+   "intro": "Every floor's systems, the two risers that connect them, and Viewpoint underneath. Tap a system to light what flows in and out, or trace a job from start to finish.",
+   "outside": "Outside the building",
+   "trace": "Trace a job",
+   "step": "Step {n} of {total}",
+   "flows": "What flows",
+   "clear": "Show everything",
+   "key": "Key",
+   "system": "System",
+   "process": "People or process",
+   "automated": "Automated (API or sync)",
+   "file": "File or email",
+   "people": "Entered by people",
+   "twoWay": "Two-way",
+   "modes": {
+    "api": "API",
+    "sync": "Sync",
+    "export": "File",
+    "email": "Email",
+    "manual": "Entered by people"
+   },
+   "note": "A working design for discussion, not an agreed plan. Every flow is to be validated with Limbach IT."
+  },
+  "floorPrefix": "FL",
+  "wholeBuilding": "Whole building",
+  "thread": "The Thread",
+  "elevator": "Elevator",
+  "breadcrumb": "Breadcrumb",
+  "rolePrompt": "Where do you sit?",
+  "tour": "Take the 3-minute tour",
+  "skip": "Skip",
+  "close": "Close",
+  "sound": "Sound",
+  "commissioningInProgress": "Commissioning in progress",
+  "progress": {
+   "buildingOnline": "Building online",
+   "allCommissioned": "All systems commissioned.",
+   "someCommissioned": "{n} of {total} systems commissioned"
+  },
+  "player": {
+   "play": "Play",
+   "pause": "Pause",
+   "mute": "Mute",
+   "unmute": "Unmute",
+   "transcript": "Transcript",
+   "fullscreen": "Fullscreen",
+   "speed": "Speed",
+   "chapters": "Chapters",
+   "shareMoment": "Share this moment",
+   "linkCopied": "Link copied",
+   "playFrom": "Play from {time}",
+   "shortCut": "Watch the short cut",
+   "goDeeper": "Go deeper",
+   "backToReel": "Back to the reel",
+   "pass": "PASS"
+  },
+  "floor": {
+   "whatYouToldUs": "What you told us",
+   "whatStays": "What stays",
+   "tryIt": "Try it",
+   "whyOnePlatform": "Why one platform",
+   "valueDrivers": "Value drivers",
+   "flip": "Flip card",
+   "builtWith": "Built with",
+   "rooms": "Rooms",
+   "checklist": "Functional test",
+   "play": "Play",
+   "replay": "Replay",
+   "reelComingSoon": "Reel coming soon — get notified",
+   "notifySubject": "Limbach, Commissioned: tell me when {floor} is live",
+   "architecture": "Architecture",
+   "security": "Security and integrations",
+   "gapStep": "Gap {n} of {total}",
+   "previousGap": "Previous gap",
+   "nextGap": "Next gap",
+   "sources": {
+    "goals": "Goals",
+    "aria": "Source of the figures in this section"
+   },
+   "fates": {
+    "stays": "Stays",
+    "replaced": "Replaced",
+    "retired": "Retired",
+    "integrated": "Integrated",
+    "new": "New"
+   }
+  },
+  "tourBar": {
+   "back": "Back",
+   "next": "Next",
+   "finish": "Finish",
+   "exit": "Exit",
+   "step": "{n} of {total}",
+   "watch": "Watch the reel",
+   "continue": "Continue tour"
+  },
+  "tryGuide": {
+   "step": "Step {n} of {total}",
+   "yourMove": "Your move",
+   "watching": "Watch",
+   "back": "Back",
+   "skip": "Skip",
+   "startOver": "Start over",
+   "dropHere": "Drop here",
+   "hints": {
+    "click": "Click",
+    "tap": "Tap",
+    "drag": "Drag",
+    "point": "Point here"
+   }
+  },
+  "lightning": {
+   "search": "Search..."
+  },
+  "floorToc": {
+   "label": "On this floor",
+   "reel": "The reel",
+   "intro": "At a glance",
+   "next": "What's next",
+   "ask": "Our ask",
+   "more": "Up next: {section}",
+   "moreAria": "Scroll down to {section}",
+   "arriving": "Taking you to {section}"
+  },
+  "home": {
+   "title": "All of Limbach, in one building",
+   "line": "Each floor is a team. One platform runs up through every floor, and the whole building stands on Viewpoint Vista.",
+   "hint": "Click any floor to go inside",
+   "sheet": {
+    "aria": "Drawing title block",
+    "project": "Project",
+    "sheet": "Sheet",
+    "sheetValue": "01",
+    "client": "Client",
+    "drawnBy": "Drawn by",
+    "drawnByValue": "Salesforce account team"
+   },
+   "story": {
+    "aria": "Read the building in three steps",
+    "next": "Next",
+    "again": "Start again",
+    "steps": {
+     "today": {
+      "label": "Today",
+      "line": "How work moves between Limbach's systems now. Red marks show where a handoff breaks."
+     },
+     "leaks": {
+      "label": "Where work leaks",
+      "line": "Each hot spot is a handoff that loses time. Hover or tap one to read it."
+     },
+     "commissioned": {
+      "label": "Commissioned",
+      "line": "The same work on one connected platform. Every handoff connects, and Viewpoint stays."
+     }
+    }
+   }
+  },
+  "start": {
+   "label": "New here?",
+   "lobby": "Start at the Lobby",
+   "aria": "Ways to start"
+  },
+  "threadPage": {
+   "lostHere": "lost here",
+   "exploreFloor": "Explore a floor"
+  },
+  "value": {
+   "title": "What it's worth",
+   "headline": "A first estimate",
+   "aYear": "a year",
+   "levers": "Where the value comes from",
+   "barsLabel": "Annual value by lever, in millions of dollars",
+   "thisFloor": "This floor",
+   "today": "Today",
+   "change": "What changes",
+   "moves": "What moves",
+   "limbachOwn": "Limbach's own estimate",
+   "whatIf": "What if",
+   "notWorked": "To be worked out with Limbach",
+   "worked": "Try the math",
+   "input": "Input",
+   "inputValue": "Value",
+   "howWorked": "How it's worked out",
+   "calculated": "Worked out from the rows above",
+   "yourInputs": "With your inputs",
+   "reset": "Reset to the starting inputs",
+   "readStory": "Read the customer story",
+   "assumptions": "How we got here",
+   "adoption": "Adoption",
+   "adoptionNote": "Value grows with how much of Limbach uses the platform. The levers and totals scale with it; the worked calculators show full adoption.",
+   "calculatedFrom": "Worked out from your inputs and the Salesforce estimate",
+   "startedAt": "Starting value {value}",
+   "marksLabel": "Try a value",
+   "sharedNote": "Your inputs carry across every floor and the Leadership brief."
+  },
+  "leadershipPage": {
+   "wholePicture": "The whole picture",
+   "toldUs": "What your teams told us",
+   "leaks": "Where it leaks",
+   "report": "Commissioning Report",
+   "print": "Create PDF",
+   "buildingKey": "Building key"
+  },
+  "roadmapPage": {
+   "principles": "Cutover principles",
+   "phase": "Phase {n}"
+  },
+  "cto": {
+   "sections": [
+    "What we found",
+    "Architecture",
+    "Phased plan with cutover",
+    "AI and trust"
+   ]
+  },
+  "notFound": {
+   "title": "This room isn't on the drawings.",
+   "back": "Back to the building"
+  }
+ },
+ "roles": [
+  {
+   "id": "leadership",
+   "label": "Leadership",
+   "floors": [
+    "marketing",
+    "sales",
+    "service",
+    "integration"
+   ],
+   "route": [
+    "/leadership",
+    "/thread"
+   ],
+   "suggestion": "Start with the 3-minute brief, then follow the thread."
+  },
+  {
+   "id": "finance",
+   "label": "Shared services & finance",
+   "floors": [
+    "service",
+    "sales"
+   ],
+   "route": [
+    "/service",
+    "/leadership"
+   ],
+   "suggestion": "Flip thermal, then start in the Mechanical Room."
+  },
+  {
+   "id": "marketing",
+   "label": "Marketing",
+   "floors": [
+    "marketing"
+   ],
+   "route": [
+    "/marketing",
+    "/sales"
+   ],
+   "suggestion": "Start in the Lobby, then follow the lead to the Sales Floor."
+  },
+  {
+   "id": "demand-gen",
+   "label": "Demand generation",
+   "floors": [
+    "marketing",
+    "sales"
+   ],
+   "route": [
+    "/marketing",
+    "/sales"
+   ],
+   "suggestion": "Start in the Lobby: nobody has to be the switchboard."
+  },
+  {
+   "id": "sales",
+   "label": "Sales & estimating",
+   "floors": [
+    "sales"
+   ],
+   "route": [
+    "/sales",
+    "/service"
+   ],
+   "suggestion": "Start on the Sales Floor: quote by lunch."
+  },
+  {
+   "id": "service",
+   "label": "Service operations",
+   "floors": [
+    "service"
+   ],
+   "route": [
+    "/service",
+    "/integration"
+   ],
+   "suggestion": "Start in the Mechanical Room."
+  },
+  {
+   "id": "it",
+   "label": "IT",
+   "floors": [
+    "integration"
+   ],
+   "route": [
+    "/integration",
+    "/thread"
+   ],
+   "suggestion": "Start in the Controls Room: Viewpoint stays."
+  }
+ ],
+ "howToExplore": [
+  {
+   "title": "Pick a floor",
+   "line": "Each team's story, in their own numbers."
+  },
+  {
+   "title": "Follow the thread",
+   "line": "One inquiry, every floor, back to revenue."
+  },
+  {
+   "title": "Take the tour",
+   "line": "The whole building in about three minutes."
+  }
+ ],
+ "tour": {
+  "stops": [
+   {
+    "id": "welcome",
+    "page": "home",
+    "target": null,
+    "title": "Welcome to Limbach, Commissioned.",
+    "body": [
+     "Limbach commissions the systems that keep buildings running. This site does the same for the systems that keep Limbach running."
+    ]
+   },
+   {
+    "id": "building",
+    "page": "home",
+    "target": "building",
+    "title": "This building is Limbach.",
+    "body": [
+     "Each floor is one of your teams. The Lobby is Marketing, the Sales Floor is Sales, the Mechanical Room is Service, and the Controls Room is Integration."
+    ]
+   },
+   {
+    "id": "riser",
+    "page": "home",
+    "target": "riser",
+    "title": {
+     "ref": "ui.riserLabel"
+    },
+    "body": [
+     {
+      "ref": "ui.riserExplain"
+     }
+    ]
+   },
+   {
+    "id": "foundation",
+    "page": "home",
+    "target": "foundation",
+    "title": {
+     "ref": "ui.foundationLabel"
+    },
+    "body": [
+     {
+      "ref": "ui.foundationExplain"
+     }
+    ]
+   },
+   {
+    "id": "story",
+    "page": "home",
+    "target": "story",
+    "title": "Three steps.",
+    "body": [
+     "Today shows how work moves now. Where work leaks shows the handoffs that lose time. Commissioned shows the same work on one connected platform."
+    ]
+   },
+   {
+    "id": "lobby-reel",
+    "page": "marketing",
+    "target": "reel",
+    "action": "watch",
+    "title": "Start with the reel.",
+    "body": [
+     "A short film of the Lobby's story. Watch it now, or keep going and come back to it."
+    ]
+   },
+   {
+    "id": "lobby-readings",
+    "page": "marketing",
+    "target": "readings",
+    "title": "The Lobby's numbers.",
+    "body": [
+     "Every number carries a tag that says where it came from. “Limbach, in discovery” means your team told us."
+    ]
+   },
+   {
+    "id": "lobby-told",
+    "page": "marketing",
+    "target": "told",
+    "title": "What you told us.",
+    "body": [
+     "What Marketing told us in discovery, in your words. Every floor starts from these."
+    ]
+   },
+   {
+    "id": "lobby-map",
+    "page": "marketing",
+    "target": "map",
+    "action": "commission",
+    "title": "Today, then commissioned.",
+    "body": [
+     "Your marketing systems today, and the same work on one platform. We'll slide it across for you. Drag it back to compare."
+    ]
+   },
+   {
+    "id": "lobby-stays",
+    "page": "marketing",
+    "target": "stays",
+    "title": "What stays.",
+    "body": [
+     "Not everything gets replaced. These stay as they are."
+    ]
+   },
+   {
+    "id": "lobby-try",
+    "page": "marketing",
+    "target": "tryIt",
+    "action": "play",
+    "title": "Try it.",
+    "body": [
+     "A clickable mock-up of the real screen, with made-up records. We'll press Play. You can click through it yourself, too."
+    ]
+   },
+   {
+    "id": "lobby-ask",
+    "page": "marketing",
+    "target": "ask",
+    "title": "One ask.",
+    "body": [
+     "Each floor ends with one ask of that team. This is the Lobby's."
+    ]
+   },
+   {
+    "id": "sales-told",
+    "page": "sales",
+    "target": "told",
+    "title": "The Sales Floor.",
+    "body": [
+     {
+      "ref": "floors.sales.tagline"
+     },
+     "Here's what Sales told us."
+    ]
+   },
+   {
+    "id": "sales-try",
+    "page": "sales",
+    "target": "tryIt",
+    "action": "play",
+    "title": "What changes.",
+    "body": [
+     "Price a job from one catalog, then send it for approval.",
+     {
+      "ref": "floors.sales.viewpointStays"
+     }
+    ]
+   },
+   {
+    "id": "service-told",
+    "page": "service",
+    "target": "told",
+    "title": "The Mechanical Room.",
+    "body": [
+     {
+      "ref": "floors.service.tagline"
+     },
+     "Here's what Service told us."
+    ]
+   },
+   {
+    "id": "service-try",
+    "page": "service",
+    "target": "tryIt",
+    "action": "play",
+    "title": "What changes.",
+    "body": [
+     "A technician works offline, and the work syncs when the signal comes back.",
+     {
+      "ref": "floors.service.viewpointStays"
+     }
+    ]
+   },
+   {
+    "id": "controls-told",
+    "page": "integration",
+    "target": "told",
+    "title": "The Controls Room.",
+    "body": [
+     {
+      "ref": "floors.integration.tagline"
+     },
+     "Here's what you told us about integration."
+    ]
+   },
+   {
+    "id": "controls-stays",
+    "page": "integration",
+    "target": "stays",
+    "title": "What stays.",
+    "body": [
+     {
+      "ref": "floors.integration.viewpointStays"
+     }
+    ]
+   },
+   {
+    "id": "thread",
+    "page": "thread",
+    "target": "thread",
+    "title": {
+     "ref": "floors.integration.handoff.line"
+    },
+    "body": [
+     "Scroll to follow it from the website to revenue. That's the tour. Pick any floor to explore from here."
+    ]
+   }
+  ]
+ },
+ "thread": [
+  {
+   "id": "inquiry",
+   "floor": "marketing",
+   "title": "An inquiry walks in",
+   "line": "A hospital facilities director asks for a chiller assessment on the website.",
+   "gapEdge": null
+  },
+  {
+   "id": "route",
+   "floor": "marketing",
+   "title": "Scored and routed",
+   "line": "It's scored on fit and engagement and routed to the right branch. One click to accept.",
+   "gapEdge": "e3"
+  },
+  {
+   "id": "quote",
+   "floor": "sales",
+   "title": "Priced from one catalog",
+   "line": "The opportunity moves through one pipeline. The quote is priced, approved and sent on brand.",
+   "gapEdge": "x6"
+  },
+  {
+   "id": "won",
+   "floor": "sales",
+   "title": "Won, and handed off",
+   "line": "Closed won. Project created in Viewpoint ✓",
+   "gapEdge": "e22"
+  },
+  {
+   "id": "work",
+   "floor": "service",
+   "title": "The work begins",
+   "line": "A technician gets the brief, works with no signal, and sees the asset's history.",
+   "gapEdge": "e12"
+  },
+  {
+   "id": "deficiency",
+   "floor": "service",
+   "title": "Spotted to quoted",
+   "line": "The tech spots a deficiency, quotes it on site, and it's approved before the truck leaves.",
+   "gapEdge": "e24"
+  },
+  {
+   "id": "labor",
+   "floor": "service",
+   "title": "Every hour counts",
+   "line": "Labor posted to Viewpoint ✓. The report is reviewed before it's sent. The customer knows who's coming.",
+   "gapEdge": "e15"
+  },
+  {
+   "id": "credit",
+   "floor": "marketing",
+   "title": "Credit where it's due",
+   "line": "Back in the Lobby, the project is credited to the campaign that brought them back. The loop closes.",
+   "gapEdge": "e5"
+  }
+ ],
+ "leadership": {
+  "intro": "Limbach runs as one national network. Today the work moves between a marketing tool, a CRM, spreadsheets, field apps and Viewpoint, and value leaks at every handoff. Here is the same company on one connected platform, with Viewpoint staying the system of record.",
+  "ask": {
+   "text": "Thirty minutes with your leadership team to pressure-test the picture, floor by floor.",
+   "cta": "Request the leadership session",
+   "subject": "Limbach: leadership session"
+  }
+ },
+ "meta": {
+  "robots": "noindex, nofollow",
+  "ogImage": "/og.png"
+ }
+}

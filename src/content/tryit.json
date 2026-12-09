@@ -1,0 +1,186 @@
+{
+ "accept-lead": {
+  "score": {
+   "title": "A lead comes in, already scored.",
+   "body": "Jordan Pell at Westmere Regional Medical Center asked about a chiller assessment on the website. Before anyone reads it, the lead is scored on fit and engagement.",
+   "do": "Click the Fit score."
+  },
+  "accept": {
+   "title": "The right rep gets it.",
+   "body": "Westmere is in Tampa's territory, so Avery Castellano, the Tampa account executive, is asked to take it. Nobody forwards an email.",
+   "do": "Click Accept."
+  },
+  "campaigns": {
+   "title": "Routed to Tampa branch.",
+   "body": "Nobody had to be the switchboard. Avery owns the lead from the first minute. Next, the campaign that keeps healthcare facilities warm.",
+   "do": "Click Agentic Campaigns."
+  },
+  "generate": {
+   "title": "Describe the campaign.",
+   "body": "Need a campaign for every top vertical? Describe it in a sentence. Campaign Agent drafts the audience, the channels and the content plan.",
+   "do": "Click Generate Draft."
+  },
+  "activate": {
+   "title": "Review it, then launch.",
+   "body": "What took weeks now starts as a conversation. Your team checks the draft, and it passes compliance before anything sends.",
+   "do": "Click Activate."
+  },
+  "convert": {
+   "title": "The email brings Jordan back.",
+   "body": "Weeks later, Jordan clicks “Is your central plant ready for summer?” and books the assessment. The click lands on the lead, and the engagement score climbs.",
+   "do": "Click Convert."
+  },
+  "won": {
+   "title": "The project closes.",
+   "body": "The assessment becomes a central plant chiller replacement, and Avery takes it to contract. The campaign is already on the opportunity as its source.",
+   "do": "Click Closed Won."
+  },
+  "report": {
+   "title": "Who gets the credit?",
+   "body": "Campaign influence counts email clicks, so the nurture email that brought Jordan back is credited with the project.",
+   "do": "Click Marketing Analytics."
+  },
+  "done": {
+   "title": "The report stops saying zero.",
+   "body": "The project found by accident now shows up on its own, credited to the email that brought them back. Marketing gets the credit it earned."
+  }
+ },
+ "price-it": {
+  "configure": {
+   "title": "Start from one catalog.",
+   "body": "Avery Castellano is quoting a rooftop unit replacement for Westmere. Every product and price comes from one Limbach catalog.",
+   "do": "Click Configure on Rooftop unit replacement."
+  },
+  "tonnage": {
+   "title": "Set the options.",
+   "body": "The configurator shows the choices for this unit. The size drives the price.",
+   "do": "Open the Tonnage list."
+  },
+  "choice": {
+   "title": "Pick the size.",
+   "body": "Crane lift, rigging, removal and disposal come with the unit, so nothing gets left off the quote.",
+   "do": "Choose the highlighted size."
+  },
+  "save": {
+   "title": "Save, and the prices fill in.",
+   "body": "The unit and everything that goes with it land on the quote as line items, each priced from the catalog.",
+   "do": "Click Save."
+  },
+  "net": {
+   "title": "Regional labor, already applied.",
+   "body": "Labor costs more in some places. That adjustment is a pricing rule, so it's on the quote before anyone has to remember it.",
+   "do": "Point at the Net Unit Price for Installation labor."
+  },
+  "discount": {
+   "title": "Offer a discount.",
+   "body": "Avery gives Westmere a discount. When it's over the limit, the quote says on its own that a manager has to approve it.",
+   "do": "Click the Discount field."
+  },
+  "submit": {
+   "title": "Send it for approval.",
+   "body": "One click sends it to the sales manager. No email chain, no chasing anyone down.",
+   "do": "Click Submit for Approval."
+  },
+  "done": {
+   "title": "Approved in minutes.",
+   "body": "The approval sits on the quote where everyone can see it. Won jobs become Viewpoint projects automatically. Viewpoint stays."
+  }
+ },
+ "no-signal": {
+  "history": {
+   "title": "No signal in the mechanical room.",
+   "body": "Wes Darrow is in the basement at Westmere with no bars. The app still works: the work order, the checklist and the chiller's history are on the phone.",
+   "do": "Tap Service history."
+  },
+  "reconnect": {
+   "title": "Nothing is lost offline.",
+   "body": "Everything Wes did is saved on the phone. When he walks back into signal, it syncs.",
+   "do": "Tap Reconnect."
+  },
+  "mic": {
+   "title": "Talk, don't type.",
+   "body": "Wes hears bearing noise on compressor two. He says it out loud instead of typing with gloves on.",
+   "do": "Tap Voice to Record Edit."
+  },
+  "save": {
+   "title": "Check the fields, then save.",
+   "body": "The fields fill in from what he said. Wes reads them over and saves, and a quote for the repair comes next.",
+   "do": "Tap Save."
+  },
+  "approve": {
+   "title": "Approval without phone tag.",
+   "body": "The quote is over the limit, so it needs a supervisor. Priya Shah approves it in Slack, wherever she is.",
+   "do": "Tap Submit for Approval."
+  },
+  "summary": {
+   "title": "Wrap up the visit.",
+   "body": "Before he leaves, the app drafts the post-work summary from what happened on the job.",
+   "do": "Tap Write a post-work summary."
+  },
+  "confirm": {
+   "title": "Read it, keep it.",
+   "body": "Wes checks the summary. It stays on the work order for the customer and the next technician.",
+   "do": "Tap Looks good."
+  },
+  "submit": {
+   "title": "Hours go to Viewpoint.",
+   "body": "His time on this job is already on the timesheet. Submitting posts the labor to Viewpoint, with no paper in between.",
+   "do": "Tap Submit."
+  },
+  "done": {
+   "title": "Labor posted to Viewpoint.",
+   "body": "Viewpoint stays the system of record. Labor, jobs and billing flow back to it."
+  }
+ },
+ "acquisition-onboarded": {
+  "file": {
+   "title": "A new company joins Limbach.",
+   "body": "Kestrel Ridge Mechanical comes with its own customer list. Bringing it in starts with one file.",
+   "do": "Drag the file into the upload box."
+  },
+  "choose": {
+   "title": "Accounts and contacts, from a CSV.",
+   "body": "The wizard knows what's coming in and where it's from.",
+   "do": "Click Next."
+  },
+  "brand": {
+   "title": "Match the fields.",
+   "body": "Most columns line up on their own. One is new: Brand, which keeps every account tied to the company it came from.",
+   "do": "Drag Account: Brand into the empty slot."
+  },
+  "start": {
+   "title": "Bring them in.",
+   "body": "Once the fields match, the records go in. No retyping, and no second list to keep in sync.",
+   "do": "Click Next."
+  },
+  "account": {
+   "title": "Kestrel Ridge Mechanical, a Limbach company.",
+   "body": "Every account came in with its brand. Customers still see Kestrel Ridge, and Limbach sees one list.",
+   "do": "Click Cypress Point Labs."
+  },
+  "opportunity": {
+   "title": "One of Kestrel's customers, on the same platform.",
+   "body": "Cypress Point Labs keeps its Kestrel Ridge brand. Avery Castellano is about to close a rooftop unit replacement there.",
+   "do": "Click Rooftop unit replacement."
+  },
+  "won": {
+   "title": "Closed won, straight to Viewpoint.",
+   "body": "Viewpoint stays the system of record. When the deal closes, the project is created there, and the hand-off shows as a status change.",
+   "do": "Click Closed Won."
+  },
+  "health": {
+   "title": "Now the trust check.",
+   "body": "Security Center scores the platform against the Salesforce baseline standard, so IT sees where it stands for every team at once.",
+   "do": "Click Update Data."
+  },
+  "export": {
+   "title": "A risky export gets blocked.",
+   "body": "Limbach's policy stops report exports over 10,000 rows. Try one.",
+   "do": "Click Export."
+  },
+  "done": {
+   "title": "Trust verified.",
+   "body": "The export is blocked by policy, and IT is told. Security is set once, for every team on the platform."
+  }
+ }
+}

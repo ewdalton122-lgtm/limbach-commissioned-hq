@@ -1,0 +1,43 @@
+{
+ "teamName": "Your Salesforce commissioning team",
+ "heading": "Your commissioning team",
+ "subheading": "The Salesforce team working with Limbach",
+ "contact": {
+  "to": [
+   "kevin.fischer@salesforce.com"
+  ],
+  "cc": [
+   "edalton@salesforce.com"
+  ],
+  "buttonLabel": "Email the team"
+ },
+ "members": [
+  {
+   "id": "kevin-fischer",
+   "name": "Kevin Fischer",
+   "title": "Account Executive",
+   "role": "Your day-to-day lead",
+   "email": "kevin.fischer@salesforce.com",
+   "photo": "/team/kevin-fischer.webp",
+   "initials": "KF"
+  },
+  {
+   "id": "eric-dalton",
+   "name": "Eric Dalton",
+   "title": "Lead Solution Engineer",
+   "role": "Solution design, demos and the Commissioned reels",
+   "email": "edalton@salesforce.com",
+   "photo": "/team/eric-dalton.webp",
+   "initials": "ED"
+  },
+  {
+   "id": "grant-stephens",
+   "name": "Grant Stephens",
+   "title": "Regional Vice President, Sales",
+   "role": "Executive sponsor",
+   "email": "gstephens@salesforce.com",
+   "photo": "/team/grant-stephens.webp",
+   "initials": "GS"
+  }
+ ]
+}

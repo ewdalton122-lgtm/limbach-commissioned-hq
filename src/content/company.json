@@ -1,0 +1,213 @@
+{
+ "name": "Limbach",
+ "legal": "Limbach Holdings, Inc.",
+ "ticker": "Nasdaq: LMB",
+ "line": "23 offices. 2,100+ experts. One connected platform.",
+ "built": {
+  "text": "Built in 1901. Wired for 2030.",
+  "type": "public",
+  "source": "limbachinc.com, 125th Anniversary (founded 1901)"
+ },
+ "tagline": {
+  "text": "Critical systems, ahead of the moment.",
+  "type": "public",
+  "source": "limbachinc.com, Who We Are"
+ },
+ "mission": {
+  "text": "We deliver and maintain critical systems that support life's most important moments.",
+  "type": "public",
+  "source": "limbachinc.com, Who We Are"
+ },
+ "vision": {
+  "text": "To be an Indispensable Building Systems Solutions Partner, combining national reach with local presence to deliver proactive solutions for mission-critical facilities.",
+  "type": "public",
+  "source": "limbachinc.com, Who We Are",
+  "pillars": [
+   {
+    "name": "National Building Systems Solutions Platform",
+    "line": "Owners experience Limbach as a single, trusted provider, delivering consistent outcomes through an integrated, scalable platform."
+   },
+   {
+    "name": "High-Performance Building Systems Engineering",
+    "line": "Customer solutions that rival the sophistication, intelligence, and performance of leading OEM offerings."
+   },
+   {
+    "name": "Local Presence, National Advantage",
+    "line": "A connected ecosystem of branch locations and partners, operating as one unified network."
+   }
+  ]
+ },
+ "platform": {
+  "text": "Operating on a connected platform, we integrate engineering expertise with field execution.",
+  "type": "public",
+  "source": "Limbach Q3 2026 results release, About Limbach (Nov 3, 2026)"
+ },
+ "nextEra": {
+  "text": "The next era of Limbach will be defined by integration, intelligence, and impact.",
+  "type": "public",
+  "source": "limbachinc.com, 125th Anniversary"
+ },
+ "facts": [
+  {
+   "id": "years",
+   "label": "Years building critical systems",
+   "value": "125",
+   "type": "public",
+   "source": "limbachinc.com, 125th Anniversary (founded 1901)"
+  },
+  {
+   "id": "offices",
+   "label": "Offices",
+   "value": "23",
+   "type": "public",
+   "source": "Limbach Q3 2026 results release; limbachinc.com"
+  },
+  {
+   "id": "people",
+   "label": "Experts",
+   "value": "2,100+",
+   "type": "public",
+   "source": "limbachinc.com; Q3 2026 release (approximately 2,100 team members)"
+  },
+  {
+   "id": "markets",
+   "label": "Mission-critical markets",
+   "value": "6",
+   "type": "public",
+   "source": "limbachinc.com, Markets We Serve"
+  }
+ ],
+ "markets": [
+  "Healthcare",
+  "Industrial & Manufacturing",
+  "Data Centers",
+  "Life Sciences",
+  "Higher Education",
+  "Cultural & Entertainment"
+ ],
+ "region": "Eastern and Midwestern United States",
+ "offices": {
+  "count": 23,
+  "type": "public",
+  "mapped": {
+   "source": "limbachinc.com, Location Map (accessed Nov 26, 2026)",
+   "items": [
+    {
+     "city": "Warrendale",
+     "state": "PA",
+     "lat": 40.68,
+     "lng": -80.11,
+     "hq": true
+    },
+    {
+     "city": "Pontiac",
+     "state": "MI",
+     "lat": 42.65,
+     "lng": -83.25
+    },
+    {
+     "city": "Detroit",
+     "state": "MI",
+     "lat": 42.33,
+     "lng": -83.05
+    },
+    {
+     "city": "Lansing",
+     "state": "MI",
+     "lat": 42.73,
+     "lng": -84.56
+    },
+    {
+     "city": "East Brunswick",
+     "state": "NJ",
+     "lat": 40.45,
+     "lng": -74.4
+    },
+    {
+     "city": "Columbus",
+     "state": "OH",
+     "lat": 39.98,
+     "lng": -82.99
+    },
+    {
+     "city": "Athens",
+     "state": "OH",
+     "lat": 39.31,
+     "lng": -81.98
+    },
+    {
+     "city": "Warrendale",
+     "state": "PA",
+     "lat": 40.65,
+     "lng": -80.08
+    },
+    {
+     "city": "Warrington",
+     "state": "PA",
+     "lat": 40.22,
+     "lng": -75.14
+    },
+    {
+     "city": "Burtonsville",
+     "state": "MD",
+     "lat": 39.11,
+     "lng": -76.93
+    },
+    {
+     "city": "Chattanooga",
+     "state": "TN",
+     "lat": 35.01,
+     "lng": -85.29
+    },
+    {
+     "city": "Franklin",
+     "state": "TN",
+     "lat": 35.95,
+     "lng": -86.81
+    },
+    {
+     "city": "Burlington",
+     "state": "MA",
+     "lat": 42.5,
+     "lng": -71.19
+    },
+    {
+     "city": "Tampa",
+     "state": "FL",
+     "lat": 27.96,
+     "lng": -82.53
+    },
+    {
+     "city": "Lake Mary",
+     "state": "FL",
+     "lat": 28.77,
+     "lng": -81.35
+    },
+    {
+     "city": "Boynton Beach",
+     "state": "FL",
+     "lat": 26.55,
+     "lng": -80.08
+    },
+    {
+     "city": "Greensboro",
+     "state": "NC",
+     "lat": 36.06,
+     "lng": -79.88
+    },
+    {
+     "city": "Owensboro",
+     "state": "KY",
+     "lat": 37.73,
+     "lng": -87.16
+    },
+    {
+     "city": "Grand Rapids",
+     "state": "MI",
+     "lat": 42.99,
+     "lng": -85.67
+    }
+   ]
+  }
+ }
+}

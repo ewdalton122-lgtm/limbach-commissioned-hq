@@ -1,0 +1,459 @@
+[
+ {
+  "id": "r1",
+  "floor": "marketing",
+  "system": "System 01: Marketing",
+  "title": "Credit Where It's Due",
+  "status": "live",
+  "durationSec": 94.1,
+  "files": {
+   "main": "r1/reel.mp4",
+   "small": "r1/reel-720.mp4",
+   "vertical": "r1/short-16x9.mp4",
+   "loop": "r1/loop.mp4",
+   "poster": "r1/poster.webp",
+   "captions": "r1/captions.vtt"
+  },
+  "cues": {
+   "leak": 14,
+   "test": 32,
+   "pass": 87.2
+  },
+  "chapters": [
+   {
+    "title": "Commissioned",
+    "t": 0
+   },
+   {
+    "title": "The leak",
+    "t": 14
+   },
+   {
+    "title": "Capture and score",
+    "t": 32
+   },
+   {
+    "title": "Route to the branch",
+    "t": 43
+   },
+   {
+    "title": "Campaign in hours",
+    "t": 50
+   },
+   {
+    "title": "Every brand verified",
+    "t": 62
+   },
+   {
+    "title": "Revenue credited",
+    "t": 71
+   },
+   {
+    "title": "PASS",
+    "t": 87.2
+   }
+  ],
+  "checklist": [
+   {
+    "label": "Inquiry captured",
+    "t": 39.8,
+    "goDeeper": "whatYouToldUs.front-door"
+   },
+   {
+    "label": "Lead scored",
+    "t": 42.3,
+    "goDeeper": "rooms.lead-path"
+   },
+   {
+    "label": "Routed to branch",
+    "t": 46.5,
+    "goDeeper": "tryIt.accept-lead"
+   },
+   {
+    "label": "Campaign launched",
+    "t": 60.5,
+    "goDeeper": "whatYouToldUs.weeks"
+   },
+   {
+    "label": "Every brand live & healthy",
+    "t": 68.3,
+    "goDeeper": "rooms.every-brand"
+   },
+   {
+    "label": "Revenue credited",
+    "t": 79,
+    "goDeeper": "whatYouToldUs.zero"
+   }
+  ],
+  "tVerified": true
+ },
+ {
+  "id": "r2",
+  "floor": "sales",
+  "system": "System 02: Sales & Quoting",
+  "title": "Quote by Lunch",
+  "status": "live",
+  "durationSec": 92.4,
+  "files": {
+   "main": "r2/reel.mp4",
+   "small": "r2/reel-720.mp4",
+   "vertical": "r2/vertical.mp4",
+   "loop": "r2/loop.mp4",
+   "poster": "r2/poster.webp",
+   "captions": "r2/captions.vtt"
+  },
+  "cues": {
+   "leak": 8.2,
+   "test": 26.2,
+   "pass": 86.3
+  },
+  "chapters": [
+   {
+    "title": "Commissioned",
+    "t": 0
+   },
+   {
+    "title": "The leak",
+    "t": 8.2
+   },
+   {
+    "title": "Job captured on site",
+    "t": 26.2
+   },
+   {
+    "title": "One pipeline",
+    "t": 35.7
+   },
+   {
+    "title": "Priced from one catalog",
+    "t": 43.7
+   },
+   {
+    "title": "Approved in minutes",
+    "t": 57.2
+   },
+   {
+    "title": "On-brand proposal",
+    "t": 65.7
+   },
+   {
+    "title": "Handed to Viewpoint",
+    "t": 75.2
+   },
+   {
+    "title": "PASS",
+    "t": 86.3
+   }
+  ],
+  "checklist": [
+   {
+    "label": "Job captured on site",
+    "t": 33,
+    "goDeeper": "whatYouToldUs.missed"
+   },
+   {
+    "label": "One pipeline",
+    "t": 40,
+    "goDeeper": "rooms.one-pipeline"
+   },
+   {
+    "label": "Priced from one catalog",
+    "t": 51.5,
+    "goDeeper": "tryIt.price-it"
+   },
+   {
+    "label": "Approved in minutes",
+    "t": 63.5,
+    "goDeeper": "whatYouToldUs.quote-time"
+   },
+   {
+    "label": "On-brand proposal",
+    "t": 68.8,
+    "goDeeper": "whatYouToldUs.brand"
+   },
+   {
+    "label": "Handed to Viewpoint",
+    "t": 78.8,
+    "goDeeper": "rooms.won-to-viewpoint"
+   }
+  ],
+  "tVerified": true
+ },
+ {
+  "id": "r3",
+  "floor": "service",
+  "system": "System 03: Service & Field Service",
+  "title": "No Signal",
+  "status": "live",
+  "files": {
+   "main": "r3/reel.mp4",
+   "small": "r3/reel-720.mp4",
+   "vertical": "r3/vertical.mp4",
+   "loop": "r3/loop.mp4",
+   "poster": "r3/poster.webp",
+   "captions": "r3/captions.vtt"
+  },
+  "cues": {
+   "leak": 9.5,
+   "test": 27.1,
+   "pass": 95.9
+  },
+  "chapters": [
+   {
+    "title": "Commissioned",
+    "t": 0
+   },
+   {
+    "title": "The leak",
+    "t": 9.5
+   },
+   {
+    "title": "Urgent call covered",
+    "t": 27.1
+   },
+   {
+    "title": "Customer informed",
+    "t": 38.3
+   },
+   {
+    "title": "Tech briefed",
+    "t": 44.7
+   },
+   {
+    "title": "Works with no signal",
+    "t": 53.5
+   },
+   {
+    "title": "Extra repair quoted on site",
+    "t": 63.8
+   },
+   {
+    "title": "Approved before the truck leaves",
+    "t": 74.9
+   },
+   {
+    "title": "Labor posted to Viewpoint",
+    "t": 81.9
+   },
+   {
+    "title": "PASS",
+    "t": 91.2
+   }
+  ],
+  "checklist": [
+   {
+    "label": "Urgent call covered",
+    "t": 36.6
+   },
+   {
+    "label": "Customer informed",
+    "t": 42.8,
+    "goDeeper": "whatYouToldUs.arrival"
+   },
+   {
+    "label": "Tech briefed",
+    "t": 51.8,
+    "goDeeper": "whatYouToldUs.offline"
+   },
+   {
+    "label": "Works with no signal",
+    "t": 58.9,
+    "goDeeper": "whatYouToldUs.offline"
+   },
+   {
+    "label": "Asset documented",
+    "t": 61.5
+   },
+   {
+    "label": "Extra repair quoted on site",
+    "t": 73.5,
+    "goDeeper": "rooms.deficiency-funnel"
+   },
+   {
+    "label": "Approved before the truck leaves",
+    "t": 79.6,
+    "goDeeper": "whatYouToldUs.deficiency"
+   },
+   {
+    "label": "Labor posted to Viewpoint",
+    "t": 87.8,
+    "goDeeper": "whatYouToldUs.labor"
+   }
+  ],
+  "tVerified": true,
+  "durationSec": 102.4
+ },
+ {
+  "id": "r4",
+  "floor": "integration",
+  "system": "System 04: Integration & Trust",
+  "title": "The Controls Room",
+  "status": "live",
+  "files": {
+   "main": "r4/reel.mp4",
+   "small": "r4/reel-720.mp4",
+   "vertical": "r4/vertical.mp4",
+   "loop": "r4/loop.mp4",
+   "poster": "r4/poster.webp",
+   "captions": "r4/captions.vtt"
+  },
+  "cues": {
+   "leak": 8.2,
+   "test": 24.2,
+   "pass": 97.3
+  },
+  "chapters": [
+   {
+    "title": "Commissioned",
+    "t": 0
+   },
+   {
+    "title": "The leak",
+    "t": 8.2
+   },
+   {
+    "title": "Systems connected",
+    "t": 24.2
+   },
+   {
+    "title": "One platform",
+    "t": 35.3
+   },
+   {
+    "title": "Integrations monitored",
+    "t": 42.2
+   },
+   {
+    "title": "Account 360",
+    "t": 52
+   },
+   {
+    "title": "Acquisition onboarded",
+    "t": 62.1
+   },
+   {
+    "title": "Trust verified",
+    "t": 72.2
+   },
+   {
+    "title": "Works where you work",
+    "t": 83.6
+   },
+   {
+    "title": "PASS",
+    "t": 92.6
+   }
+  ],
+  "checklist": [
+   {
+    "label": "Systems connected",
+    "t": 33.8,
+    "goDeeper": "whatYouToldUs.viewpoint"
+   },
+   {
+    "label": "One platform",
+    "t": 40.5
+   },
+   {
+    "label": "Integrations monitored",
+    "t": 48.6,
+    "goDeeper": "whatYouToldUs.manual"
+   },
+   {
+    "label": "Account 360",
+    "t": 59.8,
+    "goDeeper": "whatYouToldUs.one-record"
+   },
+   {
+    "label": "Acquisition onboarded",
+    "t": 69.3,
+    "goDeeper": "rooms.acquired-onboarded"
+   },
+   {
+    "label": "Trust verified",
+    "t": 80.1,
+    "goDeeper": "rooms.trust"
+   },
+   {
+    "label": "Works where you work",
+    "t": 89.5,
+    "goDeeper": "whatYouToldUs.google"
+   }
+  ],
+  "tVerified": true,
+  "durationSec": 103.5
+ },
+ {
+  "id": "r0",
+  "floor": null,
+  "system": "Systems 01–04",
+  "title": "The Whole Business",
+  "status": "live",
+  "files": {
+   "main": "r0/reel.mp4",
+   "small": "r0/reel-720.mp4",
+   "vertical": "r0/vertical.mp4",
+   "poster": "r0/poster.webp",
+   "captions": "r0/captions.vtt"
+  },
+  "cues": {
+   "leak": 14.2,
+   "test": 26.7,
+   "pass": 104.5
+  },
+  "chapters": [
+   {
+    "title": "Introduction",
+    "t": 0
+   },
+   {
+    "title": "Today: every team runs its own way",
+    "t": 14.2
+   },
+   {
+    "title": "System 01 · Marketing",
+    "t": 26.7
+   },
+   {
+    "title": "System 02 · Sales & Quoting",
+    "t": 43.3
+   },
+   {
+    "title": "System 03 · Field Service",
+    "t": 57.6
+   },
+   {
+    "title": "System 04 · The Controls Room",
+    "t": 78
+   },
+   {
+    "title": "Commissioned: the whole business",
+    "t": 95.4
+   }
+  ],
+  "checklist": [
+   {
+    "label": "Every lead, credited",
+    "t": 42,
+    "goDeeper": "/marketing"
+   },
+   {
+    "label": "Quotes before lunch",
+    "t": 52.3,
+    "goDeeper": "/sales"
+   },
+   {
+    "label": "Works with no signal",
+    "t": 74.6,
+    "goDeeper": "/service"
+   },
+   {
+    "label": "One record, every system",
+    "t": 93.7,
+    "goDeeper": "/integration"
+   }
+  ],
+  "tVerified": true,
+  "durationSec": 109.2
+ }
+]

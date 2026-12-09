@@ -1,0 +1,2007 @@
+{
+ "marketing": {
+  "id": "marketing",
+  "code": "L",
+  "name": "The Lobby",
+  "lob": "Marketing",
+  "route": "/marketing",
+  "status": "live",
+  "reel": "r1",
+  "tagline": "Where every inquiry walks in.",
+  "readings": [
+   {
+    "label": "Leads that start on the website",
+    "value": "~95%",
+    "type": "stated",
+    "source": "Marketing discovery, Oct 2026"
+   },
+   {
+    "label": "Revenue credited to marketing on the monthly leadership report",
+    "value": "$0",
+    "type": "stated",
+    "source": "Marketing discovery, Oct 2026"
+   },
+   {
+    "label": "Time to build a campaign",
+    "value": "Weeks",
+    "type": "stated",
+    "source": "Marketing discovery, Oct 2026"
+   }
+  ],
+  "commissionedReadings": [
+   {
+    "label": "Leads that start on the website",
+    "value": "Captured and scored on arrival",
+    "type": "illustrative"
+   },
+   {
+    "label": "Revenue credited to marketing",
+    "value": "Traced from first click to closed project",
+    "type": "illustrative"
+   },
+   {
+    "label": "Time to build a campaign",
+    "value": "Hours, reviewed by your team",
+    "type": "illustrative"
+   }
+  ],
+  "whatYouToldUs": [
+   {
+    "id": "zero",
+    "headline": "The report says zero.",
+    "detail": "Every month the leadership report shows $0 attributed to marketing, because leads and won projects live in different systems with names that don't match.",
+    "figure": {
+     "value": "$0",
+     "type": "stated",
+     "source": "Marketing discovery, Oct 2026"
+    }
+   },
+   {
+    "id": "front-door",
+    "headline": "Almost every lead starts on the website.",
+    "detail": "Most of it is organic search, and visibility ends once the lead leaves the marketing tool.",
+    "figure": {
+     "value": "~95%",
+     "type": "stated",
+     "source": "Marketing discovery, Oct 2026"
+    }
+   },
+   {
+    "id": "switchboard",
+    "headline": "One person is the switchboard.",
+    "detail": "Every web lead is qualified by email and logged by branch in a spreadsheet by hand, with no backup coverage.",
+    "figure": {
+     "value": "5–10 hrs/week",
+     "type": "stated",
+     "source": "Reverse demo, Oct 2026"
+    }
+   },
+   {
+    "id": "weeks",
+    "headline": "Campaigns take weeks.",
+    "detail": "Content is drafted in one place and rebuilt by hand in another.",
+    "figure": {
+     "value": "Weeks",
+     "type": "stated",
+     "source": "Marketing discovery, Oct 2026"
+    }
+   },
+   {
+    "id": "spam",
+    "headline": "Sister-brand email lands in spam.",
+    "detail": "Sends for other brands land in spam with no analytics, so teams fall back to Gmail. Partitions were tried and didn't work.",
+    "figure": null
+   },
+   {
+    "id": "silos",
+    "headline": "No silos by 2030.",
+    "detail": "Marketing wants every system connected, and is willing to do what's best for the business as long as it's connected.",
+    "figure": null,
+    "paraphrase": true
+   }
+  ],
+  "goals": [
+   "Connected systems",
+   "Attribution that marketing can show leadership",
+   "Four quarterly campaigns per top vertical in 2027"
+  ],
+  "valueDrivers": [
+   {
+    "id": "connected",
+    "goal": "Connected systems",
+    "goalType": "stated",
+    "goalSource": "Marketing discovery, Oct 2026",
+    "readingLabel": "Leads that start on the website",
+    "product": "Sales Cloud lead routing",
+    "t": 39.8
+   },
+   {
+    "id": "attribution",
+    "goal": "Attribution that marketing can show leadership",
+    "goalType": "stated",
+    "goalSource": "Marketing discovery, Oct 2026",
+    "readingLabel": "Revenue credited to marketing",
+    "product": "B2B attribution dashboards",
+    "t": 79
+   },
+   {
+    "id": "campaigns",
+    "goal": "Four quarterly campaigns per top vertical in 2027",
+    "goalType": "stated",
+    "goalSource": "Marketing discovery, Oct 2026",
+    "readingLabel": "Time to build a campaign",
+    "product": "Campaign Agent",
+    "t": 60.5
+   }
+  ],
+  "systemsSlice": {
+   "floors": [
+    "marketing"
+   ],
+   "includeCrossingEdges": true
+  },
+  "whatStays": [
+   "Your websites and forms",
+   "Content drafting in Google Workspace"
+  ],
+  "viewpointStays": null,
+  "tryIt": {
+   "id": "accept-lead",
+   "title": "Credit where it's due",
+   "steps": [
+    "A website inquiry from Westmere Regional Medical Center arrives, scored on fit and engagement.",
+    "Omni-Channel offers it to the Tampa branch rep, who accepts.",
+    "Campaign Agent drafts a healthcare campaign from one sentence, and it goes live.",
+    "The nurture email brings the lead back, and it converts.",
+    "The project closes, and campaign influence credits the email.",
+    "The attribution dashboard and the leadership report show the revenue."
+   ],
+   "guide": [
+    {
+     "id": "score",
+     "title": "A lead comes in, already scored.",
+     "body": [
+      "Jordan Pell at Westmere Regional Medical Center asked about a chiller assessment on the website. Before anyone reads it, the lead is scored on fit and engagement."
+     ],
+     "do": "Click the Fit score."
+    },
+    {
+     "id": "accept",
+     "title": "The right rep gets it.",
+     "body": [
+      "Westmere is in Tampa's territory, so Avery Castellano, the Tampa account executive, is asked to take it. Nobody forwards an email."
+     ],
+     "do": "Click Accept."
+    },
+    {
+     "id": "campaigns",
+     "title": "Routed to Tampa branch.",
+     "body": [
+      "Nobody had to be the switchboard. Avery owns the lead from the first minute. Next, the campaign that keeps healthcare facilities warm."
+     ],
+     "do": "Click Agentic Campaigns."
+    },
+    {
+     "id": "generate",
+     "title": "Describe the campaign.",
+     "body": [
+      "Need a campaign for every top vertical? Describe it in a sentence. Campaign Agent drafts the audience, the channels and the content plan."
+     ],
+     "do": "Click Generate Draft."
+    },
+    {
+     "id": "activate",
+     "title": "Review it, then launch.",
+     "body": [
+      "What took weeks now starts as a conversation. Your team checks the draft, and it passes compliance before anything sends."
+     ],
+     "do": "Click Activate."
+    },
+    {
+     "id": "convert",
+     "title": "The email brings Jordan back.",
+     "body": [
+      "Weeks later, Jordan clicks “Is your central plant ready for summer?” and books the assessment. The click lands on the lead, and the engagement score climbs."
+     ],
+     "do": "Click Convert."
+    },
+    {
+     "id": "won",
+     "title": "The project closes.",
+     "body": [
+      "The assessment becomes a central plant chiller replacement, and Avery takes it to contract. The campaign is already on the opportunity as its source."
+     ],
+     "do": "Click Closed Won."
+    },
+    {
+     "id": "report",
+     "title": "Who gets the credit?",
+     "body": [
+      "Campaign influence counts email clicks, so the nurture email that brought Jordan back is credited with the project."
+     ],
+     "do": "Click Marketing Analytics."
+    },
+    {
+     "id": "done",
+     "title": "The report stops saying zero.",
+     "body": [
+      "The project found by accident now shows up on its own, credited to the email that brought them back. Marketing gets the credit it earned."
+     ]
+    }
+   ],
+   "records": {
+    "customer": "Westmere Regional Medical Center",
+    "contact": "Jordan Pell, Director of Facilities",
+    "rep": "Avery Castellano, Account Executive, Tampa"
+   },
+   "credit": {
+    "app": "Marketing",
+    "tabs": [
+     "Home",
+     "Campaigns",
+     "Agentic Campaigns",
+     "Leads",
+     "Opportunities",
+     "Campaign Deliverability",
+     "Marketing Analytics"
+    ],
+    "businessUnitLabel": "Business unit",
+    "businessUnit": "Limbach",
+    "utility": [
+     "Omni-Channel (Available)",
+     "History",
+     "Agentforce"
+    ],
+    "lead": {
+     "tab": "Leads",
+     "object": "Lead",
+     "name": "Jordan Pell",
+     "actions": [
+      "Convert",
+      "Change Owner",
+      "Edit"
+     ],
+     "fields": [
+      {
+       "label": "Title",
+       "value": "Director of Facilities"
+      },
+      {
+       "label": "Company",
+       "value": "Westmere Regional Medical Center"
+      },
+      {
+       "label": "Lead Source",
+       "value": "Web · Facility Assessment Request"
+      }
+     ],
+     "owner": {
+      "label": "Lead Owner",
+      "before": "Web Leads Queue",
+      "after": "Avery Castellano"
+     },
+     "branch": {
+      "label": "Branch",
+      "before": "—",
+      "after": "Tampa"
+     },
+     "path": [
+      "New",
+      "Working",
+      "Nurturing",
+      "Qualified",
+      "Converted"
+     ],
+     "markComplete": "Mark Status as Complete",
+     "activityTitle": "Activity",
+     "activity": [
+      {
+       "title": "Submitted form · Facility Assessment Request",
+       "detail": "limbach.com/contact · Interest: Chiller assessment",
+       "tag": "Web"
+      },
+      {
+       "title": "Auto-reply sent · “Thanks, we're on it”",
+       "detail": "Limbach · Transactional"
+      }
+     ],
+     "inquiry": "“Our two central plant chillers are 22 years old. Can we schedule an assessment?”",
+     "emailClick": {
+      "title": "Clicked email · “Is your central plant ready for summer?”",
+      "detail": "Q1 Chiller Replacement — Healthcare · Email 2",
+      "tag": "Campaign engagement"
+     },
+     "scoresTitle": "Lead Scores",
+     "scoresTag": "Data 360",
+     "fit": {
+      "label": "Fit score",
+      "value": "86",
+      "note": "Healthcare facilities model"
+     },
+     "engagement": {
+      "label": "Engagement score",
+      "before": "64",
+      "after": "78",
+      "note": "Web + email behavior"
+     },
+     "scoreNotes": [
+      "Fit: role, industry, facility size, region.",
+      "Engagement: form submits, page views, email clicks."
+     ],
+     "chips": [
+      "Priority: A",
+      "Healthcare",
+      "Southeast"
+     ]
+    },
+    "omni": {
+     "title": "Omni-Channel",
+     "status": "Available",
+     "tabs": [
+      "New (1)",
+      "My Work (3)"
+     ],
+     "chips": [
+      "Tampa branch",
+      "Healthcare",
+      "Fit 86",
+      "Lead · Web"
+     ],
+     "accept": "Accept",
+     "decline": "Decline",
+     "routedToast": "Routed to Tampa branch. Nobody had to be the switchboard."
+    },
+    "builder": {
+     "tab": "Agentic Campaigns",
+     "title": "Build Agentic Campaign",
+     "subtitle": "Describe what you want. Campaign Agent assembles a draft for you to review.",
+     "promptLabel": "Describe your campaign",
+     "prompt": "Q1 chiller-replacement campaign for healthcare facilities directors across the Southeast.",
+     "fields": [
+      {
+       "label": "Plan",
+       "value": "Healthcare Vertical Program"
+      },
+      {
+       "label": "Brief",
+       "value": "Q1 Chiller Replacement Brief"
+      },
+      {
+       "label": "Business unit",
+       "value": "Limbach"
+      }
+     ],
+     "reply": "Got it. I'll draft the audience, channels and content plan from your brief. One question: should SMS go only to contacts who opted in? Yes, opted-in only.",
+     "generate": "Generate Draft"
+    },
+    "campaign": {
+     "meta": "Agentic Campaign · Limbach",
+     "name": "Q1 Chiller Replacement — Healthcare",
+     "draft": "Draft",
+     "active": "Active",
+     "compliance": "Compliance check passed",
+     "activate": "Activate",
+     "summaryTitle": "Campaign summary",
+     "summary": "Reach facilities and engineering leaders at Southeast healthcare systems with aging central plants. Lead with reliability and downtime risk, follow with a free plant assessment, and optimize for assessment requests.",
+     "tiles": [
+      {
+       "label": "Duration",
+       "value": "11 weeks"
+      },
+      {
+       "label": "Channels",
+       "value": "Email · SMS",
+       "note": "Active for this business unit"
+      },
+      {
+       "label": "Goal",
+       "value": "Form submissions",
+       "note": "Target: 40 assessment requests"
+      },
+      {
+       "label": "Message Budget",
+       "value": "12,000 messages",
+       "note": "Hard cap"
+      },
+      {
+       "label": "Audience",
+       "value": "Healthcare facilities leaders, Southeast",
+       "note": "Built in Data 360 · est. 2,340 eligible"
+      },
+      {
+       "label": "Content",
+       "value": "Email: 3 variants · SMS: 2 variants",
+       "note": "From approved brand content"
+      }
+     ],
+     "activeToast": "“Q1 Chiller Replacement — Healthcare” is now active."
+    },
+    "convertToast": "Lead converted · Westmere Regional Medical Center",
+    "opportunity": {
+     "tab": "Opportunities",
+     "object": "Opportunity",
+     "name": "Westmere — Central Plant Chiller Replacement",
+     "actions": [
+      "Edit",
+      "New Quote"
+     ],
+     "fields": [
+      {
+       "label": "Account Name",
+       "value": "Westmere Regional Medical Center"
+      },
+      {
+       "label": "Amount (illustrative)",
+       "value": "$1,250,000"
+      },
+      {
+       "label": "Opportunity Owner",
+       "value": "Avery Castellano"
+      },
+      {
+       "label": "Primary Campaign Source",
+       "value": "Q1 Chiller Replacement — Healthcare"
+      }
+     ],
+     "path": [
+      "Qualification",
+      "Needs Analysis",
+      "Proposal",
+      "Negotiation",
+      "Closed Won"
+     ],
+     "markComplete": "Mark Stage as Complete",
+     "activityTitle": "Activity",
+     "activity": [
+      {
+       "title": "Contract signed · Central plant chiller replacement",
+       "detail": "Avery Castellano"
+      },
+      {
+       "title": "Plant assessment completed on site",
+       "detail": "Tampa branch"
+      },
+      {
+       "title": "Clicked email · “Is your central plant ready for summer?”",
+       "detail": "Q1 Chiller Replacement — Healthcare"
+      }
+     ],
+     "contactsTitle": "Contact Roles (1)",
+     "contact": "Jordan Pell · Director of Facilities",
+     "primary": "Primary",
+     "influenceTitle": "Campaign Influence",
+     "influenceNote": "Engagement window: 30 days before creation through Closed Won.",
+     "influence": {
+      "campaign": "Q1 Chiller Replacement — Healthcare",
+      "touch": "Email click",
+      "share": "100%"
+     },
+     "wonToast": "Closed Won · Westmere — Central Plant Chiller Replacement"
+    },
+    "analytics": {
+     "tab": "Marketing Analytics",
+     "meta": "Marketing Analytics · Dashboard",
+     "title": "B2B Attribution",
+     "period": "Time Period: This Fiscal Year · illustrative data",
+     "kpis": [
+      {
+       "label": "Closed Won",
+       "value": "1"
+      },
+      {
+       "label": "Avg. Time to Closed Won (Days)",
+       "value": "118"
+      },
+      {
+       "label": "Campaigns credited",
+       "value": "1"
+      },
+      {
+       "label": "Top engagement",
+       "value": "Email click"
+      }
+     ],
+     "metricTitle": "Metric by Attribution Model",
+     "models": [
+      "First Touch",
+      "Linear",
+      "U-Shape"
+     ],
+     "revenueLabel": "Attributed revenue",
+     "revenue": "$1,250,000",
+     "note": "Opportunity Influence uses email and SMS click engagement to attribute Closed Won revenue. Amounts illustrative."
+    },
+    "report": {
+     "title": "Monthly leadership report",
+     "tag": "Marketing",
+     "label": "Attributed revenue",
+     "before": "$0",
+     "value": "$1,250,000",
+     "credit": "Credited: Q1 Chiller Replacement — Healthcare · email click · illustrative"
+    }
+   }
+  },
+  "whyOnePlatform": [
+   "Your marketing platform shouldn't need a spreadsheet to talk to sales.",
+   "Separate brands. One platform. No workarounds."
+  ],
+  "rooms": [
+   {
+    "id": "lead-path",
+    "title": "The lead path today",
+    "summary": "Six steps from website form to branch opportunity, and where visibility ends.",
+    "steps": [
+     "Website form",
+     "Auto-reply",
+     "Marketing tool emails one person",
+     "Qualified by email (about 1 in 5)",
+     "Logged in a branch spreadsheet",
+     "Branch re-qualifies and re-keys into the CRM"
+    ],
+    "type": "stated"
+   },
+   {
+    "id": "every-brand",
+    "title": "Every brand, verified",
+    "summary": "Each brand sends from its own verified domain, with a sender score anyone can read. Verified domain, not a guaranteed inbox."
+   }
+  ],
+  "products": [
+   "Marketing Cloud",
+   "Data 360",
+   "Sales Cloud lead routing",
+   "Campaign Agent",
+   "B2B attribution dashboards"
+  ],
+  "architecture": {
+   "view": "floor"
+  },
+  "handoff": {
+   "to": "sales",
+   "line": "Next, the lead walks onto the sales floor.",
+   "cta": "Follow it to the Sales Floor"
+  },
+  "ask": {
+   "text": "Your 2027 plan calls for 4 campaigns per top vertical. Let's build the first one together.",
+   "cta": "Plan the first campaign",
+   "subject": "Limbach: let's build the first vertical campaign"
+  }
+ },
+ "sales": {
+  "id": "sales",
+  "code": "2",
+  "name": "The Sales Floor",
+  "lob": "Sales & quoting",
+  "route": "/sales",
+  "status": "live",
+  "reel": "r2",
+  "tagline": "Quote by lunch.",
+  "openingLines": [
+   "Looks like Lightning, but it isn't.",
+   "This is Lightning."
+  ],
+  "readings": [
+   {
+    "label": "Typical quote turnaround",
+    "value": "3–5 days",
+    "type": "stated",
+    "source": "Quoting discovery, Oct 2026"
+   },
+   {
+    "label": "Quick-turn field sales that never reach the CRM",
+    "value": "More than half",
+    "type": "stated",
+    "source": "Reverse demo, Oct 2026"
+   },
+   {
+    "label": "Projects that never enter the system",
+    "value": "1 in 10 to 1 in 20",
+    "type": "stated",
+    "source": "Reverse demo, Oct 2026"
+   }
+  ],
+  "commissionedReadings": [
+   {
+    "label": "Quote turnaround",
+    "value": "Priced from one catalog, approved in minutes",
+    "type": "illustrative"
+   },
+   {
+    "label": "Field sales",
+    "value": "Captured on site in about 20 seconds",
+    "type": "illustrative"
+   },
+   {
+    "label": "Projects",
+    "value": "Every one in one pipeline",
+    "type": "illustrative"
+   }
+  ],
+  "whatYouToldUs": [
+   {
+    "id": "lightning",
+    "headline": "It looks modern, but it can't flex.",
+    "detail": "Today's CRM has a hard cap on custom fields and no record types, automation, inline editing or mobile.",
+    "figure": null,
+    "paraphrase": true
+   },
+   {
+    "id": "sheets",
+    "headline": "Pipeline meetings run on spreadsheets.",
+    "detail": "Teams export to Google Sheets to review the pipeline, and a small service job looks the same as a major project.",
+    "figure": null
+   },
+   {
+    "id": "missed",
+    "headline": "Some projects never make it in.",
+    "detail": "Project leads are entered by hand and untracked, and more than half of quick-turn field sales never reach the CRM.",
+    "figure": {
+     "value": "10–15 hrs/week",
+     "type": "stated",
+     "source": "Reverse demo, Oct 2026",
+     "label": "of untracked project-lead entry"
+    }
+   },
+   {
+    "id": "quote-time",
+    "headline": "Quotes take days.",
+    "detail": "Pricing factors live in personal spreadsheets and different tools, depending on the seller.",
+    "figure": {
+     "value": "3–5 days",
+     "type": "stated",
+     "source": "Quoting discovery, Oct 2026"
+    }
+   },
+   {
+    "id": "brand",
+    "headline": "Proposals go out off brand.",
+    "detail": "Every template change needs an IT ticket.",
+    "figure": null
+   },
+   {
+    "id": "handoff",
+    "headline": "Won jobs disappear.",
+    "detail": "There's no handoff from closed won to Viewpoint, so the job has to be set up again.",
+    "figure": null
+   }
+  ],
+  "goals": [
+   "One tool for sellers",
+   "A catalog per team",
+   "Branded proposals",
+   "Estimate to CRM to job, without re-keying",
+   "Faster quotes and field mobility",
+   "Keep it simple"
+  ],
+  "valueDrivers": [
+   {
+    "id": "turnaround",
+    "goal": "Faster quotes and field mobility",
+    "goalType": "stated",
+    "goalSource": "Quoting discovery, Oct 2026",
+    "readingLabel": "Quote turnaround",
+    "product": "Revenue Cloud",
+    "t": 51.5
+   },
+   {
+    "id": "field",
+    "goal": "Estimate to CRM to job, without re-keying",
+    "goalType": "stated",
+    "goalSource": "Quoting discovery, Oct 2026",
+    "readingLabel": "Field sales",
+    "product": "Salesforce mobile",
+    "t": 33
+   },
+   {
+    "id": "pipeline",
+    "goal": "One tool for sellers",
+    "goalType": "stated",
+    "goalSource": "Quoting discovery, Oct 2026",
+    "readingLabel": "Projects",
+    "product": "Pipeline Inspection",
+    "t": 40
+   }
+  ],
+  "systemsSlice": {
+   "floors": [
+    "sales"
+   ],
+   "includeCrossingEdges": true
+  },
+  "whatStays": [
+   "Viewpoint Vista as the system of record: won jobs become Viewpoint projects",
+   "Large-job estimating tools, with estimates brought into the quote"
+  ],
+  "viewpointStays": "Won jobs become Viewpoint projects automatically. Viewpoint stays.",
+  "tryIt": {
+   "id": "price-it",
+   "title": "Price it",
+   "steps": [
+    "Browse the catalog and add \"Rooftop unit replacement\".",
+    "Set the tonnage. Prices fill in.",
+    "Hover the price breakdown: the regional labor adjustment is already applied.",
+    "Submit for approval. Approved in minutes."
+   ],
+   "guide": [
+    {
+     "id": "configure",
+     "title": "Start from one catalog.",
+     "body": [
+      "Avery Castellano is quoting a rooftop unit replacement for Westmere. Every product and price comes from one Limbach catalog."
+     ],
+     "do": "Click Configure on Rooftop unit replacement."
+    },
+    {
+     "id": "tonnage",
+     "title": "Set the options.",
+     "body": [
+      "The configurator shows the choices for this unit. The size drives the price."
+     ],
+     "do": "Open the Tonnage list."
+    },
+    {
+     "id": "choice",
+     "title": "Pick the size.",
+     "body": [
+      "Crane lift, rigging, removal and disposal come with the unit, so nothing gets left off the quote."
+     ],
+     "do": "Choose the highlighted size."
+    },
+    {
+     "id": "save",
+     "title": "Save, and the prices fill in.",
+     "body": [
+      "The unit and everything that goes with it land on the quote as line items, each priced from the catalog."
+     ],
+     "do": "Click Save."
+    },
+    {
+     "id": "net",
+     "title": "Regional labor, already applied.",
+     "body": [
+      "Labor costs more in some places. That adjustment is a pricing rule, so it's on the quote before anyone has to remember it."
+     ],
+     "do": "Point at the Net Unit Price for Installation labor."
+    },
+    {
+     "id": "discount",
+     "title": "Offer a discount.",
+     "body": [
+      "Avery gives Westmere a discount. When it's over the limit, the quote says on its own that a manager has to approve it."
+     ],
+     "do": "Click the Discount field."
+    },
+    {
+     "id": "submit",
+     "title": "Send it for approval.",
+     "body": [
+      "One click sends it to the sales manager. No email chain, no chasing anyone down."
+     ],
+     "do": "Click Submit for Approval."
+    },
+    {
+     "id": "done",
+     "title": "Approved in minutes.",
+     "body": [
+      "The approval sits on the quote where everyone can see it.",
+      {
+       "ref": "floors.sales.viewpointStays"
+      }
+     ]
+    }
+   ],
+   "quote": {
+    "app": "Revenue Cloud",
+    "tabs": [
+     "Home",
+     "Accounts",
+     "Opportunities",
+     "Quotes",
+     "Products",
+     "Approvals",
+     "Orders"
+    ],
+    "activeTab": "Quotes",
+    "catalogMeta": "Browse Catalogs · Quote Q-00482",
+    "catalog": "Limbach Service Catalog",
+    "categories": [
+     "All products",
+     "Rooftop & packaged units",
+     "Chillers",
+     "Boilers & heating",
+     "Controls",
+     "Preventive maintenance"
+    ],
+    "activeCategory": "Rooftop & packaged units",
+    "products": [
+     {
+      "name": "Rooftop unit replacement",
+      "from": "From $58,000 · configurable"
+     },
+     {
+      "name": "Rooftop unit repair",
+      "from": "From $2,400"
+     },
+     {
+      "name": "Economizer retrofit",
+      "from": "From $6,900"
+     },
+     {
+      "name": "Curb adapter kit",
+      "from": "From $1,850"
+     },
+     {
+      "name": "RTU controls upgrade",
+      "from": "From $3,200"
+     },
+     {
+      "name": "Coil cleaning",
+      "from": "From $650"
+     }
+    ],
+    "configure": "Configure",
+    "add": "Add",
+    "configuratorTitle": "Product Configurator · Rooftop unit replacement",
+    "options": [
+     {
+      "label": "Tonnage",
+      "value": "25 ton",
+      "choices": [
+       "15 ton",
+       "20 ton",
+       "25 ton",
+       "30 ton"
+      ]
+     },
+     {
+      "label": "Voltage",
+      "value": "460V / 3-phase"
+     },
+     {
+      "label": "Crane lift & rigging",
+      "value": "Included"
+     },
+     {
+      "label": "Removal & disposal",
+      "value": "Included"
+     }
+    ],
+    "cancel": "Cancel",
+    "save": "Save",
+    "addedToast": "4 products added to Q-00482",
+    "object": "Quote",
+    "recordName": "Westmere – Rooftop unit replacement",
+    "headerFields": [
+     {
+      "label": "Quote Number",
+      "value": "Q-00482"
+     },
+     {
+      "label": "Account Name",
+      "value": "Westmere Regional Medical Center"
+     },
+     {
+      "label": "Prepared by",
+      "value": "Avery Castellano · Tampa"
+     }
+    ],
+    "statusLabel": "Status",
+    "statuses": {
+     "draft": "Draft",
+     "pending": "Pending Approval",
+     "approved": "Approved"
+    },
+    "browse": "Browse Catalogs",
+    "submit": "Submit for Approval",
+    "linesTitle": "Quote Line Items (4)",
+    "emptyLines": "No line items yet. Use Browse Catalogs to add products.",
+    "columns": [
+     "Product",
+     "Quantity",
+     "List Price",
+     "Net Unit Price",
+     "Total Price"
+    ],
+    "lines": [
+     {
+      "product": "Rooftop unit, 25 ton",
+      "qty": "1",
+      "list": "$64,500.00",
+      "net": "$64,500.00",
+      "total": "$64,500.00"
+     },
+     {
+      "product": "Crane lift & rigging",
+      "qty": "1",
+      "list": "$7,200.00",
+      "net": "$7,200.00",
+      "total": "$7,200.00"
+     },
+     {
+      "product": "Installation labor",
+      "qty": "1",
+      "list": "$20,250.00",
+      "net": "$21,950.00",
+      "total": "$21,950.00",
+      "waterfall": {
+       "title": "Price Waterfall · Installation labor",
+       "rows": [
+        {
+         "label": "List Price",
+         "value": "$20,250.00"
+        },
+        {
+         "label": "Regional labor adjustment (Tampa)",
+         "value": "+$1,700.00",
+         "highlight": true
+        }
+       ],
+       "net": {
+        "label": "Net Unit Price",
+        "value": "$21,950.00"
+       }
+      }
+     },
+     {
+      "product": "Removal & disposal",
+      "qty": "1",
+      "list": "$1,350.00",
+      "net": "$1,350.00",
+      "total": "$1,350.00"
+     }
+    ],
+    "totalsTitle": "Totals",
+    "subtotal": {
+     "label": "Subtotal",
+     "value": "$95,000.00"
+    },
+    "discount": {
+     "label": "Discount (%)",
+     "value": "12"
+    },
+    "discountAmount": {
+     "label": "Discount amount",
+     "value": "−$11,400.00"
+    },
+    "total": {
+     "label": "Total Price",
+     "before": "$95,000.00",
+     "after": "$83,600.00"
+    },
+    "approvalRule": "Discounts over 10% need manager approval.",
+    "approvedToast": "Quote approved by the sales manager."
+   }
+  },
+  "whyOnePlatform": [
+   "This is Lightning.",
+   "One pipeline, whether it's a service job or a major project."
+  ],
+  "rooms": [
+   {
+    "id": "one-pipeline",
+    "title": "One pipeline, every branch",
+    "summary": "Service jobs and projects side by side in the card view your sellers already like, with the pipeline meeting run from the same screen.",
+    "steps": [
+     "On the roof, a seller logs the job from a phone in about 20 seconds.",
+     "It joins one pipeline: every branch, every service job, every project.",
+     "Service Job and Project tabs, in the card view your sellers already like.",
+     "Drag a card to the next stage, and the column totals update.",
+     "The pipeline meeting runs from the same screen. No spreadsheet."
+    ],
+    "type": "illustrative"
+   },
+   {
+    "id": "won-to-viewpoint",
+    "title": "From won to Viewpoint",
+    "summary": "Closed won → Project created in Viewpoint ✓, with shared services notified in Slack.",
+    "steps": [
+     "The customer says yes. The opportunity moves to Closed Won.",
+     "Project created in Viewpoint ✓",
+     "Shared services is notified in Slack, with the Viewpoint job number.",
+     "Viewpoint stays, and nothing disappears."
+    ],
+    "type": "illustrative"
+   }
+  ],
+  "products": [
+   "Sales Cloud",
+   "Agentforce lead qualification",
+   "Pipeline Inspection",
+   "Salesforce mobile",
+   "Revenue Cloud",
+   "Approvals in Slack",
+   "Proposal templates per brand"
+  ],
+  "architecture": {
+   "view": "floor"
+  },
+  "handoff": {
+   "to": "service",
+   "line": "Next, the job heads down to the mechanical room.",
+   "cta": "Follow it to the Mechanical Room"
+  },
+  "ask": {
+   "text": "Send us one recent quote. We'll rebuild it in Salesforce, live.",
+   "cta": "Book the quote session",
+   "subject": "Limbach: quote by lunch session"
+  }
+ },
+ "service": {
+  "id": "service",
+  "code": "B",
+  "name": "The Mechanical Room",
+  "lob": "Service & field service",
+  "route": "/service",
+  "status": "live",
+  "reel": "r3",
+  "tagline": "No signal down here. The work still has to count.",
+  "readings": [
+   {
+    "label": "Work orders a week",
+    "value": "~2,500",
+    "type": "stated",
+    "source": "Service discovery questionnaire, Nov 2026"
+   },
+   {
+    "label": "Field users on today's mobile app",
+    "value": "~250",
+    "type": "stated",
+    "source": "Service discovery questionnaire, Nov 2026"
+   },
+   {
+    "label": "Deficiencies that close today",
+    "value": "~35%",
+    "type": "stated",
+    "source": "Service discovery questionnaire, Nov 2026"
+   }
+  ],
+  "commissionedReadings": [
+   {
+    "label": "Work orders",
+    "value": "Every hour posted to Viewpoint",
+    "type": "illustrative"
+   },
+   {
+    "label": "Field app",
+    "value": "Works with no signal, syncs when it's back",
+    "type": "illustrative"
+   },
+   {
+    "label": "Deficiencies",
+    "value": "Quoted on site, approved before the truck leaves",
+    "type": "illustrative"
+   }
+  ],
+  "whatYouToldUs": [
+   {
+    "id": "labor",
+    "headline": "Hours worked don't always become hours billed.",
+    "detail": "Field timestamps don't reliably become labor entries in Viewpoint. It's the largest gap in your own impact model.",
+    "figure": {
+     "value": null,
+     "type": "modeled",
+     "pending": true,
+     "leakId": "labor-capture"
+    }
+   },
+   {
+    "id": "deficiency",
+    "headline": "Deficiencies get spotted, then stall.",
+    "detail": "About a third close today.",
+    "figure": {
+     "value": "~35%",
+     "type": "stated",
+     "source": "Service discovery questionnaire, Nov 2026"
+    }
+   },
+   {
+    "id": "offline",
+    "headline": "No signal, no record.",
+    "detail": "Offline capture is unreliable in basements and mechanical rooms, and asset history is hard to find on site.",
+    "figure": null
+   },
+   {
+    "id": "review",
+    "headline": "Reports go out unreviewed.",
+    "detail": "There's no review step before a customer service report is sent.",
+    "figure": null
+   },
+   {
+    "id": "sheets",
+    "headline": "Spreadsheets run the back office.",
+    "detail": "Deficiencies, renewals and unbilled work live in Google Sheets, and billing re-keys data into a markup calculator.",
+    "figure": null
+   },
+   {
+    "id": "arrival",
+    "headline": "Customers want to know who's coming.",
+    "detail": "Arrival windows and a photo of the technician on the way, like a ride-share app.",
+    "figure": null,
+    "paraphrase": true
+   }
+  ],
+  "goals": [
+   "Turn work into revenue with limited leakage and accuracy",
+   "Deficiency to quote in one day",
+   "Consolidate around Viewpoint as the system of record",
+   "Assets tracked by customer, site and project"
+  ],
+  "valueDrivers": [
+   {
+    "id": "viewpoint",
+    "goal": "Consolidate around Viewpoint as the system of record",
+    "goalType": "stated",
+    "goalSource": "Service discovery questionnaire, Nov 2026",
+    "readingLabel": "Work orders",
+    "product": "Viewpoint and photo-app integration",
+    "t": 87.8
+   },
+   {
+    "id": "offline",
+    "goal": "Deficiency to quote in one day",
+    "goalType": "stated",
+    "goalSource": "Service discovery questionnaire, Nov 2026",
+    "readingLabel": "Field app",
+    "product": "Field Service mobile (offline)",
+    "t": 58.9
+   },
+   {
+    "id": "capture",
+    "goal": "Turn work into revenue with limited leakage and accuracy",
+    "goalType": "stated",
+    "goalSource": "Service discovery questionnaire, Nov 2026",
+    "readingLabel": "Deficiencies",
+    "product": "Agentforce Field Service",
+    "t": 73.5
+   }
+  ],
+  "systemsSlice": {
+   "floors": [
+    "service"
+   ],
+   "includeCrossingEdges": true
+  },
+  "whatStays": [
+   "Viewpoint Vista for contracts, PM, job cost and billing",
+   "Photo and video capture you already use, integrated rather than replaced"
+  ],
+  "viewpointStays": "Viewpoint stays the system of record. Labor, jobs and billing flow back to it.",
+  "tryIt": {
+   "id": "no-signal",
+   "title": "No signal",
+   "steps": [
+    "Offline in the mechanical room",
+    "Reconnect: 3 changes synced",
+    "Talk, don't type: the fields fill in",
+    "Labor posted to Viewpoint"
+   ],
+   "guide": [
+    {
+     "id": "history",
+     "title": "No signal in the mechanical room.",
+     "body": [
+      "Wes Darrow is in the basement at Westmere with no bars. The app still works: the work order, the checklist and the chiller's history are on the phone."
+     ],
+     "do": "Tap Service history."
+    },
+    {
+     "id": "reconnect",
+     "title": "Nothing is lost offline.",
+     "body": [
+      "Everything Wes did is saved on the phone. When he walks back into signal, it syncs."
+     ],
+     "do": "Tap Reconnect."
+    },
+    {
+     "id": "mic",
+     "title": "Talk, don't type.",
+     "body": [
+      "Wes hears bearing noise on compressor two. He says it out loud instead of typing with gloves on."
+     ],
+     "do": "Tap Voice to Record Edit."
+    },
+    {
+     "id": "save",
+     "title": "Check the fields, then save.",
+     "body": [
+      "The fields fill in from what he said. Wes reads them over and saves, and a quote for the repair comes next."
+     ],
+     "do": "Tap Save."
+    },
+    {
+     "id": "approve",
+     "title": "Approval without phone tag.",
+     "body": [
+      "The quote is over the limit, so it needs a supervisor. Priya Shah approves it in Slack, wherever she is."
+     ],
+     "do": "Tap Submit for Approval."
+    },
+    {
+     "id": "summary",
+     "title": "Wrap up the visit.",
+     "body": [
+      "Before he leaves, the app drafts the post-work summary from what happened on the job."
+     ],
+     "do": "Tap Write a post-work summary."
+    },
+    {
+     "id": "confirm",
+     "title": "Read it, keep it.",
+     "body": [
+      "Wes checks the summary. It stays on the work order for the customer and the next technician."
+     ],
+     "do": "Tap Looks good."
+    },
+    {
+     "id": "submit",
+     "title": "Hours go to Viewpoint.",
+     "body": [
+      "His time on this job is already on the timesheet. Submitting posts the labor to Viewpoint, with no paper in between."
+     ],
+     "do": "Tap Submit."
+    },
+    {
+     "id": "done",
+     "title": "Labor posted to Viewpoint.",
+     "body": [
+      {
+       "ref": "floors.service.viewpointStays"
+      }
+     ]
+    }
+   ],
+   "phone": {
+    "assetName": "Chiller 2",
+    "assetSubtitle": "Westmere central plant · Centrifugal chiller",
+    "offlineLabel": "No Service",
+    "offlineNote": "Offline · working on this device",
+    "onlineLabel": "Online",
+    "historyTitle": "Service history",
+    "history": [
+     {
+      "date": "Mar 2026",
+      "title": "Condenser fan motor replaced",
+      "detail": "W. Darrow · WO 00003981"
+     },
+     {
+      "date": "Mar 2026",
+      "title": "Bearing noise, compressor 2",
+      "detail": "Noted to watch"
+     },
+     {
+      "date": "Sep 2025",
+      "title": "Annual maintenance",
+      "detail": "Oil sample, tubes cleaned"
+     },
+     {
+      "date": "Apr 2025",
+      "title": "Refrigerant leak check",
+      "detail": "No leaks found"
+     }
+    ],
+    "workOrderLabel": "Work order 00004417",
+    "workOrderTitle": "Chiller inspection",
+    "checklistTitle": "Checklist · Chiller 2",
+    "checklist": [
+     {
+      "label": "Alarm cleared and reset",
+      "value": "Done",
+      "done": true
+     },
+     {
+      "label": "Oil pressure",
+      "value": "62 psi",
+      "done": true
+     },
+     {
+      "label": "Condenser approach",
+      "value": "3.1°F",
+      "done": true
+     },
+     {
+      "label": "Compressor 2 vibration",
+      "value": "High",
+      "done": false
+     }
+    ],
+    "savedNote": "3 changes saved on this device.",
+    "reconnectLabel": "Reconnect",
+    "syncedNote": "Back online. 3 changes synced.",
+    "editTitle": "Edit Work Order",
+    "subjectLabel": "Subject",
+    "subjectValue": "Chiller 2 alarm",
+    "listeningLabel": "Listening…",
+    "voiceLabel": "Voice to Record Edit",
+    "transcript": "Compressor two has bearing noise. Replace both bearings, about six hours.",
+    "voiceDisclaimer": "AI-powered · review the fields before you save.",
+    "filled": [
+     {
+      "label": "Finding",
+      "value": "Compressor 2 bearing noise"
+     },
+     {
+      "label": "Recommended repair",
+      "value": "Replace compressor 2 bearings"
+     },
+     {
+      "label": "Estimated hours",
+      "value": "6"
+     }
+    ],
+    "saveLabel": "Save",
+    "savedToast": "Work order saved.",
+    "quote": {
+     "id": "Q-01188",
+     "subtitle": "Westmere — Chiller 2 bearing replacement",
+     "lines": [
+      {
+       "label": "Compressor bearing kit",
+       "value": "$2,350.00"
+      },
+      {
+       "label": "Labor · 6 hrs",
+       "value": "$5,100.00"
+      },
+      {
+       "label": "Refrigerant recovery",
+       "value": "$950.00"
+      }
+     ],
+     "total": {
+      "label": "Total",
+      "value": "$8,400.00"
+     },
+     "approvalNote": "Quotes over $5,000 need supervisor approval.",
+     "submitLabel": "Submit for Approval",
+     "approvedNote": "Quote approved by Priya Shah in Slack."
+    },
+    "summary": {
+     "prompt": "Write a post-work summary.",
+     "title": "Post-Work Summary",
+     "text": "Responded to the Chiller 2 high-pressure alarm. Cleaned the condenser and reset the unit. Found bearing noise on compressor 2; quote Q-01188 approved, follow-up visit to schedule.",
+     "confirmLabel": "Looks good"
+    },
+    "timesheet": {
+     "eyebrow": "Time Sheet",
+     "title": "Dec 7 – Dec 13",
+     "person": "Wes Darrow",
+     "rows": [
+      {
+       "day": "Mon, Dec 7",
+       "hours": "8.0 h"
+      },
+      {
+       "day": "Tue, Dec 8",
+       "hours": "3.0 h"
+      },
+      {
+       "day": "Wed, Dec 9",
+       "hours": "—"
+      }
+     ],
+     "detail": {
+      "label": "Westmere · WO 00004417",
+      "hours": "3.0 h"
+     },
+     "syncLabel": "Viewpoint labor sync",
+     "syncPending": "Pending",
+     "syncDone": "Labor posted to Viewpoint",
+     "submitLabel": "Submit"
+    },
+    "finalLine": "Viewpoint stays, and nothing slips.",
+    "actionsLabel": "Actions"
+   }
+  },
+  "cutover": {
+   "title": "Cutover, the way you described it",
+   "steps": [
+    "Stand up field service alongside Viewpoint",
+    "Train the teams",
+    "Cut over in a non-peak season, mid-month, on a weekend"
+   ],
+   "type": "stated",
+   "source": "Service discovery questionnaire, Nov 2026"
+  },
+  "whyOnePlatform": [
+   "If sending a tech takes a third-party app, it's not a platform."
+  ],
+  "rooms": [
+   {
+    "id": "deficiency-funnel",
+    "title": "The deficiency funnel",
+    "summary": "Spotted → quoted → approved → won. Dollar values appear once Limbach's model is validated.",
+    "funnel": {
+     "stages": [
+      "Spotted",
+      "Quoted",
+      "Approved",
+      "Won"
+     ],
+     "closeRate": {
+      "value": "~35%",
+      "type": "stated",
+      "source": "Service discovery questionnaire, Nov 2026",
+      "label": "of deficiencies close today"
+     },
+     "leakId": "deficiency-to-quote"
+    }
+   },
+   {
+    "id": "cutover",
+    "title": "Cutover, the way you described it",
+    "summary": "Alongside Viewpoint first, then train, then cut over in a quiet window.",
+    "ref": "cutover"
+   }
+  ],
+  "products": [
+   "Agentforce Field Service",
+   "Scheduling Console",
+   "Service Cloud",
+   "Field Service mobile (offline)",
+   "Approvals",
+   "Customer arrival updates",
+   "Viewpoint and photo-app integration"
+  ],
+  "architecture": {
+   "view": "floor"
+  },
+  "handoff": {
+   "to": "integration",
+   "line": "Next, see what connects it all: the controls room.",
+   "cta": "Go up to the Controls Room"
+  },
+  "ask": {
+   "text": "Bring a dispatcher, a billing lead and a technician to the service walkthrough.",
+   "cta": "Set up the service walkthrough",
+   "subject": "Limbach: service walkthrough"
+  }
+ },
+ "integration": {
+  "id": "integration",
+  "code": "C",
+  "name": "The Controls Room",
+  "lob": "Integration & trust",
+  "route": "/integration",
+  "status": "live",
+  "reel": "r4",
+  "tagline": "The building automation system for your business.",
+  "readings": [
+   {
+    "label": "Integration priority",
+    "value": "#1: Viewpoint",
+    "type": "stated",
+    "source": "Security & integrations discovery, Nov 2026"
+   },
+   {
+    "label": "Acquisitions a quarter",
+    "value": "1–2",
+    "type": "stated",
+    "source": "Discovery, Oct–Nov 2026"
+   },
+   {
+    "label": "Onboarding an acquired business",
+    "value": "~6 months",
+    "type": "stated",
+    "source": "Service discovery questionnaire, Nov 2026"
+   }
+  ],
+  "commissionedReadings": [
+   {
+    "label": "Viewpoint",
+    "value": "Connected, and still the system of record",
+    "type": "illustrative"
+   },
+   {
+    "label": "Acquisitions",
+    "value": "A repeatable onboarding template",
+    "type": "illustrative"
+   },
+   {
+    "label": "Integrations",
+    "value": "Monitored, not run by hand",
+    "type": "illustrative"
+   }
+  ],
+  "whatYouToldUs": [
+   {
+    "id": "viewpoint",
+    "headline": "Viewpoint is the number one concern.",
+    "detail": "Any new platform has to work with Viewpoint Vista, not around it.",
+    "figure": null
+   },
+   {
+    "id": "manual",
+    "headline": "Integrations run by hand.",
+    "detail": "Estimates, proposals and won jobs don't flow to the CRM or Viewpoint today.",
+    "figure": null
+   },
+   {
+    "id": "acquisitions",
+    "headline": "Every acquisition starts from scratch.",
+    "detail": "One to two acquisitions a quarter, and bringing a recent acquisition's data together took more than a year.",
+    "figure": {
+     "value": "12+ months",
+     "type": "stated",
+     "source": "Discovery, Oct–Nov 2026",
+     "label": "to integrate a recent acquisition's data"
+    }
+   },
+   {
+    "id": "one-record",
+    "headline": "One system of record.",
+    "detail": "Leadership wants one place the truth lives.",
+    "figure": null
+   },
+   {
+    "id": "google",
+    "headline": "You work in Google Workspace.",
+    "detail": "The platform has to fit where your teams already work.",
+    "figure": null
+   }
+  ],
+  "goals": [
+   "Viewpoint integration without custom code",
+   "A repeatable template for each acquired business",
+   "Trust and security leadership can sign off on"
+  ],
+  "valueDrivers": [
+   {
+    "id": "connector",
+    "goal": "Viewpoint integration without custom code",
+    "goalType": "stated",
+    "goalSource": "Discovery, Oct–Nov 2026",
+    "readingLabel": "Viewpoint",
+    "product": "Viewpoint connector (Trimble App Xchange or certified partner)",
+    "t": 33.8
+   },
+   {
+    "id": "template",
+    "goal": "A repeatable template for each acquired business",
+    "goalType": "stated",
+    "goalSource": "Discovery, Oct–Nov 2026",
+    "readingLabel": "Acquisitions",
+    "product": "Data 360",
+    "t": 69.3
+   },
+   {
+    "id": "trust",
+    "goal": "Trust and security leadership can sign off on",
+    "goalType": "stated",
+    "goalSource": "Discovery, Oct–Nov 2026",
+    "readingLabel": "Integrations",
+    "product": "Security Center",
+    "t": 48.6
+   }
+  ],
+  "systemsSlice": {
+   "floors": [
+    "integration",
+    "shared"
+   ],
+   "includeCrossingEdges": true
+  },
+  "whatStays": [
+   "Viewpoint Vista as the system of record",
+   "Your reporting layer, pointed at clean data",
+   "Google Workspace, with Salesforce working inside Gmail"
+  ],
+  "viewpointStays": "Viewpoint is the foundation. It connects through Trimble App Xchange or a Trimble-certified partner connector. Viewpoint stays.",
+  "tryIt": {
+   "id": "acquisition-onboarded",
+   "title": "Acquisition onboarded, and trusted",
+   "steps": [
+    "Drop in its file",
+    "Match the fields",
+    "Kestrel Ridge Mechanical, a Limbach company",
+    "Close a deal: Project created in Viewpoint ✓",
+    "Check security health",
+    "A risky export gets blocked by policy"
+   ],
+   "guide": [
+    {
+     "id": "file",
+     "title": "A new company joins Limbach.",
+     "body": [
+      "Kestrel Ridge Mechanical comes with its own customer list. Bringing it in starts with one file."
+     ],
+     "do": "Drag the file into the upload box."
+    },
+    {
+     "id": "choose",
+     "title": "Accounts and contacts, from a CSV.",
+     "body": [
+      "The wizard knows what's coming in and where it's from."
+     ],
+     "do": "Click Next."
+    },
+    {
+     "id": "brand",
+     "title": "Match the fields.",
+     "body": [
+      "Most columns line up on their own. One is new: Brand, which keeps every account tied to the company it came from."
+     ],
+     "do": "Drag Account: Brand into the empty slot."
+    },
+    {
+     "id": "start",
+     "title": "Bring them in.",
+     "body": [
+      "Once the fields match, the records go in. No retyping, and no second list to keep in sync."
+     ],
+     "do": "Click Next."
+    },
+    {
+     "id": "account",
+     "title": "Kestrel Ridge Mechanical, a Limbach company.",
+     "body": [
+      "Every account came in with its brand. Customers still see Kestrel Ridge, and Limbach sees one list."
+     ],
+     "do": "Click Cypress Point Labs."
+    },
+    {
+     "id": "opportunity",
+     "title": "One of Kestrel's customers, on the same platform.",
+     "body": [
+      "Cypress Point Labs keeps its Kestrel Ridge brand. Avery Castellano is about to close a rooftop unit replacement there."
+     ],
+     "do": "Click Rooftop unit replacement."
+    },
+    {
+     "id": "won",
+     "title": "Closed won, straight to Viewpoint.",
+     "body": [
+      "Viewpoint stays the system of record. When the deal closes, the project is created there, and the hand-off shows as a status change."
+     ],
+     "do": "Click Closed Won."
+    },
+    {
+     "id": "health",
+     "title": "Now the trust check.",
+     "body": [
+      "Security Center scores the platform against the Salesforce baseline standard, so IT sees where it stands for every team at once."
+     ],
+     "do": "Click Update Data."
+    },
+    {
+     "id": "export",
+     "title": "A risky export gets blocked.",
+     "body": [
+      "Limbach's policy stops report exports over 10,000 rows. Try one."
+     ],
+     "do": "Click Export."
+    },
+    {
+     "id": "done",
+     "title": "Trust verified.",
+     "body": [
+      "The export is blocked by policy, and IT is told. Security is set once, for every team on the platform."
+     ]
+    }
+   ],
+   "acquisition": {
+    "app": "Data Import Wizard",
+    "importTitle": "Data Import Wizard",
+    "importSteps": [
+     "Choose data",
+     "Edit mapping",
+     "Review & start"
+    ],
+    "objectsLabel": "What kind of data are you importing?",
+    "objectsChoice": "Accounts and Contacts",
+    "sourceLabel": "Where is your data located?",
+    "sourceChoice": "CSV",
+    "dropLabel": "Drag CSV file here to upload",
+    "fileName": "Kestrel Ridge Mechanical — accounts.csv",
+    "cancelLabel": "Cancel",
+    "nextLabel": "Next",
+    "mapTitle": "Edit Field Mapping: Accounts and Contacts",
+    "mapColumns": [
+     "Edit",
+     "Mapped Salesforce Object",
+     "CSV Header"
+    ],
+    "mapping": [
+     {
+      "edit": "Change",
+      "to": "Account: Account Name",
+      "from": "Company"
+     },
+     {
+      "edit": "Change",
+      "to": "Account: Phone",
+      "from": "Main Phone"
+     },
+     {
+      "edit": "Change",
+      "to": "Account: Billing City",
+      "from": "City"
+     },
+     {
+      "edit": "Change",
+      "to": "Account: Email",
+      "from": "Contact Email"
+     },
+     {
+      "edit": "Map",
+      "to": "Account: Brand",
+      "from": "Brand"
+     }
+    ],
+    "backLabel": "Back",
+    "brand": "Kestrel Ridge Mechanical",
+    "accountsTitle": "Kestrel Ridge Mechanical · All Accounts",
+    "importedNote": "1,240 items · Imported today",
+    "filterNote": "Brand equals Kestrel Ridge Mechanical",
+    "columns": [
+     "Account Name",
+     "Billing City",
+     "Brand"
+    ],
+    "accounts": [
+     {
+      "name": "Cypress Point Labs",
+      "city": "Tampa"
+     },
+     {
+      "name": "Gulf Harbor Clinic",
+      "city": "Clearwater"
+     },
+     {
+      "name": "Seaside Office Tower",
+      "city": "St. Petersburg"
+     },
+     {
+      "name": "Mangrove Data Center",
+      "city": "Tampa"
+     },
+     {
+      "name": "Pelican Bay School",
+      "city": "Sarasota"
+     }
+    ],
+    "brandTag": "Kestrel Ridge Mechanical, a Limbach company",
+    "tooltip": "Every record keeps its brand",
+    "illustrativeNote": "Imported accounts and record count illustrative.",
+    "statusLine": "Kestrel Ridge Mechanical, a Limbach company ✓"
+   },
+   "controls": {
+    "setupApp": "Setup",
+    "setupTabs": [
+     "Home",
+     "Object Manager"
+    ],
+    "utility": [
+     "History",
+     "Notes"
+    ],
+    "app": "Sales",
+    "tabs": [
+     "Home",
+     "Opportunities",
+     "Accounts",
+     "Contacts",
+     "Quotes",
+     "Reports",
+     "Dashboards"
+    ],
+    "account": {
+     "tab": "Accounts",
+     "object": "Account",
+     "name": "Cypress Point Labs",
+     "actions": [
+      "+ Follow",
+      "New Opportunity",
+      "Edit"
+     ],
+     "fields": [
+      {
+       "label": "Type",
+       "value": "Customer"
+      },
+      {
+       "label": "Billing City",
+       "value": "Tampa"
+      },
+      {
+       "label": "Account Owner",
+       "value": "Avery Castellano"
+      }
+     ],
+     "brandLabel": "Brand",
+     "oppsTitle": "Opportunities (1)",
+     "viewpointTitle": "Viewpoint project",
+     "viewpointTag": "Viewpoint",
+     "viewpointBefore": "Created when the deal closes"
+    },
+    "opportunity": {
+     "tab": "Opportunities",
+     "object": "Opportunity",
+     "name": "Rooftop unit replacement",
+     "actions": [
+      "Edit",
+      "New Quote"
+     ],
+     "fields": [
+      {
+       "label": "Account Name",
+       "value": "Cypress Point Labs"
+      },
+      {
+       "label": "Opportunity Owner",
+       "value": "Avery Castellano"
+      },
+      {
+       "label": "Brand",
+       "value": "Kestrel Ridge Mechanical, a Limbach company"
+      }
+     ],
+     "stage": "Negotiation",
+     "path": [
+      "Qualification",
+      "Needs Analysis",
+      "Proposal",
+      "Negotiation",
+      "Closed Won"
+     ],
+     "markComplete": "Mark Stage as Complete",
+     "wonLine": "Closed won. Project created in Viewpoint ✓"
+    },
+    "security": {
+     "app": "Security Center",
+     "tabs": [
+      "Overview",
+      "Security Health Check"
+     ],
+     "title": "Security Health Check",
+     "baseline": "Salesforce Baseline Standard",
+     "scoreLabel": "Health Check score",
+     "before": "72%",
+     "after": "91%",
+     "update": "Update Data",
+     "note": "Scores illustrative.",
+     "totalsTitle": "Totals by Date",
+     "totals": [
+      {
+       "label": "Today",
+       "value": "72%"
+      },
+      {
+       "label": "Last week",
+       "value": "72%"
+      },
+      {
+       "label": "2 weeks ago",
+       "value": "68%"
+      },
+      {
+       "label": "3 weeks ago",
+       "value": "66%"
+      },
+      {
+       "label": "4 weeks ago",
+       "value": "61%"
+      }
+     ]
+    },
+    "report": {
+     "tab": "Reports",
+     "meta": "Report: Accounts",
+     "title": "All Accounts",
+     "total": "Total Records: 18,400 · illustrative",
+     "edit": "Edit",
+     "export": "Export",
+     "blockedTitle": "Report export blocked",
+     "blockedText": "This export was blocked by a Limbach security policy (report exports over 10,000 rows). Contact IT if you need this data.",
+     "ok": "OK",
+     "statusLine": "Blocked by policy. Trust verified ✓"
+    }
+   }
+  },
+  "whyOnePlatform": [
+   "You know what change orders cost. Custom code is a change order that never closes.",
+   "One login. Every team. Viewpoint at the center."
+  ],
+  "rooms": [
+   {
+    "id": "acquired-onboarded",
+    "title": "Acquired & onboarded",
+    "summary": "A repeatable template: \"[Brand], a Limbach company\", with customers, assets and contacts unified and deduplicated."
+   },
+   {
+    "id": "trust",
+    "title": "Trust",
+    "summary": "How identity, security controls and AI data handling work on the platform.",
+    "ref": "trust"
+   }
+  ],
+  "products": [
+   "MuleSoft",
+   "Data 360",
+   "Viewpoint connector (Trimble App Xchange or certified partner)",
+   "Security Center",
+   "Shield",
+   "Salesforce for Gmail"
+  ],
+  "architecture": {
+   "view": "full"
+  },
+  "trust": [
+   "One login for every team",
+   "Security health score and policy controls",
+   "Zero data retention for AI prompts",
+   "Public trust status at trust.salesforce.com"
+  ],
+  "security": {
+   "intro": "IT signs off on this floor. Here is how people sign in, how the settings stay right, what happens to AI prompts, and where anyone can check the platform's status.",
+   "points": [
+    {
+     "title": "One login for every team",
+     "tag": "Identity",
+     "detail": "Every team signs in the same way, through single sign-on with the identity provider IT already runs. Multi-factor authentication protects every login."
+    },
+    {
+     "title": "Security health score and policy controls",
+     "tag": "Controls",
+     "detail": "Security Center scores the settings against the Salesforce baseline standard, for every team at once. Policies can stop a risky action, like a large report export, and tell IT when they do."
+    },
+    {
+     "title": "Zero data retention for AI prompts",
+     "tag": "AI",
+     "detail": "When Agentforce sends a prompt to an AI model, the model's provider keeps neither the prompt nor the answer, and neither is used to train its models."
+    },
+    {
+     "title": "Public trust status at trust.salesforce.com",
+     "tag": "Status",
+     "detail": "Live availability and planned maintenance for every Salesforce instance, published for anyone to check.",
+     "link": {
+      "label": "Open trust.salesforce.com",
+      "href": "https://trust.salesforce.com"
+     }
+    }
+   ],
+   "questionsTitle": "Questions your security team will ask",
+   "questions": [
+    {
+     "q": "Do our people need another password?",
+     "a": "No. They sign in with the single sign-on they use today, and multi-factor authentication covers every login."
+    },
+    {
+     "q": "Can an acquired company see Limbach's other customers?",
+     "a": "Only if you want it to. Access follows the roles and sharing rules IT sets, and a rule can use the Brand field, so each company sees its own accounts."
+    },
+    {
+     "q": "Does our data train the AI?",
+     "a": "No. Prompts and answers aren't kept by the model's provider or used to train its models. That is the zero data retention promise above."
+    },
+    {
+     "q": "Who checks that the settings stay right?",
+     "a": "Security Center keeps scoring each setting against the Salesforce baseline standard and shows the trend, so IT sees drift before an auditor does."
+    },
+    {
+     "q": "Can we see who opened or exported what?",
+     "a": "Yes, with Shield. Event Monitoring records logins, report runs and exports, and Field Audit Trail keeps the history of the fields you choose."
+    },
+    {
+     "q": "Is our data encrypted?",
+     "a": "Yes, in transit and at rest. With Shield Platform Encryption, Limbach can also hold and rotate its own keys."
+    },
+    {
+     "q": "Does Viewpoint change?",
+     "a": "No. Viewpoint stays the system of record. It connects through Trimble App Xchange or a Trimble-certified partner connector, and MuleSoft links the other systems."
+    }
+   ],
+   "askLine": "Bring these questions to the architecture session.",
+   "askLink": "See the session"
+  },
+  "handoff": {
+   "to": null,
+   "line": "Now follow one inquiry through every floor.",
+   "cta": "Follow the thread"
+  },
+  "ask": {
+   "text": "A 45-minute architecture session with your IT team.",
+   "cta": "Book the architecture session",
+   "subject": "Limbach: architecture session"
+  }
+ }
+}
