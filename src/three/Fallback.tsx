@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { asset, ZONES } from '../content'
 import { useStore, zoneDone } from '../store'
 
@@ -22,15 +22,16 @@ export function StaticSite() {
   const lens = useStore((s) => s.lens)
   const checks = useStore((s) => s.checks)
   const focus = useStore((s) => s.focus)
+  const presenting = useLocation().pathname.startsWith('/present')
   const img = mode === 'leaks' ? 'site/still-thermal.jpg' : mode === 'today' ? 'site/still-today.jpg' : 'site/still.jpg'
   return (
-    <div className="stage3d static-site" aria-hidden={focus !== 'home'}>
+    <div className={`stage3d static-site ${presenting ? 'presenting' : ''}`} aria-hidden={focus !== 'home' || presenting}>
       <div className="static-frame">
         <img src={asset(img)} alt="The Westmere job site, drawn as a blueprint" />
       </div>
       {lensOn && <div className="static-lens" style={{ clipPath: `circle(${lens.r}px at ${lens.x}px ${lens.y}px)` }}><div className="static-frame"><img src={asset('site/still-thermal.jpg')} alt="" /></div></div>}
       <div className="static-frame spots">
-      {focus === 'home' && ZONES.map((z) => (
+      {focus === 'home' && !presenting && ZONES.map((z) => (
         <button key={z.id} className={`hs ${zoneDone(checks, z.id) ? 'pass' : ''}`} style={{ ['--acc' as any]: z.accent, position: 'absolute', left: `${SPOTS[z.id][0]}%`, top: `${SPOTS[z.id][1]}%`, transform: 'translate(-50%,-50%)' }} onClick={() => nav(`/${z.id}`)}>
           <span className="hs-ring" /><span className="hs-key">{z.key}</span><span className="hs-text"><b>{z.place}</b><i>{z.team}</i></span>
         </button>

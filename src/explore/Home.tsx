@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { hasWebGL } from '../three/Fallback'
 import { Link, useNavigate } from 'react-router-dom'
 import { leaksFor } from '../three/Hotspots'
 import { company, site, ZONES } from '../content'
@@ -87,13 +88,15 @@ export function Tools() {
   )
 }
 
+const GL_OK = typeof window !== 'undefined' && hasWebGL()
+
 function LiteToggle() {
-  const gl = typeof window !== 'undefined' && !!document.createElement('canvas').getContext('webgl')
+  const gl = GL_OK
   const lite = useStore((s) => s.lite)
   const setLite = useStore((s) => s.setLite)
   if (!gl) return null
   return (
-    <button className="tool" aria-pressed={lite} onClick={() => setLite(!lite)} title="Drawing view: a still drawing instead of live 3D, for slower computers">
+    <button className="tool" aria-pressed={lite} onClick={() => setLite(!lite, 'user')} title="Drawing view: a still drawing instead of live 3D, for slower computers">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17l6-6 4 4 8-8" /></svg>
       <span>{lite ? '3D off (drawing view)' : 'Live 3D'}</span>
     </button>

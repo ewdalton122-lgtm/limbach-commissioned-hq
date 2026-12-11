@@ -49,6 +49,7 @@ export default function App() {
   useRouteFocus()
   const lite = useStore((s) => s.lite)
   const setLite = useStore((s) => s.setLite)
+  const liteAuto = useStore((s) => s.liteAuto)
   const loc = useLocation()
   const presenter = loc.pathname.startsWith('/presenter')
   if (presenter) return <Suspense fallback={null}><Presenter /></Suspense>
@@ -81,7 +82,7 @@ export default function App() {
       {!presenting && <TourOverlay />}
       {!presenting && <StartupOverlay />}
       <ThermalLens />
-      {lite && GL && !presenting && <button className="lite-note btn small" onClick={() => setLite(false)}>Drawing view (faster) · Turn 3D on</button>}
+      {lite && GL && <button className="lite-note btn small" onClick={() => setLite(false)}>{liteAuto ? 'Switched to the drawing because 3D was running slowly' : 'Drawing view'} · Turn live 3D back on</button>}
       {!presenting && !page && !ZONE_ROUTES.includes(loc.pathname.split('/')[1] || '') && <div className="fineprint">{FICTION_LINE}</div>}
     </div>
   )

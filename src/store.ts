@@ -24,8 +24,10 @@ type State = {
   /** inside a zone's room: the camera dives into that zone's reel wall */
   room: boolean
   setRoom: (b: boolean) => void
+  /** drawing view instead of live 3D; never remembered across visits */
   lite: boolean
-  setLite: (b: boolean) => void
+  liteAuto: boolean
+  setLite: (b: boolean, why?: 'auto' | 'user') => void
   setIntro: (i: Intro) => void
   setMode: (m: Mode) => void
   setLensOn: (b: boolean) => void
@@ -64,7 +66,8 @@ export const useStore = create<State>()(
       room: false,
       setRoom: (room) => set({ room }),
       lite: false,
-      setLite: (lite) => set({ lite }),
+      liteAuto: false,
+      setLite: (lite, why = 'user') => set({ lite, liteAuto: lite && why === 'auto' }),
       setIntro: (intro) => set({ intro }),
       setMode: (mode) => set({ mode }),
       setLensOn: (lensOn) => set({ lensOn }),
@@ -84,7 +87,14 @@ export const useStore = create<State>()(
       setQuality: (quality) => set({ quality }),
       setHovered: (hovered) => set({ hovered }),
     }),
-    { name: 'westmere-commissioned', partialize: (s) => ({ checks: s.checks, sound: s.sound, lite: s.lite }) },
+    {
+      name: 'westmere-commissioned',
+      // Drawing view is no longer remembered: a saved "lite" from an earlier visit kept the live 3D, reels and Present camera off for good.
+      version: 2,
+      partialize: (s) => ({ checks: s.checks, sound: s.sound }),
+      migrate: (old: any) => ({ checks: old?.checks || {}, sound: !!old?.sound }) as any,
+      merge: (p: any, cur) => ({ ...cur, checks: p?.checks || {}, sound: !!p?.sound }),
+    },
   ),
 )
 

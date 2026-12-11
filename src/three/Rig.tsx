@@ -91,16 +91,20 @@ export const CAPTURE = typeof window !== 'undefined' && /capture/.test(window.lo
 /** Drives shared shader uniforms from the store each frame, and watches frame rate. */
 export function Driver() {
   const { gl, size } = useThree()
-  const perf = useRef({ t: 0, n: 0, checked: 0 })
+  const perf = useRef({ t: 0, n: 0, checked: 0, slow: 0 })
   useFrame(({ clock }, dt) => {
-    // Frame-rate watch: step quality down on slow machines, fall back to the drawing on very slow ones.
+    // Frame-rate watch: step quality down on slow machines, fall back to the drawing only on machines that stay very slow.
+    // Frames after a tab/window switch or a one-off stall (shader compile, screen-share hiccup) are ignored, so they can't trip it.
     const p = perf.current
-    p.t += dt; p.n++
-    if (p.t > 2.5 && p.checked < 3) {
+    if (typeof document !== 'undefined' && document.hidden) { p.t = 0; p.n = 0 }
+    else if (dt > 1) { p.t = 0; p.n = 0 }
+    else { p.t += dt; p.n++ }
+    if (p.t > 2.5 && p.checked < 6) {
       const fps = p.n / p.t
       const st = useStore.getState()
       if (fps < 24 && st.quality === 'high' && !FORCE3D) st.setQuality('low')
-      if (fps < 5 && p.checked >= 1 && !FORCE3D) st.setLite(true)
+      p.slow = fps < 5 ? p.slow + 1 : 0
+      if (p.slow >= 3 && p.checked >= 1 && !FORCE3D) st.setLite(true, 'auto')
       p.t = 0; p.n = 0; p.checked++
     }
     const s = useStore.getState()

@@ -522,9 +522,10 @@ input[type='range'] { accent-color: var(--teal); width: 100%; }
 .static-frame { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); height: max(56.25vw, 100vh); transform: translate(-50%, -50%); }
 .static-frame img { width: 100%; height: 100%; display: block; }
 .static-frame.spots { pointer-events: none; }
+.static-site.presenting .static-frame img { opacity: .38; filter: saturate(.8); }
 .static-frame.spots .hs { pointer-events: auto; }
 .static-lens { position: absolute; inset: 0; pointer-events: none; }
-.lite-note { position: fixed; z-index: 30; right: 24px; bottom: 8px; }
+.lite-note { position: fixed; z-index: 60; right: 24px; top: 76px; }
 .app.capture .overlay, .app.capture .header, .app.capture .fineprint, .app.capture .lite-note { display: none !important; }
 .app.capture .stage3d canvas ~ div { display: none !important; }
 .cto-door { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 6px; border: 1px dashed rgba(208, 220, 20, .6); background: rgba(10, 12, 8, .75); white-space: nowrap; opacity: .75; transition: opacity .2s; }
