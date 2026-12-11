@@ -73,7 +73,7 @@ void main(){
   vec2 e = min(vUv, 1.0 - vUv);
   c *= uBright * mix(0.82, 1.0, smoothstep(0.0, 0.04, min(e.x, e.y)));
   c += vec3(0.0, 0.69, 0.74) * uHover * 0.16;
-  gl_FragColor = vec4(c, 1.0);
+  gl_FragColor = vec4(max(c, vec3(0.0)), 1.0);
   #include <colorspace_fragment>
 }`
 const CHASE_FS = /* glsl */ `
@@ -89,8 +89,8 @@ void main(){
   float f = fract(k);
   float dash = smoothstep(0.25 - w, 0.25 + w, f) * smoothstep(0.75 + w, 0.75 - w, f);
   dash = mix(dash, 0.5, smoothstep(0.15, 0.45, w));
-  vec3 c = uCol * (0.25 + 1.9 * dash) * (1.0 + uHover * 1.4);
-  gl_FragColor = vec4(c, 1.0);
+  vec3 c = uCol * clamp(0.25 + 1.9 * dash, 0.0, 2.2) * (1.0 + uHover * 1.4);
+  gl_FragColor = vec4(max(c, vec3(0.0)), 1.0);
   #include <colorspace_fragment>
 }`
 

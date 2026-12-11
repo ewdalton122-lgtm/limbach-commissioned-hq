@@ -71,7 +71,7 @@ export function glassMaterial(opts: { base?: string; accent: string; opacity?: n
         if (vW.y > uReveal) discard;
         vec3 n = normalize(vN); vec3 v = normalize(vV);
         float ndl = 0.55 + 0.45 * max(dot(n, normalize(vec3(0.45, 0.85, 0.35))), 0.0);
-        float fres = pow(1.0 - abs(dot(n, v)), 2.2);
+        float fres = pow(clamp(1.0 - abs(dot(n, v)), 0.0, 1.0), 2.2);
         float lit = uCommission * uLit;
         vec3 fill = mix(uBase, uAccent, lit * 0.55);
         vec3 col = fill * ndl * 0.6 + mix(uBase*1.4, uAccent, lit) * fres * 0.7;
@@ -93,6 +93,8 @@ export function glassMaterial(opts: { base?: string; accent: string; opacity?: n
         col *= mix(0.32, 1.0, uDim); a *= mix(0.45, 1.0, uDim);
         col += vec3(0.55, 0.95, 1.0) * scanLine() * 1.6;
         gl_FragColor = vec4(col, a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }`,
     transparent: !opts.solid,
     depthWrite: !!opts.solid,
@@ -124,6 +126,8 @@ export function edgeMaterial(opts: { base?: string; accent: string; zone?: strin
         col *= mix(0.3, 1.0, uDim);
         col += vec3(0.6, 1.0, 1.0) * scanLine() * 2.5;
         gl_FragColor = vec4(col, mix(0.35, 1.0, uDim));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }`,
     transparent: true,
     depthWrite: false,
@@ -161,6 +165,8 @@ export function groundMaterial(kind: 'soil' | 'concrete' = 'soil') {
         col = mix(col, iron(heat(vW) * 0.85) * 0.75, tm * 0.9);
         col += vec3(0.55, 0.95, 1.0) * scanLine() * 1.2;
         gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }`,
   })
 }
@@ -184,6 +190,8 @@ export function bedrockMaterial() {
         if (n.y > 0.5) col *= 0.5;
         col *= mix(0.4, 1.0, uDim);
         gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }`,
   })
 }
@@ -200,6 +208,8 @@ export function ribbonMaterial(color: string, glow = 1.8) {
         float head = smoothstep(0.08, 0.0, uProgress - vUv.x);
         float pulse = smoothstep(0.97, 1.0, fract(vUv.x * 3.0 - uTime * 0.5));
         gl_FragColor = vec4(uColor * (uGlow + head * 2.0 + pulse * 1.2), 0.95);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }`,
     transparent: true,
     depthWrite: false,

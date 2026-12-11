@@ -20,6 +20,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid #0097a1; outline-offset: 2px; border-radius: 6px; }
 ::selection { background: color-mix(in srgb, var(--teal) 45%, transparent); }
+/* dragging to orbit or swipe must never paint selection blocks over the text */
+.app { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.app input, .app textarea, .app select, .app [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
 
 .mono { font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
 .eyebrow { font-family: var(--font-mono); letter-spacing: .12em; text-transform: uppercase; font-size: 12px; color: var(--bp-line); }

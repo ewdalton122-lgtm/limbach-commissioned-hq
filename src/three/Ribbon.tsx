@@ -9,10 +9,10 @@ const FS = /* glsl */ `
 uniform vec3 uCol; uniform float uTime, uOn, uPhase; varying vec2 vUv; varying vec3 vW;
 void main(){
   float edge = smoothstep(0.0, 0.14, vUv.y) * smoothstep(1.0, 0.86, vUv.y);
-  float flow = pow(0.5 + 0.5 * sin(vUv.x * 0.9 - uTime * 1.6 + uPhase), 8.0);
+  float flow = pow(clamp(0.5 + 0.5 * sin(vUv.x * 0.9 - uTime * 1.6 + uPhase), 0.0, 1.0), 8.0);
   float fade = smoothstep(420.0, 240.0, length(vW.xz));
   vec3 c = uCol * (0.55 + 0.35 * uOn + flow * (0.4 + 1.1 * uOn));
-  gl_FragColor = vec4(c, edge * fade * (0.55 + 0.4 * uOn));
+  gl_FragColor = vec4(max(c, vec3(0.0)), clamp(edge * fade * (0.55 + 0.4 * uOn), 0.0, 1.0));
   #include <colorspace_fragment>
 }`
 

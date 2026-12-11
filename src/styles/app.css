@@ -666,3 +666,9 @@ input[type='range'] { accent-color: var(--teal); width: 100%; }
 .console-hand .mono { display: block; font-size: 10.5px; color: var(--lime); }
 .console-hand b { font-size: 16px; }
 .console-hand p { margin: 4px 0 0; color: #c9d3d6; font-size: 14px; }
+
+/* Direct-render look: the vignette and the desaturated "today" grade live in CSS (robust on every GPU) */
+.stage3d.live3d::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 48%, transparent 55%, rgba(0,0,0,.42) 100%); }
+.stage3d.live3d.fx::after { display: none; }
+.stage3d.live3d canvas { transition: filter .6s ease; }
+.stage3d.live3d.mode-today:not(.fx) canvas { filter: saturate(.42) brightness(.96) contrast(.95); }

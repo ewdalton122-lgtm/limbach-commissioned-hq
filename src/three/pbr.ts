@@ -36,6 +36,7 @@ const OVERLAY_APPLY = /* glsl */ `
   gl_FragColor.rgb *= mix(0.38, 1.0, uDim);
   float ovScan = smoothstep(1.4, 0.0, abs(vWorldT.y - uReveal)) * step(uReveal, 500.0);
   gl_FragColor.rgb += vec3(0.55, 0.95, 1.0) * ovScan * 1.6;
+  gl_FragColor.rgb = max(gl_FragColor.rgb, vec3(0.0));
   // blueprint under the build-in: below the scan line the model is solid, near it a cyan wire glow
 `
 
