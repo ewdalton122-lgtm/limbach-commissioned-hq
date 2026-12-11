@@ -128,6 +128,30 @@ export function useSiteHotkeys() {
   }, [nav])
 }
 
+const TIP_W = 270, TIP_H = 150
+/** Where the rail's left edge ends up once hover has widened it (independent of the animation's progress). */
+function railLeftExpanded(el: HTMLElement, rail: DOMRect) {
+  let inner = 0
+  el.querySelectorAll<HTMLElement>('.elev-k').forEach((k) => {
+    const key = k.firstElementChild as HTMLElement | null, label = k.querySelector<HTMLElement>('.elev-l')
+    inner = Math.max(inner, (key?.offsetWidth || 28) + 10 + (label?.scrollWidth || 0) + 16)
+  })
+  el.querySelectorAll<HTMLElement>('.elev-x').forEach((x) => { inner = Math.max(inner, x.scrollWidth) })
+  const cs = getComputedStyle(el)
+  const chrome = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth)
+  return Math.min(rail.left, rail.right - inner - chrome)
+}
+
+function tipPos(p: { x: number; y: number }) {
+  const W = window.innerWidth, H = window.innerHeight
+  let left = p.x > W / 2 ? p.x - 18 - TIP_W : p.x + 18
+  // over the floor rail: sit just left of the (expanded) rail so it never covers the floor names
+  const el = document.querySelector('.elev') as HTMLElement | null
+  const rail = el?.getBoundingClientRect()
+  if (el && rail && p.x >= rail.left - 220 && p.x <= rail.right && p.y >= rail.top && p.y <= rail.bottom) left = railLeftExpanded(el, rail) - 12 - TIP_W
+  return { left: Math.max(8, Math.min(W - TIP_W - 8, left)), top: Math.max(8, Math.min(H - TIP_H - 8, p.y + 14)) }
+}
+
 function Tooltip() {
   const hovered = useStore((s) => s.hovered)
   const mode = useStore((s) => s.mode)
@@ -143,7 +167,8 @@ function Tooltip() {
   if (!z && hovered !== 'plant') return null
   const leaks = z && mode === 'leaks' ? leaksFor(z.id) : []
   return (
-    <div className="tip glass" style={{ left: pos.x + 18, top: pos.y + 14, ['--acc' as any]: z?.accent || 'var(--lime)' }}>
+    // open toward the middle of the screen: left of the cursor on the right half (the floor rail), right of it on the left half
+    <div className="tip glass" style={{ ...tipPos(pos), ['--acc' as any]: z?.accent || 'var(--lime)' }}>
       {z ? (
         <>
           <div className="tip-h"><span className="zk sm">{z.key}</span><b>{z.place}</b><em>{zoneCount(checks, z.id)}/{z.checks.length}</em></div>
