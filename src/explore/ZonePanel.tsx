@@ -5,6 +5,7 @@ import { useStore, zoneCount, zoneDone } from '../store'
 import { Badge } from '../ui/Badge'
 import ReelPlayer from './ReelPlayer'
 import Calculator from './Calculator'
+import Commission from './Commission'
 import { leaksFor } from '../three/Hotspots'
 import { useSiteHotkeys } from './Home'
 import LivePanel from '../ui/LivePanel'
@@ -17,38 +18,6 @@ const SECTIONS = [
   ['reel', 'The reel'], ['glance', 'At a glance'], ['told', 'What you told us'], ['drivers', 'Value drivers'], ['worth', "What it's worth"],
   ['split', 'Today ↔ Commissioned'], ['arch', 'Architecture'], ['stays', 'What stays'], ['try', 'Try it'], ['why', 'Why one platform'], ['rooms', 'Rooms'], ['ask', 'Our ask'],
 ] as const
-
-function Split({ id }: { id: FloorId }) {
-  const nodes = (systems as any).nodes.filter((n: any) => n.floor === id)
-  const [x, setX] = useState(50)
-  const mode = useStore((s) => s.mode)
-  useEffect(() => { setX(mode === 'commissioned' ? 15 : mode === 'today' ? 85 : 50) }, [mode])
-  return (
-    <div className="split">
-      <div className="split-head">
-        <span className="mono" style={{ color: 'var(--hot-2)' }}>Today</span>
-        <input type="range" min={0} max={100} value={x} onChange={(e) => setX(+e.target.value)} aria-label="Slide between today and commissioned" />
-        <span className="mono" style={{ color: 'var(--green)' }}>Commissioned</span>
-      </div>
-      <div className="split-body">
-        {nodes.map((n: any) => (
-          <div key={n.id} className="split-row">
-            <div className="split-cell today" style={{ flexBasis: `${x}%`, opacity: x < 12 ? 0.25 : 1 }}>
-              <b>{n.label}</b>
-              <p>{n.today?.does}</p>
-              {n.today?.scale && <span className="split-scale">{n.today.scale}</span>}
-            </div>
-            <div className="split-cell comm" style={{ flexBasis: `${100 - x}%`, opacity: x > 88 ? 0.25 : 1 }}>
-              <span className={`fate ${n.tomorrow?.fate}`}>{n.tomorrow?.fate}</span>
-              <p>{n.tomorrow?.becomes}</p>
-              {n.tomorrow?.outcome && <p className="muted">{n.tomorrow.outcome}</p>}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 function Worth({ id }: { id: FloorId }) {
   const v: any = value
@@ -232,8 +201,8 @@ export default function ZonePanel() {
 
           <section data-s="split">
             <h2>Today ↔ Commissioned</h2>
-            <p className="muted">Your {z.team.toLowerCase()} systems today, and the same work on one platform. Drag to compare.</p>
-            <Split id={id} />
+            <p className="muted">Your {z.team.toLowerCase()} work as it runs today: every tool, every hand-off, every place it leaks. Flip the switch to commission it.</p>
+            <Commission floor={id} />
           </section>
 
           <section data-s="arch">
